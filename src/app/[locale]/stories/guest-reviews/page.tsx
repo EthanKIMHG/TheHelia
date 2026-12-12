@@ -18,7 +18,7 @@ export default async function GuestReviewsPage({
 
   return (
     <SubPageTemplate path="/stories/guest-reviews" localeOverride={normalizedLocale}>
-      <GuestReviewsPageContent />
+      <GuestReviewsPageContent locale={normalizedLocale} />
     </SubPageTemplate>
   )
 }

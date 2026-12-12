@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Leave the lower-left film and room controls accessible on small previews.
+  devIndicators: false,
   images: {
     remotePatterns: [
       {

@@ -44,3 +44,6 @@ next-env.d.ts
 .claude/settings.local.json
 
 report.md
+
+# Local design studies and full-resolution masters
+/generated_images/

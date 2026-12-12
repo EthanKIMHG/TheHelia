@@ -1,11 +1,9 @@
 "use client";
 
-import { ScrollReveal } from "@/components/common/ScrollReveal";
 import type { Locale } from "@/components/header/types";
-import { GlassCard } from "@/components/ui/glass/GlassCard";
+import styles from "@/components/ui/EditorialPages.module.css";
 import { useOptionalThemeLocale } from "@/context/theme-locale-context";
 import { CalendarCheck, MessageCircle, Phone } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -20,9 +18,9 @@ export function ReservationPageContent({ locale }: ReservationPageContentProps) 
   const isKo = activeLocale === "ko";
 
   return (
-    <div className="space-y-24 pb-20">
-      <ProcessSection copy={copy.process} />
+    <div className={`${styles.content} ${styles.stack}`}>
       <ContactSection copy={copy.contact} isKo={isKo} />
+      <ProcessSection copy={copy.process} />
       <NoticeSection copy={copy.notice} />
     </div>
   );
@@ -33,93 +31,36 @@ type ContactCopy = ReturnType<typeof getReservationCopy>["contact"];
 function ContactSection({ copy, isKo }: { copy: ContactCopy; isKo: boolean }) {
   const bookingChannel = copy.channels.find((channel) => channel.id === "booking");
   const supportChannels = copy.channels.filter((channel) => channel.id !== "booking");
-  const bookingHighlights = isKo
-    ? ["24시간 예약 접수", "가용 일정 빠른 안내"]
-    : ["24/7 Reservation Intake", "Fast Availability Response"];
-
   return (
-    <ScrollReveal>
-    <section className="border-t border-border pt-10 md:pt-12">
-      <header className="space-y-4">
-        <p className="eyebrow">
-          {copy.badge}
-        </p>
-        <h2 className="font-display-serif text-2xl font-normal leading-[1.4] text-foreground md:text-3xl">
-          {copy.title}
-        </h2>
-        <p className="text-base leading-[1.85] text-secondary md:text-lg">
-          {copy.subtitle}
-        </p>
+    <section className={styles.split}>
+      <header>
+        <p className={styles.label}>{copy.badge}</p>
+        <h2 className={styles.title}>{copy.title}</h2>
+        <p className={`${styles.body} ${styles.lede}`}>{copy.subtitle}</p>
       </header>
-      <div className="mt-10 space-y-10">
+      <div>
         {bookingChannel && (
-          <GlassCard as="article" radius="md" className="p-6 md:p-8">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
-                  {bookingChannel.label}
-                </p>
-                <div className="mt-3 flex items-center gap-2.5 font-display-serif text-xl font-normal text-foreground">
-                  <bookingChannel.icon className="h-5 w-5 text-primary" strokeWidth={1.5} />
-                  <span>{bookingChannel.value}</span>
-                </div>
-                <p className="mt-3 text-sm leading-[1.85] text-secondary">
-                  {bookingChannel.note}
-                </p>
-              </div>
-            </div>
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-              {bookingHighlights.map((item) => (
-                <span key={item} className="font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-secondary">
-                  {item}
-                </span>
-              ))}
-            </div>
-            {bookingChannel.href && (
-              <Link
-                href={bookingChannel.href}
-                target="_blank"
-                rel="noreferrer"
-                className="press-grow mt-6 inline-flex w-full items-center justify-center rounded-[var(--radius-pill)] bg-foreground p-3.5 font-sans text-sm font-semibold text-background shadow-[var(--shadow-glass-strong)] transition-opacity hover:opacity-90 md:w-auto md:px-8"
-              >
-                {bookingChannel.cta}
-              </Link>
-            )}
-          </GlassCard>
+          <article className={styles.booking}>
+            <p className={styles.label}>{bookingChannel.label}</p>
+            <h3 className={styles.subheading}>{bookingChannel.value}</h3>
+            <p className={styles.body}>{bookingChannel.note}</p>
+            {bookingChannel.href && <Link href={bookingChannel.href} target="_blank" rel="noreferrer" className={styles.primary}>{bookingChannel.cta}<span aria-hidden>↗</span></Link>}
+          </article>
         )}
-
-        <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
-          {supportChannels.map((channel) =>
-            channel.id === "kakao" ? (
-              <CopyChannelCard key={channel.label} channel={channel} isKo={isKo} />
-            ) : (
-              <Link
-                key={channel.label}
-                href={channel.href ?? "#"}
-                target="_blank"
-                rel="noreferrer"
-                className="group border-t border-border pt-6"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
-                      {channel.label}
-                    </p>
-                    <p className="mt-3 font-display-serif text-lg font-normal text-foreground">{channel.value}</p>
-                    <p className="mt-2 text-sm leading-[1.85] text-secondary">{channel.note}</p>
-                  </div>
-                  <channel.icon className="h-5 w-5 shrink-0 text-primary" strokeWidth={1.5} />
-                </div>
-                <div className="tlink mt-5">
-                  {channel.cta}
-                </div>
-              </Link>
-            ),
-          )}
+        <div className={styles.channels}>
+          {supportChannels.map((channel) => channel.id === "kakao" ? (
+            <CopyChannelCard key={channel.label} channel={channel} isKo={isKo} />
+          ) : (
+            <a key={channel.label} href={channel.href} className={styles.channel}>
+              <span className={styles.label}>{channel.label}</span>
+              <span className={styles.channelValue}>{channel.value}</span>
+              <p className={styles.body}>{channel.note}</p>
+              <span className={styles.textLink}>{channel.cta}</span>
+            </a>
+          ))}
         </div>
       </div>
     </section>
-    </ScrollReveal>
   );
 }
 
@@ -166,24 +107,13 @@ function CopyChannelCard({
   };
 
   return (
-    <button
-      type="button"
-      onClick={handleCopy}
-      className="group border-t border-border pt-6 text-left"
-    >
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
-            {channel.label}
-          </p>
-          <p className="mt-3 font-display-serif text-lg font-normal text-foreground">{channel.value}</p>
-          <p className="mt-2 text-sm leading-[1.85] text-secondary">{channel.note}</p>
-        </div>
-        <channel.icon className="h-5 w-5 shrink-0 text-primary" strokeWidth={1.5} />
-      </div>
-      <div className="tlink mt-5">
+    <button type="button" onClick={handleCopy} className={styles.channel}>
+      <span className={styles.label}>{channel.label}</span>
+      <span className={styles.channelValue}>{channel.value}</span>
+      <span className={styles.body}>{channel.note}</span>
+      <span className={styles.textLink} aria-live="polite">
         {copied ? (isKo ? "복사됨!" : "Copied!") : channel.cta}
-      </div>
+      </span>
     </button>
   );
 }
@@ -192,68 +122,25 @@ type ProcessCopy = ReturnType<typeof getReservationCopy>["process"];
 
 function ProcessSection({ copy }: { copy: ProcessCopy }) {
   return (
-    <ScrollReveal>
-      <section className="border-t border-border pt-10 md:pt-12">
-        <header className="mb-10 space-y-4 text-center md:mb-12">
-          <p className="eyebrow">
-            {copy.badge}
-          </p>
-          <h2 className="break-keep font-display-serif text-2xl font-normal leading-[1.4] text-foreground md:text-3xl">
-            {copy.title}
-          </h2>
-          <p className="mx-auto max-w-[30ch] break-keep text-base leading-[1.85] text-secondary md:max-w-2xl md:text-lg">
-            {copy.subtitle}
-          </p>
-        </header>
-        <div className="md:hidden space-y-6">
-          {copy.steps.map((step, index) => (
-            <article
-              key={`${step.label}-mobile`}
-              className="border-t border-border pt-5"
-            >
-              <div className="flex items-baseline justify-between gap-3">
-                <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
-                  {step.label}
-                </p>
-                <span className="font-display-serif text-sm tabular-nums text-foreground/40">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </div>
-              <h3 className="mt-2 break-keep font-display-serif text-base font-normal leading-[1.5] text-foreground">
-                {step.title}
-              </h3>
-              <p className="mt-1.5 break-keep text-sm leading-[1.85] text-secondary">
-                {step.description}
-              </p>
-            </article>
-          ))}
-        </div>
-
-        <div className="hidden md:grid md:grid-cols-4 md:gap-8">
-          {copy.steps.map((step, index) => (
-            <article
-              key={`${step.label}-desktop`}
-              className="border-t border-border pt-6 text-left"
-            >
-              <div className="flex items-baseline justify-between gap-3">
-                <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
-                  {step.label}
-                </p>
-                <span className="font-display-serif text-lg tabular-nums text-foreground/40">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </div>
-              <h3 className="mt-4 mb-2 break-keep font-display-serif text-lg font-normal leading-[1.5] text-foreground">
-                {step.title}
-              </h3>
-              <p className="break-keep text-sm leading-[1.85] text-secondary">
-                {step.description}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
-    </ScrollReveal>
+    <section className={styles.split}>
+      <header className={styles.aside}>
+        <p className={styles.label}>{copy.badge}</p>
+        <h2 className={styles.title}>{copy.title}</h2>
+        <p className={`${styles.body} ${styles.lede}`}>{copy.subtitle}</p>
+      </header>
+      <ol className={styles.steps}>
+        {copy.steps.map((step, index) => (
+          <li key={step.label} className={styles.step}>
+            <span className={styles.number} aria-hidden>{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <p className={styles.label}>{step.label}</p>
+              <h3 className={styles.subheading}>{step.title}</h3>
+              <p className={styles.body}>{step.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -262,36 +149,22 @@ type NoticeCopy = ReturnType<typeof getReservationCopy>["notice"];
 
 function NoticeSection({ copy }: { copy: NoticeCopy }) {
   return (
-    <ScrollReveal>
-    <section className="border-t border-border pt-10 md:pt-12">
-      <div className="space-y-4">
-        <p className="eyebrow">
-          {copy.badge}
-        </p>
-        <h2 className="font-display-serif text-2xl font-normal leading-[1.4] text-foreground md:text-3xl">
-          {copy.title}
-        </h2>
-      </div>
-      <div className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
+    <section className={styles.note}>
+      <header className={styles.sectionHeader}>
+        <p className={styles.label}>{copy.badge}</p>
+        <h2 className={styles.title}>{copy.title}</h2>
+      </header>
+      <div className={styles.notes}>
         {copy.items.map((group) => (
-          <article
-            key={group.title}
-            className="border-t border-border pt-6"
-          >
-            <h3 className="font-display-serif text-base font-normal leading-[1.5] text-foreground">{group.title}</h3>
-            <ul className="mt-4 text-sm text-foreground/80">
-              {group.points.map((point) => (
-                <li key={point} className="flex items-center gap-3 border-b border-border py-2.5">
-                  <span className="h-px w-3 flex-shrink-0 bg-primary" />
-                  <span className="leading-relaxed">{point}</span>
-                </li>
-              ))}
+          <article key={group.title}>
+            <h3 className={styles.subheading}>{group.title}</h3>
+            <ul className={`${styles.points} ${styles.body}`}>
+              {group.points.map((point) => <li key={point}>{point}</li>)}
             </ul>
           </article>
         ))}
       </div>
     </section>
-    </ScrollReveal>
   );
 }
 
@@ -317,11 +190,11 @@ function getReservationCopy(locale: Locale) {
           icon: CalendarCheck,
         },
         {
-          label: isKo ? "전화 문의" : "Phone Reservation",
+          label: isKo ? "전화 문의" : "Phone enquiries",
           value: "010-5077-3962",
           note: isKo
             ? "평일 09:00 - 18:00 / 주말·공휴일 10:00 - 16:00"
-            : "Weekdays 09:00 - 18:00 · Weekends & holidays via prior booking",
+            : "Weekdays 09:00 - 18:00 · Weekends & holidays 10:00 - 16:00",
           cta: isKo ? "전화 걸기" : "Call now",
           href: "tel:01050773962",
           icon: Phone,

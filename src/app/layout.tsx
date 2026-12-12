@@ -1,24 +1,36 @@
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata } from 'next'
-import { Nanum_Myeongjo, Playfair_Display } from 'next/font/google'
+import localFont from 'next/font/local'
 
-import { SmoothScroll } from '@/components/common/SmoothScroll'
 import { SITE_URL } from '@/lib/site'
 
 import './globals.css'
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-playfair',
+const display = localFont({
+  src: '../../public/font/source-serif-pro.regular.otf',
+  variable: '--font-display',
   display: 'swap',
 })
 
-const nanumMyeongjo = Nanum_Myeongjo({
-  subsets: ['latin'],
-  weight: ['400', '700', '800'],
-  variable: '--font-nanum-myeongjo',
+const cormorant = localFont({
+  src: [
+    { path: '../../public/font/cormorant-garamond-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../../public/font/cormorant-garamond-latin-400-italic.woff2', weight: '400', style: 'italic' },
+  ],
+  variable: '--font-cormorant',
   display: 'swap',
+  preload: false,
+})
+
+const korean = localFont({
+  src: [
+    { path: '../../public/font/MaruBuri-Regular.otf', weight: '400' },
+    { path: '../../public/font/MaruBuri-SemiBold.otf', weight: '600' },
+  ],
+  variable: '--font-maru',
+  display: 'swap',
+  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -49,9 +61,9 @@ export default function RootLayout({
   children: React.ReactNode
 }): React.JSX.Element {
   return (
-    <html lang="ko" className={`${playfair.variable} ${nanumMyeongjo.variable}`}>
-      <body className="antialiased text-black">
-        <SmoothScroll>{children}</SmoothScroll>
+    <html lang="ko" className={`${display.variable} ${korean.variable} ${cormorant.variable}`}>
+      <body className="antialiased">
+        {children}
         <Analytics />
         <SpeedInsights />
         {/* Liquid Glass refraction filter — warps the backdrop behind .glass surfaces

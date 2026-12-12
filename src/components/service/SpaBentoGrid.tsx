@@ -1,6 +1,5 @@
 "use client";
 
-import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -105,7 +104,7 @@ type SpaBentoGridProps = {
 
 export function SpaBentoGrid({ copy }: SpaBentoGridProps) {
   return (
-    <ScrollReveal>
+    <div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:grid-rows-3 lg:gap-6 h-auto md:h-[900px]">
         {/* 1. THALAC Brand - Large Feature (2x2) */}
         <BentoCard
@@ -152,6 +151,6 @@ export function SpaBentoGrid({ copy }: SpaBentoGridProps) {
           description={copy.atmosphere.description}
         />
       </div>
-    </ScrollReveal>
+    </div>
   );
 }

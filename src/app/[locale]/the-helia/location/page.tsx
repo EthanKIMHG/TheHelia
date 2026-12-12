@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { LocationPageShowcase } from '@/components/pages/the-helia/location/LocationPageShowcase'
+import { LocationHeader, LocationPageShowcase } from '@/components/pages/the-helia/location/LocationPageShowcase'
 import { SubPageTemplate } from '@/components/SubPageTemplate'
 import {
   buildSubPageMetadata,
@@ -39,7 +39,8 @@ export default async function LocationPage({
 
   return (
     <>
-      <SubPageTemplate path={LOCATION_PAGE_PATH} localeOverride={normalizedLocale}>
+      <SubPageTemplate path={LOCATION_PAGE_PATH} localeOverride={normalizedLocale}
+        customHeader={<LocationHeader locale={normalizedLocale} />}>
         <LocationPageShowcase locale={normalizedLocale} />
       </SubPageTemplate>
       <script

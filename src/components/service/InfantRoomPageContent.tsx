@@ -1,7 +1,6 @@
 "use client";
 
 import { useOptionalThemeLocale } from "@/context/theme-locale-context";
-import { blobUrl } from "@/lib/media";
 
 import { SpaServiceBento } from "./SpaServiceBento";
 
@@ -43,16 +42,16 @@ const KOREAN_COPY = {
         title: "신생아실",
         description: "엄마의 품처럼 따뜻한 온도와 습도, 전문 간호 선생님들의 사랑이 가득한 공간입니다.\n24시간 세심한 케어로 아기의 편안함을 지켜드립니다.",
         images: [
-            blobUrl("img/infant/infant1.jpg"),
-            blobUrl("img/infant/infant2.jpg"),
-            blobUrl("img/infant/infant4.jpg"),
+            "/img/retreat/infant/infant1.webp",
+            "/img/retreat/infant/infant2.webp",
+            "/img/retreat/infant/infant4.webp",
         ],
         features: [
             {
                 title: "케어 & 모니터링",
                 items: [
                     "분리형 신생아실 운영 (교차 감염 예방)",
-                    "1:1 전담 케어 시스템",
+                    "전담 간호 인력의 신생아 돌봄",
                     "24시간 젤리캠 모니터링",
                 ],
             },
@@ -71,9 +70,9 @@ const KOREAN_COPY = {
         title: "사전 관찰실",
         description: "건강한 첫 만남을 위한 준비 공간입니다.\n입실 초기 모든 아기들은 이곳에서 세심한 컨디션 체크를 받습니다.",
         images: [
-            blobUrl("img/infant/infant3.jpg"),
-            blobUrl("img/infant/infant5.jpg"),
-            blobUrl("img/infant/infant6.jpg"),
+            "/img/retreat/infant/infant3.webp",
+            "/img/retreat/infant/infant5.webp",
+            "/img/retreat/infant/infant6.webp",
         ],
         features: [
             {
@@ -102,16 +101,16 @@ const ENGLISH_COPY = {
         title: "Newborn Room",
         description: "A space full of love from professional nurses, with warmth and humidity just like a mother's embrace.\nWe protect your baby's comfort with 24-hour meticulous care.",
         images: [
-            blobUrl("img/infant/infant1.jpg"),
-            blobUrl("img/infant/infant2.jpg"),
-            blobUrl("img/infant/infant4.jpg"),
+            "/img/retreat/infant/infant1.webp",
+            "/img/retreat/infant/infant2.webp",
+            "/img/retreat/infant/infant4.webp",
         ],
         features: [
             {
                 title: "Care & Monitoring",
                 items: [
                     "Separated newborn room (Infection prevention)",
-                    "1:1 Dedicated Care System",
+                    "Dedicated nursing care",
                     "24-hour Jelly Cam Monitoring",
                 ],
             },
@@ -130,9 +129,9 @@ const ENGLISH_COPY = {
         title: "Pre-Observation Room",
         description: "Preparation space for a healthy first meeting.\nAll babies receive meticulous condition checks here upon initial entry.",
         images: [
-            blobUrl("img/infant/infant3.jpg"),
-            blobUrl("img/infant/infant5.jpg"),
-            blobUrl("img/infant/infant6.jpg"),
+            "/img/retreat/infant/infant3.webp",
+            "/img/retreat/infant/infant5.webp",
+            "/img/retreat/infant/infant6.webp",
         ],
         features: [
             {

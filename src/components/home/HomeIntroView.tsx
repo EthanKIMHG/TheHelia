@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 
 import { useOptionalThemeLocale } from "@/context/theme-locale-context";
 import { DEFAULT_BLUR_DATA_URL } from "@/lib/blur-placeholder";
-import { blobUrl } from "@/lib/media";
 import clsx from "clsx";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
@@ -161,7 +160,7 @@ const KOREAN_COPY = {
         "아늑하고 쾌적한 프라이빗 공간에서 시간을 보내며 산후 회복에 집중하실 수 있습니다.",
       meta: "VIP · VVIP · PRESTIGE",
       image: {
-        src: blobUrl("img/room/prestige_livingroom2.jpg"),
+        src: "/img/retreat/room/prestige_livingroom2.webp",
         alt: "더헬리아 프레스티지 스위트 객실 전경",
       },
       bullets: [
@@ -177,7 +176,7 @@ const KOREAN_COPY = {
         "24시간 전문 간호 인력이 상주하며 아가들의 컨디션을 세심하게 살핍니다",
       meta: "24H Nursery",
       image: {
-        src: blobUrl("img/infant/infant2.jpg"),
+        src: "/img/retreat/infant/infant2.webp",
         alt: "더헬리아 산후조리원 신생아실 케어 공간",
       },
       bullets: [
@@ -220,7 +219,7 @@ const ENGLISH_COPY = {
         "Spend time in a cozy, comfortable private space while focusing on postpartum recovery.",
       meta: "VIP · VVIP · PRESTIGE",
       image: {
-        src: blobUrl("img/room/prestige_livingroom1.jpg"),
+        src: "/img/retreat/room/prestige_livingroom1.webp",
         alt: "Prestige suite room at The Helia postpartum care center",
       },
       bullets: [
@@ -236,7 +235,7 @@ const ENGLISH_COPY = {
         "Professional nursing staff are on site 24 hours a day, carefully monitoring each baby's condition.",
       meta: "24H Nursery",
       image: {
-        src: blobUrl("img/infant/infant2.jpg"),
+        src: "/img/retreat/infant/infant2.webp",
         alt: "Nursery care room at The Helia postpartum care center",
       },
       bullets: [

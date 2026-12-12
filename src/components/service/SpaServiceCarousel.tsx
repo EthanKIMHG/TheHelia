@@ -1,6 +1,5 @@
 "use client";
 
-import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { GlassCard } from "@/components/ui/glass/GlassCard";
 import { GlassIconButton } from "@/components/ui/glass/GlassIconButton";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -49,7 +48,7 @@ export function SpaServiceCarousel({
 
   return (
     <div className="space-y-14">
-      <ScrollReveal>
+      <div>
         <section>
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="text-center md:text-left">
@@ -114,9 +113,9 @@ export function SpaServiceCarousel({
             ))}
           </div>
         </section>
-      </ScrollReveal>
+      </div>
 
-      <ScrollReveal>
+      <div>
         <div className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {features.map((group) => (
             <GlassCard
@@ -140,7 +139,7 @@ export function SpaServiceCarousel({
             </GlassCard>
           ))}
         </div>
-      </ScrollReveal>
+      </div>
     </div>
   );
 }
