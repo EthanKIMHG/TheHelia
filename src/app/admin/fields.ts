@@ -1,3 +1,4 @@
+import { suiteIds } from '@/lib/cms/facilities'
 import { periods, roomTypes, spaPeriods, spaTypes, topics, destinations, type Content, type Copy, type Notice, newNotice } from '@/lib/cms/content'
 
 export const contactLabels = {
@@ -38,6 +39,12 @@ export function changes(prev: Content, next: Content) {
   for (const lang of ['ko','en'] as const) {
     const a = prev[lang], b = next[lang], prefix = lang.toUpperCase()+' · '
     fields<Omit<Copy,'notices'|'features'|'faq'>>(copyLabels,a,b,prefix)
+    for (const suite of suiteIds) {
+      next.facilities[lang][suite].forEach((group, i) => {
+        const old = prev.facilities[lang][suite][i]
+        fields({ title:'제목', items:'목록' }, old, group, prefix + suite.toUpperCase() + ' · ' + old.title + ' · ')
+      })
+    }
     a.notices.forEach((item, i) => {
       if (!b.notices.some(n => n.id === item.id)) add(prefix+'팝업 '+(i+1)+' 삭제', noticeName(item), '')
     })

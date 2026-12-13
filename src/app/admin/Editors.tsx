@@ -6,6 +6,7 @@ import { Hours, Schedule, Upload } from './Controls'
 import { destinations, koreaMinute, newNotice, noticeActive, periods, roomImages, roomTypes, spaPeriods, spaTypes, topics,
   type Content, type Copy, type Notice } from '@/lib/cms/content'
 import type { Locale } from '@/components/header/types'
+import { suiteIds, type SuiteId, type FacilityGroup } from '@/lib/cms/facilities'
 import { contactLabels, copyLabels, noticeName } from './fields'
 import s from './Admin.module.css'
 
@@ -61,6 +62,33 @@ export function Rates({ data, update, locale }: EditProps) {
       <div className={s.pair}>{(['packageLabel','preLabel'] as const).map(key=>
         <Field key={key} value={data[locale][key]} label={copyLabels[key]} set={v=>update({[locale]:{...data[locale],[key]:v}})} hint="표시하지 않으면 비워 두세요."/>)}</div>
     </Panel>}
+  </>
+}
+
+export function RoomEditor({ data, locale, update, suite, setSuite }: EditProps & {
+  suite: SuiteId
+  setSuite: (id: SuiteId) => void
+}) {
+  const rooms = data.facilities[locale]
+  const groups = rooms[suite]
+  function edit(index: number, patch: Partial<FacilityGroup>) {
+    const next = groups.map((group, i) => i === index ? { ...group, ...patch } : group)
+    update({ facilities: { ...data.facilities, [locale]: { ...rooms, [suite]: next } } })
+  }
+  return <>
+    <div className={s.tabs}>
+      {suiteIds.map(id => <button key={id} aria-pressed={suite === id} onClick={() => setSuite(id)}>
+        {id.toUpperCase()}
+      </button>)}
+    </div>
+    <div className={s.pair}>
+      {groups.map(({ title, items }, i) => (
+        <Panel key={i} title={title || '제목 입력'} note={`사진 아래 · ${i + 1}번째 열`}>
+          <Field label="제목" value={title} set={value => edit(i, { title: value })} />
+          <Field label="목록" rows={7} value={items} set={value => edit(i, { items: value })} />
+        </Panel>
+      ))}
+    </div>
   </>
 }
 

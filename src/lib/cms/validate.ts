@@ -1,4 +1,5 @@
 import { fileId, imageId } from './attachments'
+import { suiteIds } from './facilities'
 import { defaults, topics, destinations, type Content } from './content'
 
 // Reject missing or unexpected fields, including malformed nested lists, before publishing.
@@ -46,6 +47,10 @@ export function validate(data: Content, preview=false): string {
   for (const lang of ['ko','en'] as const) {
     const {notices, faq, features, promotions, packageLabel, preLabel, weekdayNote, weekendNote, ...fields} = data[lang]
     const prefix = lang === 'ko' ? '한국어 · ' : 'English · '
+    for (const suite of suiteIds) {
+      const invalid = data.facilities[lang][suite].findIndex(group => !group.title.trim() || !group.items.trim())
+      if (invalid >= 0) return prefix + suite.toUpperCase() + ' 객실 ' + (invalid + 1) + '번째 열의 제목과 목록을 입력해 주세요.'
+    }
     if (Object.values(fields).some(v => !v.trim()) || features.some(v => !v.trim())) return prefix + '문구, 방문 안내, 객실 혜택을 모두 입력해 주세요.'
     if (fields.hero.length > 80) return prefix + '홈 첫 문장은 80자까지 입력해 주세요.'
     if (!faq.length || new Set(faq.map(q => q.id)).size !== faq.length ||

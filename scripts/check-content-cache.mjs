@@ -90,19 +90,38 @@ try {
   first.data.ko.hero = 'cache-first-ko'
   first.data.en.hero = 'cache-first-en'
   const legacy = structuredClone(first)
+  delete legacy.data.facilities
   for (const copy of [legacy.data.ko, legacy.data.en]) {
+    copy.faq = copy.faq.filter(item => Number(item.id) < 11)
     const { id, ...notice } = copy.notices[0]
     copy.notice = notice
     delete copy.notices
   }
+  Object.assign(legacy.data.ko.faq.find(item => item.id === '1'), {
+    question:'보호자 출입 가능 시간은?',
+    answer:'∙ 보호자 지문 등록 이후 24시간 자유롭게 입출입이 가능합니다.',
+  })
+  legacy.data.en.faq.find(item => item.id === '1').answer = 'Custom access policy'
+  legacy.data.ko.arrival = '5층 안내 데스크에서 먼저 접수해 주세요. 담당자가 6층 상담실로 안내해 드립니다.'
+  legacy.data.en.arrival = 'Custom directions'
+  legacy.data.ko.features[2] = '보호자 식사 (주말 3끼, 총 12회)\n의전 서비스 (입실·퇴실 선택)\n기타 혜택'
   Object.assign(legacy.data.ko.notice, { enabled:true, title:'legacy-title', body:'legacy-body' })
   record = JSON.stringify(legacy)
   const migrated = await admin('GET')
   assert.equal(migrated.data.ko.notices[0].title, 'legacy-title')
+  assert.deepEqual(migrated.data.facilities, first.data.facilities)
+  assert.match(migrated.data.ko.faq.find(item => item.id === '1').answer, /출차할 때마다/)
+  assert.equal(migrated.data.en.faq.find(item => item.id === '1').answer, 'Custom access policy')
+  assert.equal(migrated.data.ko.faq.length, 21)
+  assert.equal(migrated.data.ko.arrival, first.data.ko.arrival)
+  assert.equal(migrated.data.en.arrival, 'Custom directions')
+  assert.equal(migrated.data.ko.features[2], '보호자 식사 12회 (입실 당일 점심 1회 + a)\n의전 서비스 1회 (조리원 -> 집)\n기타 혜택')
   const baseline = reads
   await visit('/ko', 'cache-first-ko')
   await visit('/en', 'cache-first-en')
   await visit('/ko/stories/faq', 'cache-first-ko')
+  await visit('/ko/room-suites/prestige', '보호자 식사 12회')
+  await visit('/en/room-suites/vvip', '2 partner meals')
   await visit('/ko', 'cache-first-ko')
   assert.equal(reads - baseline, 1, 'A single snapshot should serve all visitor routes')
   const next = structuredClone(migrated)
@@ -113,6 +132,12 @@ try {
     { ...original, id:'off', enabled:false, body:'unpublished-marker' },
   )
   next.data.en.notices = []
+  const invalidRoom = structuredClone(next)
+  invalidRoom.data.facilities.en.vvip[1].items = '  '
+  await admin('PUT', invalidRoom, 400)
+  next.data.facilities.ko.vip[0] = { title:'VIP 전용', items:'첫째 줄\n둘째 줄' }
+  next.data.facilities.en.prestige[3].title = 'Prestige extras'
+  next.data.ko.faq = next.data.ko.faq.filter(item => item.id !== '11')
   const invalid = structuredClone(next)
   invalid.data.ko.notices[1].id = original.id
   await admin('PUT', invalid, 400)
@@ -125,6 +150,8 @@ try {
   await visit('/ko', 'cache-new-ko')
   await visit('/ko', 'legacy-title')
   await visit('/ko', 'second-title')
+  await visit('/ko/room-suites/vip', '<li>첫째 줄</li><li>둘째 줄</li>')
+  await visit('/en/room-suites/prestige', 'Prestige extras')
   assert.equal(reads - baseline, 2, 'Publish must invalidate both languages')
   await admin('PUT', first, 409)
   await visit('/ko', 'cache-new-ko')
@@ -134,6 +161,10 @@ try {
   await admin('GET', undefined, 503)
   await admin('PUT', next, 503)
   assert.equal(reads - baseline, 3, 'Only admin should go directly to Redis')
+  offline = false
+  const saved = await admin('GET')
+  assert.deepEqual(saved.data.facilities, next.data.facilities)
+  assert.deepEqual(saved.data.ko.faq, next.data.ko.faq)
   console.log('PASS: cold fallback, recovery, shared cache, publication, conflict, warm outage, admin isolation')
 } finally {
   if (app && app.exitCode === null) {

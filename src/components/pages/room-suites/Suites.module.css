@@ -26,7 +26,7 @@
 .thumbs button { width:clamp(70px,7.7vw,126px); aspect-ratio:1.55; cursor:pointer }
 .thumbs button[aria-pressed=true] { outline:1px solid var(--ink); outline-offset:3px }
 .thumbs button:focus-visible { outline:3px solid #885c33; outline-offset:4px }
-.facilities { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2.3vw; margin-top:clamp(48px,5vw,88px) }
+.facilities { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2.3vw; margin-top:clamp(48px,5vw,88px); overflow-wrap:anywhere }
 .facilities h3,.group h3 { font:400 clamp(20px,1.55vw,29px)/1.5 var(--font-serif); letter-spacing:-.04em }
 .facilities h3 { border-bottom:1px solid var(--rule); padding-bottom:16px; margin-bottom:18px }
 .facilities li+li,.group li+li { margin-top:6px }
