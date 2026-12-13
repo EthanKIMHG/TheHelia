@@ -9,7 +9,7 @@ import { motion } from 'framer-motion'
 import s from './Suites.module.css'
 
 type SuiteId = 'prestige' | 'vvip' | 'vip'
-type Photo = { src: string; alt: string }
+type Photo = { src: string; alt: string; contain?: boolean }
 type Group = { title: string; items: string[] }
 
 function PhotoSet({ images, ko, compact = false }: { images: Photo[]; ko: boolean; compact?: boolean }) {
@@ -22,6 +22,7 @@ function PhotoSet({ images, ko, compact = false }: { images: Photo[]; ko: boolea
         if (Math.abs(x) > Math.max(55, Math.abs(y))) move(x < 0 ? 1 : -1)
       }}>
         <Image src={current.src} alt={current.alt} draggable={false} fill quality={90}
+          style={current.contain ? { objectFit: 'contain' } : undefined}
           sizes={compact ? '(max-width: 860px) 88vw, 42vw' : '(max-width: 1644px) 88vw, 1440px'} />
       </motion.div>
       <figcaption>
@@ -121,10 +122,15 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
       carousel: [
         { src: "/img/retreat/room/prestige_livingroom3.webp", alt: "PRESTIGE 거실과 침실" },
         { src: "/img/retreat/room/prestige9.webp", alt: "PRESTIGE 거실" },
+        { src: "/img/retreat/room/prestige_livingroom7.webp", alt: "PRESTIGE 거실에서 바라본 침실" },
         { src: "/img/retreat/room/prestige5.webp", alt: "PRESTIGE 침실" },
         { src: "/img/retreat/room/prestige8.webp", alt: "PRESTIGE 욕실" },
+        { src: "/img/retreat/room/prestige_bathroom2.webp", alt: "PRESTIGE 샤워 부스와 세면대" },
         { src: "/img/retreat/room/prestige_stoke_babychair1.webp", alt: "PRESTIGE 아기 침대" },
+        { src: "/img/retreat/room/prestige_medela_symphony.webp", alt: "PRESTIGE 메델라 심포니 유축기" },
+        { src: "/img/retreat/room/prestige_standbyme.webp", alt: "PRESTIGE LG 스탠바이미" },
         { src: "/img/retreat/room/prestige_styler.webp", alt: "PRESTIGE 스타일러" },
+        { src: "/img/retreat/room/prestige_livingroom5.webp", alt: "PRESTIGE 스타일러와 미니바" },
         { src: "/img/retreat/room/prestige_dyson.webp", alt: "PRESTIGE 다이슨 에어랩" },
       ],
       featureGroups: [
@@ -155,10 +161,15 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
       carousel: [
         { src: "/img/retreat/room/prestige_livingroom3.webp", alt: "PRESTIGE Living area and bedroom" },
         { src: "/img/retreat/room/prestige9.webp", alt: "PRESTIGE Lounge" },
+        { src: "/img/retreat/room/prestige_livingroom7.webp", alt: "PRESTIGE Bedroom from the lounge" },
         { src: "/img/retreat/room/prestige5.webp", alt: "PRESTIGE Bedroom" },
         { src: "/img/retreat/room/prestige8.webp", alt: "PRESTIGE Bathroom" },
+        { src: "/img/retreat/room/prestige_bathroom2.webp", alt: "PRESTIGE Shower and vanity" },
         { src: "/img/retreat/room/prestige_stoke_babychair1.webp", alt: "PRESTIGE Crib" },
+        { src: "/img/retreat/room/prestige_medela_symphony.webp", alt: "PRESTIGE Medela Symphony breast pump" },
+        { src: "/img/retreat/room/prestige_standbyme.webp", alt: "PRESTIGE LG StanbyME" },
         { src: "/img/retreat/room/prestige_styler.webp", alt: "PRESTIGE Clothing care" },
+        { src: "/img/retreat/room/prestige_livingroom5.webp", alt: "PRESTIGE Styler and minibar" },
         { src: "/img/retreat/room/prestige_dyson.webp", alt: "PRESTIGE Dyson Airwrap" },
       ],
       featureGroups: [
@@ -191,6 +202,9 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
       carousel: [
         { src: "/img/retreat/room/vvip2.webp", alt: "VVIP 입구" },
         { src: "/img/retreat/room/vvip_livingroom2.webp", alt: "VVIP 침실" },
+        { src: "/img/retreat/room/vvip_sagepole_babybed.webp", alt: "VVIP 세이지폴 아기 침대" },
+        { src: "/img/retreat/room/vvip_window.webp", alt: "VVIP 창가 안마의자" },
+        { src: "/img/retreat/room/suite_lounge.webp", alt: "VVIP 소파와 TV" },
         { src: "/img/retreat/room/vvip5.webp", alt: "VVIP 욕실" },
         { src: "/img/retreat/room/vvip6.webp", alt: "VVIP 세면대" },
         { src: "/img/retreat/room/vvip7.webp", alt: "VVIP 스타일러" },
@@ -223,6 +237,9 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
       carousel: [
         { src: "/img/retreat/room/vvip2.webp", alt: "VVIP Entrance" },
         { src: "/img/retreat/room/vvip_livingroom2.webp", alt: "VVIP Bedroom" },
+        { src: "/img/retreat/room/vvip_sagepole_babybed.webp", alt: "VVIP Sagepole crib" },
+        { src: "/img/retreat/room/vvip_window.webp", alt: "VVIP Massage chair by the window" },
+        { src: "/img/retreat/room/suite_lounge.webp", alt: "VVIP Sofa and TV" },
         { src: "/img/retreat/room/vvip5.webp", alt: "VVIP Bathroom" },
         { src: "/img/retreat/room/vvip6.webp", alt: "VVIP Vanity" },
         { src: "/img/retreat/room/vvip7.webp", alt: "VVIP Clothing care" },
@@ -257,7 +274,12 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
       carousel: [
         { src: "/img/headerpreview/vip.webp", alt: "VIP 침실" },
         { src: "/img/retreat/room/vip_livingroom2.webp", alt: "VIP 객실 전경" },
+        { src: "/img/retreat/room/vip_livingroom5.webp", alt: "VIP 침대와 안마의자" },
+        { src: "/img/retreat/room/suite_lounge.webp", alt: "VIP 소파와 TV" },
+        { src: "/img/retreat/room/vip_bathroom1.webp", alt: "VIP 샤워 부스와 세면대" },
         { src: "/img/retreat/room/vip.webp", alt: "VIP 세면대" },
+        { src: "/img/retreat/room/vip_styler2.webp", alt: "VIP 스타일러", contain: true },
+        { src: "/img/retreat/room/vip_medela_lactina.webp", alt: "VIP 메델라 락티나 유축기" },
       ],
       featureGroups: [
         {
@@ -287,7 +309,12 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
       carousel: [
         { src: "/img/headerpreview/vip.webp", alt: "VIP Bedroom" },
         { src: "/img/retreat/room/vip_livingroom2.webp", alt: "VIP Room overview" },
+        { src: "/img/retreat/room/vip_livingroom5.webp", alt: "VIP Bed and massage chair" },
+        { src: "/img/retreat/room/suite_lounge.webp", alt: "VIP Sofa and TV" },
+        { src: "/img/retreat/room/vip_bathroom1.webp", alt: "VIP Shower and vanity" },
         { src: "/img/retreat/room/vip.webp", alt: "VIP Vanity" },
+        { src: "/img/retreat/room/vip_styler2.webp", alt: "VIP LG Styler", contain: true },
+        { src: "/img/retreat/room/vip_medela_lactina.webp", alt: "VIP Medela Lactina breast pump" },
       ],
       featureGroups: [
          {
