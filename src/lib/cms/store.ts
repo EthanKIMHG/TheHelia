@@ -1,8 +1,9 @@
 import 'server-only'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { mkdir, readFile, rename, writeFile, unlink } from 'node:fs/promises'
 import path from 'node:path'
 import { cache } from 'react'
+import { revalidateTag, unstable_cache } from 'next/cache'
 import { connection } from 'next/server'
 import { defaults, publicContent, type Content, type Snapshot } from './content'
 import { validate } from './validate'
@@ -17,11 +18,11 @@ const empty = { version: '', data: defaults }
 export const remote = !!endpoint && !!token
 export const storageReady = remote || (!process.env.VERCEL && !endpoint && !token)
 
-async function redis(...command: (string | number)[]) {
+async function redis(command: (string | number)[], timeout = 4500) {
   if (!endpoint?.startsWith('https://') || !token) throw new Error('Storage unavailable')
   const response = await fetch(endpoint, {
     method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-    body: JSON.stringify(command), cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(4500),
+    body: JSON.stringify(command), cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(timeout),
   })
   if (!response.ok) throw new Error('Storage unavailable')
   const reply = await response.json()
@@ -29,9 +30,9 @@ async function redis(...command: (string | number)[]) {
   return reply.result
 }
 
-export async function readContent(): Promise<Snapshot> {
+export async function readContent(timeout?: number): Promise<Snapshot> {
   if (!storageReady) throw new Error('Storage not configured')
-  const raw = remote ? await redis('GET', key) : await readFile(file, 'utf8').catch(error => {
+  const raw = remote ? await redis(['GET', key], timeout) : await readFile(file, 'utf8').catch(error => {
     if (error.code === 'ENOENT') return null
     throw error
   })
@@ -55,10 +56,26 @@ export async function readContent(): Promise<Snapshot> {
   return result
 }
 
+// Scope the server cache to the backing database and environment, never to a credential.
+const contentTag = key + ':' + createHash('sha256').update(endpoint ?? '').digest('hex').slice(0, 16)
+const visitorSnapshot = unstable_cache(
+  async () => (await readContent(1800)).data,
+  [contentTag],
+  { tags: [contentTag], revalidate: 300 },
+)
+
 export const siteContent = cache(async (locale: Locale) => {
   if (!storageReady) return publicContent(defaults, locale)
   await connection()
-  const { data } = await readContent()
+  let data: Content
+  try {
+    data = remote ? await visitorSnapshot() : (await readContent()).data
+  } catch {
+    // Keep errors outside unstable_cache so defaults never replace the last good entry.
+    console.warn('[cms] No visitor snapshot available. Serving built-in content.')
+    data = defaults
+  }
+  // Recompute scheduled visibility on every request, including cache hits.
   return publicContent(data, locale)
 })
 
@@ -67,13 +84,15 @@ export async function publish(version: string, data: Content) {
   const next = { version: new Date().toISOString(), data }
   const raw = JSON.stringify(next)
   if (remote) {
-    const result = await redis('EVAL', `
+    const result = await redis(['EVAL', `
       local old = redis.call("GET",KEYS[1])
       local version = old and cjson.decode(old).version or ""
       if version ~= ARGV[1] then return 0 end
       redis.call("SET",KEYS[1],ARGV[2])
-      return 1`, 1, key, version, raw)
-    return result === 1 ? next : null
+      return 1`, 1, key, version, raw])
+    if (result !== 1) return null
+    revalidateTag(contentTag)
+    return next
   }
   if (!storageReady) throw new Error('Storage not configured')
   await mkdir(directory, { recursive: true })
@@ -94,10 +113,10 @@ let attempts = 0
 let reset = 0
 export async function withinLoginLimit() {
   if (remote) {
-    const count = await redis('EVAL', `
+    const count = await redis(['EVAL', `
       local n = redis.call("INCR",KEYS[1])
       if n == 1 then redis.call("EXPIRE",KEYS[1],60) end
-      return n`, 1, key + ':login')
+      return n`, 1, key + ':login'])
     return count <= 12
   }
   if (Date.now() >= reset) { reset = Date.now() + 60000; attempts = 0 }

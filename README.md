@@ -58,6 +58,13 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 공지 업로드에는 별도의 비공개 Vercel Blob 저장소가 필요합니다. 해당 저장소의 읽기·쓰기 토큰을 서버 환경 변수 `HELIA_BLOB_READ_WRITE_TOKEN`으로 설정합니다. 기존 공개 이미지용 토큰과 구분하고 Preview와 Production을 분리합니다.
 
+### 방문자 콘텐츠 캐시
+
+- Redis를 연결하면 한국어와 영어 화면이 서버의 Next.js Data Cache 한 건을 공유합니다. 게시에 성공하면 해당 태그를 무효화해 다음 방문 때 새 내용을 읽습니다. 열어 둔 화면에는 새로고침이 필요합니다. 5분이 지난 캐시는 다음 요청에서 기존 값을 제공하며 갱신을 시도합니다.
+- 예약 공지는 캐시를 읽은 뒤 매 요청마다 한국 시간으로 판단합니다. 로그인, 관리자 조회와 저장, 공지 첨부 공개 여부 확인은 항상 저장소를 직접 사용합니다.
+- Redis 장애 시 기존 캐시를 이용합니다. 캐시가 없고 읽기까지 실패하면 사이트 기본 문구와 요금이 표시되고 공지는 숨겨집니다. 이 기본값을 장애 중에 캐시로 저장하지 않습니다. 관리자 저장 실패는 오류로 표시됩니다.
+- 로컬 회귀 테스트는 `pnpm build` 후 `node scripts/check-content-cache.mjs`로 실행합니다. 테스트에는 OpenSSL이 필요하며 임시 로컬 HTTPS 서버로 Redis 응답과 장애를 재현합니다.
+
 ## Link
 
 - Live: [https://thehelia.co.kr](https://thehelia.co.kr)
