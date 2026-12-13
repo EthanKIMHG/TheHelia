@@ -52,6 +52,7 @@ export async function readContent(timeout?: number): Promise<Snapshot> {
   }
   for (const lang of ['ko','en'] as const) {
     const copy: Copy & { notice?: Partial<Notice> } = result.data[lang]
+    if (copy && !Object.hasOwn(copy, 'faqTitles')) copy.faqTitles = defaults[lang].faqTitles
     if (copy?.notice && !Object.hasOwn(copy, 'notices')) {
       copy.notices = [{ ...newNotice('original'), ...copy.notice }]
       delete copy.notice
@@ -77,7 +78,7 @@ export async function readContent(timeout?: number): Promise<Snapshot> {
 const contentTag = key + ':' + createHash('sha256').update(endpoint ?? '').digest('hex').slice(0, 16)
 const visitorSnapshot = unstable_cache(
   async () => (await readContent(1800)).data,
-  [contentTag, 'facilities-v3'],
+  [contentTag, 'faq-titles-v4'],
   { tags: [contentTag], revalidate: 300 },
 )
 

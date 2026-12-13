@@ -136,6 +136,10 @@ export function TextEditor({ data, update, locale, page }: EditProps & {page:str
 export function Questions({data,locale,update}:EditProps) {
   const copy = data[locale]
   const [current,select] = useState('')
+  function renameTopic(id: string, title: string) {
+    const faqTitles = { ...copy.faqTitles, [id]: title }
+    update({ [locale]: { ...copy, faqTitles } })
+  }
   const write = (faq:Copy['faq'])=>update({[locale]:{...copy,faq}})
   const edit = (id:string,patch:Partial<Copy['faq'][number]>) => write(copy.faq.map(q=>q.id===id?{...q,...patch}:q))
   function add(group:string) {
@@ -144,15 +148,19 @@ export function Questions({data,locale,update}:EditProps) {
     select(id)
     requestAnimationFrame(()=>document.getElementById('q-'+id)?.scrollIntoView({block:'center'}))
   }
-  return <>{topics.map(group=><section key={group.id} className={s.panel}>
-    <div className={s.panelTitle}><h2>{group.ko}</h2>
+  return <>{topics.map(group=><section key={group.id} className={s.panel} aria-label={copy.faqTitles[group.id] || group[locale]}>
+    <div className={s.panelTitle}>
+      <label className={s.topicTitle}>주제명
+        <input value={copy.faqTitles[group.id]} maxLength={80} placeholder={group[locale]}
+          onChange={e => renameTopic(group.id, e.target.value)} />
+      </label>
       <button className={s.link} onClick={()=>add(group.id)} disabled={copy.faq.length>=80}><Plus/>질문 추가</button></div>
     {copy.faq.filter(q=>q.group===group.id).map(q=><div className={s.question} id={'q-'+q.id} key={q.id}>
       <button aria-expanded={current===q.id} onClick={()=>select(current===q.id?'':q.id)}>
         <span>Q</span>{q.question || '새 질문'}<ChevronDown/></button>
       {current===q.id && <div className={s.fields}>
         <label className={s.field}>분류<select value={q.group} onChange={e=>edit(q.id,{group:e.target.value})}>
-          {topics.map(t=><option key={t.id} value={t.id}>{t.ko}</option>)}</select></label>
+          {topics.map(t=><option key={t.id} value={t.id}>{copy.faqTitles[t.id] || t[locale]}</option>)}</select></label>
         <Field label="질문" value={q.question} set={v=>edit(q.id,{question:v})}/>
         <Field label="답변" value={q.answer} rows={7} set={v=>edit(q.id,{answer:v})}
           hint="전화번호는 {phone}, 카카오톡 ID는 {kakao}로 입력하면 연락처 변경 시 함께 바뀝니다."/>

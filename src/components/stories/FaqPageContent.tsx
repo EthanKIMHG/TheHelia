@@ -8,7 +8,7 @@ import styles from '@/components/ui/EditorialPages.module.css'
 import { useOptionalThemeLocale } from '@/context/theme-locale-context'
 
 export function FaqPageContent(): React.JSX.Element {
-  const { copy: { faq }, contact } = useContent()
+  const { copy: { faq, faqTitles }, contact } = useContent()
   const groups = topics.filter(group => faq.some(q => q.group === group.id))
   const context = useOptionalThemeLocale()
   const locale = context?.locale ?? 'ko'
@@ -20,7 +20,7 @@ export function FaqPageContent(): React.JSX.Element {
         <h2 className={styles.label}>{isKo ? '질문 주제' : 'Browse by topic'}</h2>
         <nav className={styles.index} aria-label={isKo ? '질문 주제' : 'Question topics'}>
           {groups.map((group, index) => (
-            <a key={group.id} href={`#faq-${group.id}`}><span>{group[locale]}</span><span aria-hidden>{String(index + 1).padStart(2, '0')}</span></a>
+            <a key={group.id} href={`#faq-${group.id}`}><span>{faqTitles[group.id]}</span><span aria-hidden>{String(index + 1).padStart(2, '0')}</span></a>
           ))}
         </nav>
         <div className={styles.faqContact}>
@@ -33,7 +33,7 @@ export function FaqPageContent(): React.JSX.Element {
           <section key={group.id} id={`faq-${group.id}`} className={styles.faqGroup} aria-labelledby={`faq-heading-${group.id}`}>
             <header className={styles.groupHeader}>
               <span className={styles.number} aria-hidden>{String(groupIndex + 1).padStart(2, '0')}</span>
-              <h2 id={`faq-heading-${group.id}`} className={styles.subheading}>{group[locale]}</h2>
+              <h2 id={`faq-heading-${group.id}`} className={styles.subheading}>{faqTitles[group.id]}</h2>
             </header>
             {faq.filter(q => q.group === group.id).map((item, index) => {
               return (
