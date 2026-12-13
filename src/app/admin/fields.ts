@@ -38,7 +38,7 @@ export function changes(prev: Content, next: Content) {
   fields(contactLabels,prev.contact,next.contact)
   for (const lang of ['ko','en'] as const) {
     const a = prev[lang], b = next[lang], prefix = lang.toUpperCase()+' · '
-    fields<Omit<Copy,'notices'|'features'|'faq'>>(copyLabels,a,b,prefix)
+    fields<Omit<Copy,'notices'|'features'|'faq'|'faqTitles'>>(copyLabels,a,b,prefix)
     for (const suite of suiteIds) {
       next.facilities[lang][suite].forEach((group, i) => {
         const old = prev.facilities[lang][suite][i]
@@ -68,11 +68,20 @@ export function changes(prev: Content, next: Content) {
       }
     })
     b.features.forEach((v,i) => add(prefix+roomTypes[i]+' 혜택',a.features[i],v))
-    const describe = (q?:Copy['faq'][number]) => q ? [topics.find(t=>t.id===q.group)?.ko,q.question,q.answer].join('\n') : ''
+    for (const { id } of topics) {
+      add(prefix+'FAQ 주제명', a.faqTitles[id], b.faqTitles[id])
+    }
+    const describe = (q: Copy['faq'][number] | undefined, copy: Copy) =>
+      q ? [copy.faqTitles[q.group], q.question, q.answer].join('\n') : ''
     const ids = new Set([...a.faq,...b.faq].map(q=>q.id))
     for (const id of ids) {
       const old = a.faq.find(q=>q.id===id), item = b.faq.find(q=>q.id===id)
-      add(prefix+'FAQ '+(!item ? '삭제' : !old ? '추가' : '수정'),describe(old),describe(item))
+      if (old && item && old.group === item.group && old.question === item.question && old.answer === item.answer) continue
+      rows.push({
+        label: prefix+'FAQ '+(!item ? '삭제' : !old ? '추가' : '수정'),
+        before: describe(old, a),
+        after: describe(item, b),
+      })
     }
   }
   return rows

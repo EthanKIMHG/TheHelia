@@ -91,6 +91,8 @@
 .popupRow span:first-child { color:var(--warm); font-variant-numeric:tabular-nums }
 .popupRow span+span { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 .popupRow small { display:block; font-weight:400; margin-top:2px }
+.topicTitle { display:flex; align-items:center; gap:12px; flex:1; min-width:0; max-width:540px; font-size:14px; white-space:nowrap; color:var(--muted) }
+.topicTitle + button { flex:none }
 .question { border-bottom:1px solid var(--line) }
 .question:last-child { border:0 }
 .question>button { padding:18px 26px; width:100%; justify-content:flex-start; gap:16px; text-align:left; font-size:15px }

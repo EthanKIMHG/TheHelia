@@ -45,7 +45,7 @@ export function validate(data: Content, preview=false): string {
   if (!/^-?\d+(\.\d+)?$/.test(c.lat) || !/^-?\d+(\.\d+)?$/.test(c.lng) || Math.abs(+c.lat)>90 || Math.abs(+c.lng)>180)
     return '지도 위도와 경도를 확인해 주세요.'
   for (const lang of ['ko','en'] as const) {
-    const {notices, faq, features, promotions, packageLabel, preLabel, weekdayNote, weekendNote, ...fields} = data[lang]
+    const {notices, faq, faqTitles, features, promotions, packageLabel, preLabel, weekdayNote, weekendNote, ...fields} = data[lang]
     const prefix = lang === 'ko' ? '한국어 · ' : 'English · '
     for (const suite of suiteIds) {
       const invalid = data.facilities[lang][suite].findIndex(group => !group.title.trim() || !group.items.trim())
@@ -53,6 +53,8 @@ export function validate(data: Content, preview=false): string {
     }
     if (Object.values(fields).some(v => !v.trim()) || features.some(v => !v.trim())) return prefix + '문구, 방문 안내, 객실 혜택을 모두 입력해 주세요.'
     if (fields.hero.length > 80) return prefix + '홈 첫 문장은 80자까지 입력해 주세요.'
+    if (Object.values(faqTitles).some(title => !title.trim() || title.length > 80))
+      return prefix + 'FAQ 주제명은 1~80자로 입력해 주세요.'
     if (!faq.length || new Set(faq.map(q => q.id)).size !== faq.length ||
       faq.some(q => !q.id || !topics.some(t=>t.id===q.group) || !q.question.trim() || !q.answer.trim()))
       return prefix + '자주 묻는 질문의 주제, 질문과 답변을 확인해 주세요.'

@@ -73,8 +73,8 @@ const KOREAN_COPY = {
       desc: "프랑스 유기농 베이비 스킨케어 브랜드 쁘리마쥬(Primage)의 제품을 사용합니다. 아기의 표정과 몸짓을 살피며 부드럽게 마사지합니다.",
     },
     point4: {
-      title: "1:1 목욕 교육 & 실습",
-      desc: "스파 후 진행되는 1:1 목욕 교육을 통해, 단순히 보는 것을 넘어 전문가의 코칭 아래 직접 아이를 목욕시켜 보는 실습 기회를 제공합니다.",
+      title: "쁘리마쥬 베이비 스킨케어",
+      desc: "쁘리마쥬의 베이비 라인에는 머리와 몸을 함께 씻는 바스&샴푸, 목욕 후 바르는 보습 로션, 부드러운 마사지를 위한 유기농 오일이 있습니다.",
     },
   },
 };
@@ -118,8 +118,8 @@ const ENGLISH_COPY = {
       desc: "We use products from Primage, a French organic baby skincare brand. During the massage, we follow your baby’s cues with a gentle touch.",
     },
     point4: {
-      title: "1:1 Bathing Education",
-      desc: "After the spa, we provide 1:1 bathing education where you can directly practice bathing your baby under expert coaching.",
+      title: "Primage Baby Skincare",
+      desc: "Primage’s baby care range includes a hair and body wash, a moisturizing lotion for after bath time and an organic oil for gentle massage.",
     },
   },
 };

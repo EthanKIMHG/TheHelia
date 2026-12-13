@@ -98,7 +98,7 @@
 .step .label { margin-bottom:.5rem; }
 .notes { display:grid; gap:2rem; }
 .notes .subheading { margin-bottom:1rem; }
-.faqLayout { display:grid; gap:3rem; }
+.faqLayout { display:grid; gap:3rem; overflow-wrap:anywhere; }
 .index { margin-top:2rem; display:flex; flex-direction:column; border-top:1px solid var(--editorial-line); }
 .index a { display:flex; justify-content:space-between; gap:1rem; font:400 .9375rem/1.8 var(--font-sans); padding:1rem 0; border-bottom:1px solid var(--editorial-line); }
 .index a:hover { color:#8a6746; }

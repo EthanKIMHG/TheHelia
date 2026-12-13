@@ -101,6 +101,7 @@ function languageDefaults(locale: Locale) {
     promotions: promotions.join('\n'),
     notes: notes.join('\n'),
     features: isKo ? koFeatures : enFeatures,
+    faqTitles: Object.fromEntries(topics.map(topic => [topic.id, topic[locale]])),
     faq: topics.flatMap(group => group.items.map(i => ({
       id: String(i), group: group.id, question: FAQ_ITEMS[i].question[locale],
       answer: FAQ_ITEMS[i].answer[locale],

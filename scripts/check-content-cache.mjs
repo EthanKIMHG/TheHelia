@@ -92,6 +92,7 @@ try {
   const legacy = structuredClone(first)
   delete legacy.data.facilities
   for (const copy of [legacy.data.ko, legacy.data.en]) {
+    delete copy.faqTitles
     copy.faq = copy.faq.filter(item => Number(item.id) < 11)
     const { id, ...notice } = copy.notices[0]
     copy.notice = notice
@@ -110,6 +111,8 @@ try {
   const migrated = await admin('GET')
   assert.equal(migrated.data.ko.notices[0].title, 'legacy-title')
   assert.deepEqual(migrated.data.facilities, first.data.facilities)
+  assert.deepEqual(migrated.data.ko.faqTitles, first.data.ko.faqTitles)
+  assert.deepEqual(migrated.data.en.faqTitles, first.data.en.faqTitles)
   assert.match(migrated.data.ko.faq.find(item => item.id === '1').answer, /출차할 때마다/)
   assert.equal(migrated.data.en.faq.find(item => item.id === '1').answer, 'Custom access policy')
   assert.equal(migrated.data.ko.faq.length, 21)
@@ -135,6 +138,13 @@ try {
   const invalidRoom = structuredClone(next)
   invalidRoom.data.facilities.en.vvip[1].items = '  '
   await admin('PUT', invalidRoom, 400)
+  const invalidTitles = structuredClone(next)
+  invalidTitles.data.ko.faqTitles.care = '  '
+  await admin('PUT', invalidTitles, 400)
+  invalidTitles.data.ko.faqTitles.care = 'a'.repeat(81)
+  await admin('PUT', invalidTitles, 400)
+  next.data.ko.faqTitles.care = '입실과 면회 안내'
+  next.data.en.faqTitles.baby = 'Feeding and nursery care'
   next.data.facilities.ko.vip[0] = { title:'VIP 전용', items:'첫째 줄\n둘째 줄' }
   next.data.facilities.en.prestige[3].title = 'Prestige extras'
   next.data.ko.faq = next.data.ko.faq.filter(item => item.id !== '11')
@@ -152,6 +162,8 @@ try {
   await visit('/ko', 'second-title')
   await visit('/ko/room-suites/vip', '<li>첫째 줄</li><li>둘째 줄</li>')
   await visit('/en/room-suites/prestige', 'Prestige extras')
+  await visit('/ko/stories/faq', '입실과 면회 안내')
+  await visit('/en/stories/faq', 'Feeding and nursery care')
   assert.equal(reads - baseline, 2, 'Publish must invalidate both languages')
   await admin('PUT', first, 409)
   await visit('/ko', 'cache-new-ko')
@@ -165,6 +177,8 @@ try {
   const saved = await admin('GET')
   assert.deepEqual(saved.data.facilities, next.data.facilities)
   assert.deepEqual(saved.data.ko.faq, next.data.ko.faq)
+  assert.deepEqual(saved.data.ko.faqTitles, next.data.ko.faqTitles)
+  assert.deepEqual(saved.data.en.faqTitles, next.data.en.faqTitles)
   console.log('PASS: cold fallback, recovery, shared cache, publication, conflict, warm outage, admin isolation')
 } finally {
   if (app && app.exitCode === null) {
