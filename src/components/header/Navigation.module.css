@@ -25,18 +25,21 @@
 .bar a { display:inline-flex; align-items:center; min-height:44px }
 .actions a:last-child { border:1px solid; padding-inline:2.1vw; font-family:var(--font-korean); font-size:clamp(14px,1.04vw,17px); transition:background .25s }
 .actions a:last-child:hover { background: #9e887332 }
-.menu { width:100%; height:100dvh; max-width:none; max-height:none; background:var(--background); color:var(--foreground) }
-.menu .bar { position:sticky }
-.menu .toggle span:first-child { border:0 }
-.menu .toggle span:first-child::before,.menu .toggle span:first-child::after { content:''; position:absolute; top:50%; width:100%; left:0; height:1px; background:currentColor; transform:rotate(45deg) }
-.menu .toggle span:first-child::after { transform:rotate(-45deg) }
-.directory { display:grid; grid-template-columns: 55% 45%; min-height:calc(100dvh - var(--bar-height)) }
-.directory nav { align-self:center; padding:3vw 6vw }
-.directory section { border-bottom:1px solid var(--border); padding:clamp(10px,1.5vw,32px) 0 }
-.directory h2 { font-size:clamp(23px,2.3vw,40px) }
-.directory nav div { display:flex; gap:0 1.6rem; flex-wrap:wrap; margin-top:.25rem }
-.directory a { display:inline-flex; align-items:center; min-height:42px; color:var(--secondary); font: 400 16px/1.5 var(--font-sans) }
-.directory a:is(:hover,[aria-current]) { color:var(--foreground); text-decoration:underline; text-underline-offset:6px }
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  background: transparent;
+  color: var(--foreground);
+}
+.menu::backdrop { background: transparent }
 .bar[data-overlay=false] {
   inset: 12px clamp(12px, 2vw, 36px) auto;
   max-width: 70rem;
@@ -49,19 +52,12 @@
   border-radius: var(--radius-pill);
 }
 .bar[data-overlay=false] .actions a:last-child { border-radius:var(--radius-pill) }
-.preview img { object-fit: cover }
-.preview { position:relative; animation:show .4s ease }
-@keyframes show { from {opacity:.5} }
 @media(max-width:800px) {
   .bar { padding-inline:5vw }
   .bar[data-overlay=false] { inset:8px 8px auto; padding-inline:4vw; height:54px }
-  .toggle span:last-child,.actions a:first-child,.preview { display:none }
+  .toggle span:last-child,.actions a:first-child { display:none }
   .logo { width:clamp(96px,26vw,116px) }
   .actions a:last-child { font-size:12px; min-height:36px; padding-inline:2vw; letter-spacing:0; white-space:nowrap }
-  .directory { display:block }
-  .directory nav { padding-block:24px }
-  .directory nav div { gap:0 1.2rem }
-  .directory a { font-size:15px; min-height:44px }
 }
 
 /* On the landing page the menu follows the edges of the lobby photo. */
@@ -76,18 +72,8 @@
   height:clamp(68px,5.3vw,86px);
 }
 .bar[data-home=true] .actions a:last-child { border-radius:0; transition:background .28s,color .28s }
-.menu[data-home=true] { background:#3b2a20; color:#fffcf5; isolation:isolate; overscroll-behavior:contain }
-.menu[data-home=true] .bar { position:relative; color:inherit; background:transparent; border:none }
-.menu[data-home=true][open] { animation:unveil .42s ease-out }
-.menu[data-home=true]::backdrop { background:#37221855 }
-@keyframes unveil { from { opacity:0 } }
 @media(max-width:800px) {
   .bar[data-home=true],.bar[data-home=true][data-overlay=false] { padding-inline:5vw; height:60px }
-  .menu[data-home=true] .actions a:first-child { display:inline-flex; min-width:44px; justify-content:flex-end }
-  .menu[data-home=true] .actions a:last-child { display:none }
-}
-@media(prefers-reduced-motion:reduce) {
-  .menu[data-home=true][open] { animation:none }
 }
 
 .start,.quick { display:flex; align-items:center; gap:2.4vw }
@@ -107,8 +93,6 @@
   .toggle { min-width:44px }
   .bar[data-home=true] .actions a { min-height:44px }
   .bar[data-home=true][data-overlay=false] .brand { transform:none }
-  .menu[data-home=true][open] { animation-duration:.25s }
-  .menu[data-home=true] .bar { position:sticky; top:0; background:#30251ef2 }
   .bar[data-home=true][data-overlay=true] { height:clamp(68px,5.3vw,86px) }
 }
 @media(max-width:800px) {
