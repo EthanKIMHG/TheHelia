@@ -1,0 +1,34 @@
+.curtain {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  color: #fbf7ee;
+  background: #303126;
+}
+.curtain[open] { display: grid; place-items: center }
+.curtain::backdrop { background: transparent }
+.mark {
+  width: clamp(72px, 7.2vw, 118px);
+  aspect-ratio: 610 / 755;
+  background: url('/img/logo/page_logo_white.png') center / contain no-repeat;
+  animation: focusMark .4s .22s cubic-bezier(.22,.65,.23,1) backwards;
+}
+.curtain[data-phase=reveal] .mark { animation: soften .28s .1s ease-in both }
+@keyframes focusMark {
+  from { opacity: 0; filter: blur(7px); clip-path: inset(100% 0 0); transform: translateY(10px) }
+  to { opacity: 1; filter: blur(0); clip-path: inset(0); transform: none }
+}
+@keyframes soften {
+  to { opacity: 0; filter: blur(6px); transform: translateY(-9px) }
+}
+@media (max-width:960px) {
+  .mark { animation-duration: .28s; animation-delay: .16s }
+  .curtain[data-phase=reveal] .mark { animation-duration: .22s; animation-delay: .05s }
+}

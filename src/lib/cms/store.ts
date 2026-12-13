@@ -5,7 +5,7 @@ import path from 'node:path'
 import { cache } from 'react'
 import { revalidateTag, unstable_cache } from 'next/cache'
 import { connection } from 'next/server'
-import { defaults, publicContent, type Content, type Snapshot } from './content'
+import { defaults, publicContent, roomTypes, vvipMeals, type Content, type Snapshot } from './content'
 import { validate } from './validate'
 import type { Locale } from '@/components/header/types'
 
@@ -53,6 +53,15 @@ export async function readContent(timeout?: number): Promise<Snapshot> {
     if (copy?.notice) copy.notice = {...defaults[lang].notice, ...copy.notice}
   }
   if (typeof result.version !== 'string' || validate(result.data)) throw new Error('Invalid site content')
+  // Update only the former default meal line in previously saved VVIP plans.
+  const previousMeal = { ko: '보호자 식사 (토요일 점심 1회 특식)', en: 'Partner Meal (Sat. Special Lunch)' }
+  const vvip = roomTypes.indexOf('VVIP')
+  for (const lang of ['ko', 'en'] as const) {
+    const { features } = result.data[lang]
+    features[vvip] = features[vvip].split('\n')
+      .map(line => line.trim() === previousMeal[lang] ? vvipMeals[lang] : line)
+      .join('\n')
+  }
   return result
 }
 

@@ -225,8 +225,8 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "신생아실",
         },
         description: {
-          en: "Explore two nursery wings and round-the-clock care.",
-          ko: "두 동으로 나누어 운영하는 신생아실과 24시간 돌봄을 소개합니다.",
+          en: "Explore Nursery 1 and Nursery 2 and learn about our 24-hour care.",
+          ko: "신생아실 1실과 2실의 24시간 돌봄을 소개합니다.",
         },
         previewImage: {
           src: "/img/infantroom.webp",
@@ -236,8 +236,8 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           },
         },
         previewCopy: {
-          en: "Two nursery wings, wide viewing windows and 24-hour JellyCam access.",
-          ko: "A동과 B동으로 나뉜 신생아실, 통창과 24시간 젤리캠으로 언제든 아기를 만나세요.",
+          en: "Nursery 1 and Nursery 2 both offer wide viewing windows and 24-hour JellyCam access.",
+          ko: "신생아실 1실과 2실의 통창과 24시간 젤리캠으로 언제든 아기를 만나세요.",
         },
       },
       {

@@ -1,6 +1,6 @@
 import { HeliaLogo } from '@/components/common/HeliaLogo'
 import { useContent } from '@/context/content'
-import Link from 'next/link'
+import { TransitionLink as Link } from '@/components/common/TransitionLink'
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import type { Locale } from '@/components/header/types'
 import { FOOTER_CONTENT } from '@/components/footer/footer-data'

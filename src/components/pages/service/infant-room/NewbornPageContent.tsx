@@ -12,11 +12,11 @@ export function NewbornPageContent({ locale }: { locale: Locale }) {
       <section className={styles.wings}>
         <div className={styles.intro}>
           <div>
-            <span className="eyebrow">Two wings</span>
-            <h2>{ko ? 'A동과 B동으로 나눈 신생아실' : 'Two nurseries, in wings A and B'}</h2>
+            <span className="eyebrow">Two nurseries</span>
+            <h2>{ko ? '신생아실 1실과 2실' : 'Nursery 1 and Nursery 2'}</h2>
           </div>
-          <p>{ko ? '더헬리아는 신생아실을 두 동으로 나누어 운영합니다. 복도를 따라 난 통창으로 아기 침대부터 간호 선생님이 아기를 돌보는 모습까지 한눈에 들어옵니다.' :
-            'The Helia runs two separate nursery wings. Broad windows along the corridor give families a clear view of the bassinets and the nurses caring for their babies.'}</p>
+          <p>{ko ? '더헬리아는 신생아실을 1실과 2실로 나누어 운영합니다. 복도를 따라 난 통창으로 아기 침대부터 간호 선생님이 아기를 돌보는 모습까지 한눈에 들어옵니다.' :
+            'Wide windows along the corridor let you see into both nurseries and watch our nurses care for your baby.'}</p>
         </div>
         <div className={styles.diptych}>
           <figure>

@@ -4,8 +4,8 @@ import { useSiteMotion } from '@/components/common/SiteMotion'
 import { motion, useMotionValueEvent, useTransform, wrap } from 'framer-motion'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Columns3, RectangleHorizontal } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
-import { useRef, useState, type ReactNode } from 'react'
+import { TransitionLink as Link } from '@/components/common/TransitionLink'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import type { Locale } from '@/components/header/types'
 import { useContent } from '@/context/content'
@@ -41,8 +41,8 @@ const rooms = [
   },
   {
     name: 'Prestige', src: '/img/retreat/room/prestige_livingroom3.webp', area: 43,
-    ko: '침실과 거실이 나뉜 스위트입니다. 가족과 함께 지내며 각자의 휴식도 누릴 수 있습니다.',
-    en: 'A separate bedroom and living room give your family space to rest and spend time together.',
+    ko: '침실과 거실이 나뉜 스위트입니다. 배우자와 함께 지내며 각자의 휴식도 누릴 수 있습니다.',
+    en: 'A separate bedroom and living room give you and your spouse space to spend time together and rest independently.',
   },
 ]
 
@@ -69,6 +69,16 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
 function Rooms({ locale }: HomeProps) {
   const [index, setIndex] = useState(1)
   const [compare, setCompare] = useState(true)
+  useEffect(() => {
+    if (compare) return
+    const compact = window.matchMedia('(max-width: 960px)')
+    const showGallery = () => {
+      if (compact.matches) setCompare(true)
+    }
+    showGallery()
+    compact.addEventListener('change', showGallery)
+    return () => compact.removeEventListener('change', showGallery)
+  }, [compare])
   const ko = locale === 'ko'
   const heading = useRef<HTMLDivElement>(null)
   const { reduced } = useSiteMotion()
@@ -155,7 +165,7 @@ const spaPhoto = '/img/spa/us/after-6.jpg'
 const programmes = [
   {
     id: 'newborn', title: 'Newborn',
-    links: [['infant-room', '신생아실', 'Nursery'], ['baby-spa', '베이비 스파 둘러보기', 'Discover the baby spa']],
+    links: [['infant-room', '신생아실 자세히 보기', 'Explore the nursery']],
   },
   {
     id: 'mother', title: 'Mother', image: spaPhoto,
@@ -192,7 +202,7 @@ function Programme({ item, locale, tour }: HomeProps & {
         </> : <NurseryChapters locale={locale} {...tour} />}
         <div className={s.links}>
           {item.links.map(([path, ko, en]) => (
-            <TextLink key={path} href={path==='baby-spa' ? '#baby-spa' : `/${locale}/service/${path}`}>{locale === 'ko' ? ko : en}</TextLink>
+            <TextLink key={path} href={`/${locale}/service/${path}`}>{locale === 'ko' ? ko : en}</TextLink>
           ))}
         </div>
       </motion.div>
@@ -214,7 +224,7 @@ function Care({ locale }: HomeProps) {
   const incoming = useTransform(scrollYProgress, [0, 1], [1.18, 1])
   return (
     <section className={c.care} id="care" aria-labelledby="care-title">
-      <CareOverture locale={locale} />
+      <CareOverture />
       <motion.div ref={ref} id="care-programs" className={c.programmes} style={{ clipPath }}>
         {!reduced && <div className={c.stage} aria-hidden="true">
           <motion.div style={{ scale }}>

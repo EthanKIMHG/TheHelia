@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useTransform, wrap } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import { TransitionLink as Link } from '@/components/common/TransitionLink'
 import { courses, landingDishes as dishes } from '@/lib/dining'
 import { useRef, useState } from 'react'
 import type { Locale } from '@/components/header/types'

@@ -2,6 +2,7 @@
 
 import { BedUpgradeNoticeModal } from '@/components/common/BedUpgradeNoticeModal'
 import type { Locale } from '@/components/header/types'
+import { vvipMeals } from '@/lib/cms/content'
 import { ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import { useState } from 'react'
@@ -204,7 +205,7 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
         { src: "/img/retreat/room/vvip_livingroom2.webp", alt: "VVIP 침실" },
         { src: "/img/retreat/room/vvip_sagepole_babybed.webp", alt: "VVIP 세이지폴 아기 침대" },
         { src: "/img/retreat/room/vvip_window.webp", alt: "VVIP 창가 안마의자" },
-        { src: "/img/retreat/room/suite_lounge.webp", alt: "VVIP 소파와 TV" },
+        { src: "/img/retreat/room/prestige_medela_symphony.webp", alt: "VVIP 메델라 심포니 유축기" },
         { src: "/img/retreat/room/vvip5.webp", alt: "VVIP 욕실" },
         { src: "/img/retreat/room/vvip6.webp", alt: "VVIP 세면대" },
         { src: "/img/retreat/room/vvip7.webp", alt: "VVIP 스타일러" },
@@ -224,7 +225,7 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
         },
         {
           title: "포함 서비스",
-          items: ["신생아 케어 3.5 : 1", "가슴 관리 입실 기간 무제한", "헤드스파 (산모 · 보호자 각 1회)", "베이비 스파 1회", "보호자 식사 (토요일 점심 1회 특식)"],
+          items: ["신생아 케어 3.5 : 1", "가슴 관리 입실 기간 무제한", "헤드스파 (산모 · 보호자 각 1회)", "베이비 스파 1회", vvipMeals.ko],
         },
       ],
     },
@@ -239,7 +240,7 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
         { src: "/img/retreat/room/vvip_livingroom2.webp", alt: "VVIP Bedroom" },
         { src: "/img/retreat/room/vvip_sagepole_babybed.webp", alt: "VVIP Sagepole crib" },
         { src: "/img/retreat/room/vvip_window.webp", alt: "VVIP Massage chair by the window" },
-        { src: "/img/retreat/room/suite_lounge.webp", alt: "VVIP Sofa and TV" },
+        { src: "/img/retreat/room/prestige_medela_symphony.webp", alt: "VVIP Medela Symphony breast pump" },
         { src: "/img/retreat/room/vvip5.webp", alt: "VVIP Bathroom" },
         { src: "/img/retreat/room/vvip6.webp", alt: "VVIP Vanity" },
         { src: "/img/retreat/room/vvip7.webp", alt: "VVIP Clothing care" },
@@ -259,7 +260,7 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
          },
          {
             title: "Included services",
-            items: ["Newborn Care 3.5:1", "Unlimited Breast Care", "Head spa (once per parent)", "Baby spa once", "Partner Meal (Sat. Special Lunch)"],
+            items: ["Newborn Care 3.5:1", "Unlimited Breast Care", "Head spa (once per parent)", "Baby spa once", vvipMeals.en],
          },
       ],
     },

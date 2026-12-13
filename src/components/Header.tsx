@@ -1,7 +1,8 @@
 'use client'
 
 import { HeliaLogo } from '@/components/common/HeliaLogo'
-import Link from 'next/link'
+import { TransitionLink as Link } from '@/components/common/TransitionLink'
+import { AnimatePresence } from 'framer-motion'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
@@ -16,14 +17,14 @@ export default function Header(): React.JSX.Element {
   const rest = path.slice(3)
   const ko = locale === 'ko'
   const dialog = useRef<HTMLDialogElement>(null)
-  const [open, setOpen] = useState(false)
+  const [phase, setPhase] = useState<'open' | 'closed' | 'navigating'>('closed')
+  const open = phase === 'open'
+  const [scrolled, setScrolled] = useState(false)
   const showMenu = (): void => {
     dialog.current?.showModal()
-    setOpen(true)
+    setPhase('open')
   }
-  const [scrolled, setScrolled] = useState(false)
-  const items = getLocalizedNavItems(locale)
-  const close = (): void => dialog.current?.close()
+  const close = (): void => setPhase('closed')
 
   useEffect(() => {
     const update = (): void => setScrolled(window.scrollY > 36)
@@ -34,28 +35,29 @@ export default function Header(): React.JSX.Element {
 
   useEffect(() => {
     close()
+    dialog.current?.close()
     if (!rest && new URLSearchParams(window.location.search).get('menu') === 'cinema') showMenu()
   }, [rest, path])
 
-  const brand = <Link href={`/${locale}`} onClick={close} className={styles.brand}
+  const brand = <Link href={`/${locale}`} className={styles.brand}
     aria-label={ko ? '더헬리아 홈' : 'The Helia home'}>
     <HeliaLogo variant="wordmark" className={styles.logo} />
   </Link>
   const language = (
-    <Link href={`/${ko ? 'en' : 'ko'}${rest}`} onClick={close}
+    <Link href={`/${ko ? 'en' : 'ko'}${rest}`}
       aria-label={ko ? 'Switch to English' : '한국어로 전환'}>{ko ? 'EN' : 'KO'}</Link>
   )
   const actions = (
     <div className={styles.actions}>
       {language}
-      <Link href={`/${locale}/reservation`} onClick={close}>{ko ? '방문 상담' : 'Visit us'}</Link>
+      <Link href={`/${locale}/reservation`}>{ko ? '방문 상담' : 'Visit us'}</Link>
     </div>
   )
   return (
     <>
       <header data-home="true" className={styles.bar} data-overlay={!rest && !scrolled}>
         <div className={styles.start}>
-          <button type="button" className={styles.toggle} aria-haspopup="dialog"
+          <button type="button" className={styles.toggle} aria-haspopup="dialog" aria-expanded={open} aria-controls="site-menu"
             aria-label={ko ? '메뉴 열기' : 'Open menu'} onClick={showMenu}>
             <span aria-hidden /> <span>MENU</span>
           </button>
@@ -69,16 +71,19 @@ export default function Header(): React.JSX.Element {
         {brand}
         {actions}
       </header>
-      <dialog data-home="true" ref={dialog} className={styles.menu}
-        onClose={event => setOpen(event.currentTarget.open)} aria-label={ko ? '전체 메뉴' : 'Menu'}>
-        <div className={styles.bar}>
-          <button className={styles.toggle} onClick={close} aria-label={ko ? '메뉴 닫기' : 'Close menu'}>
-            <span aria-hidden /> <span>CLOSE</span>
-          </button>
-          {brand}
-          {actions}
-        </div>
-        {open && <HotelMenu locale={locale} items={items} close={close} />}
+      <dialog id="site-menu" ref={dialog} className={styles.menu} data-lenis-prevent
+        aria-label={ko ? '전체 메뉴' : 'Menu'}
+        onCancel={event => { event.preventDefault(); close() }}
+        onClose={event => { if (!event.currentTarget.open) close() }}
+        onClick={event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+          const link = (event.target as Element).closest('a')
+          if (link?.origin === location.origin) setPhase(link.pathname === path ? 'closed' : 'navigating')
+        }}>
+        <AnimatePresence custom={phase === 'navigating'} onExitComplete={() => dialog.current?.close()}>
+          {open && <HotelMenu key="menu" locale={locale} items={getLocalizedNavItems(locale)}
+            language={language} onClose={close} />}
+        </AnimatePresence>
       </dialog>
     </>
   )
