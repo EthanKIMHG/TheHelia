@@ -1,0 +1,68 @@
+.dialog {
+  --inset: clamp(22px, 5vw, 72px);
+  width: min(920px, 94vw);
+  max-width: none;
+  max-height: 90dvh;
+  padding: 0;
+  margin: auto;
+  border: 0;
+  border-radius: 5px;
+  background: #fbf9f5;
+  color: #3b2d21;
+  overflow: hidden;
+}
+.dialog[open] { display: flex; flex-direction: column }
+.dialog::backdrop { background: rgb(38 36 23 / 56%) }
+.dialog header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: clamp(16px, 3vh, 32px) var(--inset);
+  background: #f4f0e9;
+  border-bottom: 1px solid #d5cabc;
+}
+.symbol { width: 38px; flex: none }
+.dialog h2, .dialog h3 {
+  font: 400 clamp(23px, 2.2vw, 34px)/1.45 var(--font-serif);
+  letter-spacing: -.035em;
+  color: #3b2d21;
+}
+.dialog button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  margin: 0 -10px 0 auto;
+  border-radius: 50%;
+}
+.dialog button:hover { background: #e6ded0 }
+.dialog article {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 32px var(--inset) 56px;
+  scrollbar-color: #b9a991 transparent;
+  scrollbar-width: thin;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font: 400 clamp(15px, 1.1vw, 17px)/1.85 var(--font-sans);
+  color: #594d40;
+  outline-offset: -3px;
+}
+.dialog article > p:first-child:only-child { font: inherit }
+.dialog article > p:first-child:not(:only-child) {
+  font: italic 24px/1.25 var(--font-cormorant), serif;
+  color: #806142;
+}
+.dialog p { white-space: pre-line }
+.dialog h3 { font-size: clamp(18px, 1.6vw, 23px); margin-bottom: 12px }
+.dialog p + p { margin-top: 8px }
+.dialog section { margin-top: 28px; padding-top: 28px; border-top: 1px solid #ddd4c6 }
+.dialog section:first-of-type { margin-top: 14px; padding-top: 0; border: 0 }
+@media (max-width: 600px) {
+  .dialog { max-height: 94dvh }
+  .dialog header { gap: 12px; padding-block: 12px }
+  .symbol { width: 28px }
+  .dialog article { padding-block: 22px 36px }
+  .dialog section { margin-top: 22px; padding-top: 22px }
+}

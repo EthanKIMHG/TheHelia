@@ -23,7 +23,7 @@ const titles: Variants = {
   exit: { transition: { delayChildren: stagger(.035, { from: 'last', startDelay: .065 }) } },
 }
 const secondary: Variants = {
-  visible: { transition: { delayChildren: stagger(.037, { startDelay: .81 }) } },
+  visible: { transition: { delayChildren: stagger(.037, { startDelay: .99 }) } },
   exit: { transition: { delayChildren: stagger(.018, { from: 'last' }) } },
 }
 const focus: Variants = {
@@ -156,9 +156,11 @@ export default function HotelMenu({ locale, items, language, onClose }: Props) {
             {group('menu-care', 'Care & Spa', care)}
             <motion.li variants={focus}>{link(pages.dining, 'Dining')}</motion.li>
             <motion.li variants={focus}>{link(pages['reservation-overview'], 'Reservation')}</motion.li>
+            <motion.li variants={focus}>{link(pages.price, 'Price')}</motion.li>
+            <motion.li variants={focus}>{link(pages.faq, 'FAQ')}</motion.li>
           </motion.ul>
           <motion.ul className={s.secondary} variants={secondary}>
-            {['price', 'guest-reviews', 'faq', 'location'].map(id =>
+            {['guest-reviews', 'location'].map(id =>
               <motion.li key={id} variants={focus}>{link(pages[id])}</motion.li>)}
             <motion.li variants={focus}><a href={`tel:${phone}`}>{phone}</a></motion.li>
             <motion.li variants={focus}>
@@ -172,7 +174,7 @@ export default function HotelMenu({ locale, items, language, onClose }: Props) {
             : (ko ? '객실 둘러보기' : 'Explore our rooms')}>
           {galleries.map(group => (
             <GalleryLayer key={group ?? 'default'} group={group} locale={locale}
-              entries={group === 'menu-care' ? care : group === 'menu-rooms' ? rooms : [...rooms].reverse()}
+              entries={group === 'menu-care' ? care : rooms}
               active={expanded === group} base={shown === group} onShown={() => setShown(group)} />
           ))}
         </motion.aside>

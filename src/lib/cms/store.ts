@@ -5,7 +5,9 @@ import path from 'node:path'
 import { cache } from 'react'
 import { revalidateTag, unstable_cache } from 'next/cache'
 import { connection } from 'next/server'
-import { defaults, newNotice, publicContent, roomTypes, vvipMeals, type Content, type Copy, type Notice, type Snapshot } from './content'
+import { defaults, newNotice, publicContent, roomTypes, type Copy, type Content, type Notice, type Snapshot } from './content'
+import { vvipMeals, type SuiteId } from './facilities'
+import { upgradeRoomContent } from './upgrade-room-content'
 import { validate } from './validate'
 import type { Locale } from '@/components/header/types'
 
@@ -55,7 +57,10 @@ export async function readContent(timeout?: number): Promise<Snapshot> {
       delete copy.notice
     }
   }
+  const legacy = !Object.hasOwn(result.data, 'facilities')
+  if (legacy) result.data.facilities = defaults.facilities
   if (typeof result.version !== 'string' || validate(result.data)) throw new Error('Invalid site content')
+  if (legacy) upgradeRoomContent(result.data)
   // Update only the former default meal line in previously saved VVIP plans.
   const previousMeal = { ko: '보호자 식사 (토요일 점심 1회 특식)', en: 'Partner Meal (Sat. Special Lunch)' }
   const vvip = roomTypes.indexOf('VVIP')
@@ -72,24 +77,28 @@ export async function readContent(timeout?: number): Promise<Snapshot> {
 const contentTag = key + ':' + createHash('sha256').update(endpoint ?? '').digest('hex').slice(0, 16)
 const visitorSnapshot = unstable_cache(
   async () => (await readContent(1800)).data,
-  [contentTag, 'notices-v2'],
+  [contentTag, 'facilities-v3'],
   { tags: [contentTag], revalidate: 300 },
 )
 
-export const siteContent = cache(async (locale: Locale) => {
-  if (!storageReady) return publicContent(defaults, locale)
+const visitorData = cache(async () => {
+  if (!storageReady) return defaults
   await connection()
-  let data: Content
   try {
-    data = remote ? await visitorSnapshot() : (await readContent()).data
+    return remote ? await visitorSnapshot() : (await readContent()).data
   } catch {
     // Keep errors outside unstable_cache so defaults never replace the last good entry.
     console.warn('[cms] No visitor snapshot available. Serving built-in content.')
-    data = defaults
+    return defaults
   }
-  // Recompute scheduled visibility on every request, including cache hits.
-  return publicContent(data, locale)
 })
+
+// Both the layout and room page share one read. Only send the selected room's details.
+export async function roomFacilities(locale: Locale, suite: SuiteId) {
+  return (await visitorData()).facilities[locale][suite]
+}
+
+export const siteContent = cache(async (locale: Locale) => publicContent(await visitorData(), locale))
 
 // Compare and write in one operation so a stale editor cannot overwrite a newer publication.
 export async function publish(version: string, data: Content) {

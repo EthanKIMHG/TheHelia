@@ -1,17 +1,15 @@
 import type { Locale } from '@/components/header/types'
+import { facilities, prestigeMeals, prestigeTransfer, vvipMeals } from './facilities'
 import { FAQ_ITEMS } from '@/components/stories/faq-data'
 import { FOOTER_CONTENT } from '@/components/footer/footer-data'
 
 export const topics = [
-  { id: 'care', ko: '입실과 가족 방문', en: 'Admission & visiting', items: [0, 1, 3] },
-  { id: 'stay', ko: '준비물과 생활', en: 'Preparing for your stay', items: [4, 5, 6, 9] },
+  { id: 'care', ko: '입실과 가족 방문', en: 'Admission & visiting', items: [0, 1, 3, 11, 14] },
+  { id: 'baby', ko: '아기 돌봄과 수유', en: 'Baby care & feeding', items: [12, 13, 15, 19] },
+  { id: 'stay', ko: '준비물과 생활', en: 'Preparing for your stay', items: [4, 5, 6, 9, 16, 17, 18, 20] },
   { id: 'booking', ko: '예약과 결제', en: 'Booking & payment', items: [2, 7, 8, 10] },
 ]
 export const roomTypes = ['VIP', 'VVIP', 'PRESTIGE'] as const
-export const vvipMeals = {
-  ko: '보호자 식사 총 2회 (입실 당일 점심 포함)',
-  en: '2 partner meals, including lunch on check-in day',
-}
 export const spaTypes = ['PRESTIGE', 'VIP', 'A', 'B', 'C'] as const
 export const roomImages = ['/img/headerpreview/vip.webp', '/img/retreat/room/vvip_livingroom2.webp', '/img/retreat/room/prestige_livingroom3.webp']
 export const periods = ['1주', '9박 10일', '2주', '3주']
@@ -72,12 +70,12 @@ function languageDefaults(locale: Locale) {
   const koFeatures = [
     "신생아 케어 3.5 : 1\n산모 헤드스파 1회\n보호자 식사 (입실 당일 점심 1회)\n베이비 스파 1회\n가슴 마사지 (입실 기간 무제한)\n퇴실 후 유축기 할인 대여",
     `신생아 케어 3.5 : 1\n산모 헤드스파 1회 + 보호자 1회\n${vvipMeals.ko}\n베이비 스파 1회\n가슴 마사지 (입실 기간 무제한)\n퇴실 후 유축기 무상 대여`,
-    "신생아 케어 2 : 1 (단독 신생아실)\n산모 헤드스파 2회 + 보호자 1회\n보호자 식사 (주말 3끼, 총 12회)\n베이비 스파 2회\n가슴 관리 (입실 기간 무제한 + 퇴실 후 3회)\n의전 서비스 (입실·퇴실 선택)\n퇴실 후 유축기 무상 대여"
+    `신생아 케어 2 : 1 (단독 신생아실)\n산모 헤드스파 2회 + 보호자 1회\n${prestigeMeals.ko}\n베이비 스파 2회\n가슴 관리 (입실 기간 무제한 + 퇴실 후 3회)\n${prestigeTransfer.ko}\n퇴실 후 유축기 무상 대여`
 ]
   const enFeatures = [
     "Baby Care 3.5 : 1\nMother Head Spa 1x\nPartner Meal (Check-in Lunch 1x)\nBaby Spa 1x\nBreast Care (Unlimited)\nPump Rental Discount",
     `Baby Care 3.5 : 1\nMother Head Spa 1x + Partner 1x\n${vvipMeals.en}\nBaby Spa 1x\nBreast Care (Unlimited)\nFree Pump Rental`,
-    "Baby Care 2 : 1 (Private Room)\nMother Head Spa 2x + Partner 1x\nPartner Meal (Weekends, 12 total)\nBaby Spa 2x\nBreast Care (Unlimited + 3x After)\nVIP Transfer (Check-in / Check-out)\nFree Pump Rental"
+    `Baby Care 2 : 1 (Private Room)\nMother Head Spa 2x + Partner 1x\n${prestigeMeals.en}\nBaby Spa 2x\nBreast Care (Unlimited + 3x After)\n${prestigeTransfer.en}\nFree Pump Rental`
 ]
   return {
     hero: isKo ? '엄마와 아기가 함께하는, 가장 평온한 시작' : 'A peaceful start for you and your baby',
@@ -90,8 +88,8 @@ function languageDefaults(locale: Locale) {
       'After sanitizing and putting on protective clothing at the 5th-floor entrance, you will tour the center and have a consultation.',
     address: isKo ? '경기도 수원시 권선구 금곡로197번길 18-39' : '18-39 Geumgok-ro 197beon-gil, Gwonseon-gu, Suwon, Gyeonggi-do, Korea',
     building: isKo ? 'MS메디컬스퀘어 5·6층' : 'MS Medical Square, 5F & 6F',
-    arrival: isKo ? '5층 안내 데스크에서 먼저 접수해 주세요. 담당자가 6층 상담실로 안내해 드립니다.' :
-      'Please check in at reception on the fifth floor. We will accompany you to the consultation room on the sixth floor.',
+    arrival: isKo ? '건물에 도착하면 5층 외부 입구의 벨을 눌러주세요. 상담실로 안내해드립니다.' :
+      'Please ring the bell outside the fifth-floor entrance. We’ll guide you to the consultation room.',
     parking: isKo ? 'MS메디컬스퀘어 지하 1·2층 주차장을 이용해 주세요. 방문 고객에게는 주차권을 드립니다.\n치즈 아동복 매장 옆 주차장 입구를 통해 진입하시면 편리합니다.' :
       'Please use the B1 or B2 parking garage at MS Medical Square. Parking validation is available for visitors.\nEnter through the parking entrance next to the Cheese Kids Clothing Store.',
     bus: isKo ? '13-1, 64-2, 200번 버스를 타고 금곡동 주민센터 정류장에서 내리면 걸어서 약 5분 거리입니다.' :
@@ -113,6 +111,7 @@ function languageDefaults(locale: Locale) {
 
 const { phone, email, instagram } = FOOTER_CONTENT.ko.contact
 export const defaults = {
+  facilities,
   rooms: [['415','515','550','880'], ['490','605','650','1040'], ['715','885','950','1520']],
   spa: [['320','288','267'], ['300','270','243'], ['250','225','198'], ['195','175','158'], ['140','126','']],
   contact: {

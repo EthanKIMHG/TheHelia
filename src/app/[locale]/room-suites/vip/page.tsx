@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 
-import { RoomSuiteShowcase } from '@/components/pages/room-suites/RoomSuiteShowcase'
 import { RoomSuiteTemplate } from '@/components/RoomSuiteTemplate'
 import { buildSubPageMetadata, normalizeLocale, type LocalePageProps } from '@/lib/seo'
 
@@ -14,12 +13,5 @@ export default async function VipSuitePage({ params }: LocalePageProps): Promise
   const { locale } = await params
   const normalizedLocale = normalizeLocale(locale)
 
-  return (
-    <RoomSuiteTemplate
-        path="/room-suites/vip"
-        localeOverride={normalizedLocale}
-    >
-      <RoomSuiteShowcase suiteId="vip" locale={normalizedLocale} />
-    </RoomSuiteTemplate>
-  )
+  return <RoomSuiteTemplate suiteId="vip" locale={normalizedLocale} />
 }

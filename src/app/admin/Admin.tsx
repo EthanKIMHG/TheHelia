@@ -1,13 +1,14 @@
 'use client'
 
 import { HeliaLogo } from '@/components/common/HeliaLogo'
-import { ArrowUpRight, Banknote, Bell, Check, ChevronRight, CircleHelp, FilePenLine, Gift, LogOut, MapPin, Phone, RotateCcw, Send, X } from 'lucide-react'
+import { ArrowUpRight, Banknote, BedDouble, Bell, Check, ChevronRight, CircleHelp, FilePenLine, Gift, LogOut, MapPin, Phone, RotateCcw, Send, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { Locale } from '@/components/header/types'
 import type { Content, Snapshot } from '@/lib/cms/content'
+import type { SuiteId } from '@/lib/cms/facilities'
 import { validate } from '@/lib/cms/validate'
 import { changes } from './fields'
-import { Popup, Questions, Rates, TextEditor } from './Editors'
+import { Popup, Questions, Rates, RoomEditor, TextEditor } from './Editors'
 import s from './Admin.module.css'
 
 const pages = [
@@ -16,6 +17,7 @@ const pages = [
   { id:'contact', label:'연락처 및 상담 시간', icon:Phone, hint:'예약과 문의에 사용하는 연락처 및 상담 시간을 관리합니다.', path:'/reservation' },
   { id:'location', label:'오시는 길', icon:MapPin, hint:'홈, 하단 주소, 길찾기와 방문 안내에 반영됩니다.', path:'/the-helia/location' },
   { id:'copy', label:'홈 및 예약 문구', icon:FilePenLine, hint:'첫 화면 소개와 상담 예약 전 안내 문구를 관리합니다.', path:'' },
+  { id:'room', label:'객실 편집', icon:BedDouble, hint:'객실 사진 아래에 표시되는 네 개의 제목과 목록을 수정합니다. 항목마다 줄을 바꿔 주세요.', path:'/room-suites/' },
   { id:'faq', label:'자주 묻는 질문', icon:CircleHelp, hint:'방문, 준비물, 예약 관련 질문을 주제별로 관리합니다.', path:'/stories/faq' },
   { id:'notice', label:'공지 팝업', icon:Bell, hint:'언어별로 홈에 표시할 팝업과 게시 순서를 설정합니다.', path:'' },
 ]
@@ -49,6 +51,7 @@ export function Admin() {
   const [saved, setSaved] = useState<Snapshot>()
   const [draft, setDraft] = useState<Content>()
   const [page,setPage] = useState(pages[0])
+  const [suite,setSuite] = useState<SuiteId>('vip')
   const [locale,setLocale] = useState<Locale>('ko')
   const [busy,setBusy] = useState(true)
   const [message,setMessage] = useState('')
@@ -57,7 +60,7 @@ export function Admin() {
   const diff = saved && draft ? changes(saved.data,draft) : []
   const dirty = diff.length > 0
   const issue = draft && dirty ? validate(draft,true) : ''
-  const url = '/'+locale+page.path
+  const url = '/'+locale+page.path+(page.id==='room' ? suite+'#glance' : '')
 
   const previews = useRef<string[]>([])
   useEffect(()=>{
@@ -161,7 +164,8 @@ export function Admin() {
             <button key={l} aria-pressed={l===locale} onClick={()=>setLocale(l)}>{l==='ko'?'한국어':'English'}</button>)}</div>
         </div>
         <div className={s.workspace}>
-          {page.id==='rates' ? <Rates {...props}/> : page.id==='notice' ? <Popup key={locale} {...props}/> :
+          {page.id==='room' ? <RoomEditor {...props} suite={suite} setSuite={setSuite}/> :
+            page.id==='rates' ? <Rates {...props}/> : page.id==='notice' ? <Popup key={locale} {...props}/> :
             page.id==='faq' ? <Questions {...props} key={locale}/> : <TextEditor page={page.id} {...props}/>}
         </div>
         <div className={s.actions}>

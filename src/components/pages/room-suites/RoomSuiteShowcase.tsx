@@ -2,16 +2,15 @@
 
 import { BedUpgradeNoticeModal } from '@/components/common/BedUpgradeNoticeModal'
 import type { Locale } from '@/components/header/types'
-import { vvipMeals } from '@/lib/cms/content'
+import { lines } from '@/lib/cms/content'
+import type { FacilityGroup, SuiteId } from '@/lib/cms/facilities'
 import { ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import s from './Suites.module.css'
 
-type SuiteId = 'prestige' | 'vvip' | 'vip'
 type Photo = { src: string; alt: string; contain?: boolean }
-type Group = { title: string; items: string[] }
 
 function PhotoSet({ images, ko, compact = false }: { images: Photo[]; ko: boolean; compact?: boolean }) {
   const [index, setIndex] = useState(0)
@@ -42,9 +41,13 @@ function PhotoSet({ images, ko, compact = false }: { images: Photo[]; ko: boolea
   )
 }
 
-export function RoomSuiteShowcase({ suiteId, locale }: { suiteId: SuiteId; locale: Locale }) {
+export function RoomSuiteShowcase({ suiteId, locale, featureGroups }: {
+  suiteId: SuiteId
+  locale: Locale
+  featureGroups: FacilityGroup[]
+}) {
   const ko = locale === 'ko'
-  const { highlights, carousel, featureGroups } = SUITE_CONTENT[suiteId][locale]
+  const { highlights, carousel } = SUITE_CONTENT[suiteId][locale]
   const amenities = buildAmenityCopy(locale)
   const [gifts, linen, care] = amenities.groups
   const rooms = suiteId === 'vvip' ? carousel : [...carousel.slice(1), carousel[0]]
@@ -65,8 +68,11 @@ export function RoomSuiteShowcase({ suiteId, locale }: { suiteId: SuiteId; local
         </dl>
         <PhotoSet key={suiteId} ko={ko} images={rooms} />
         <div className={s.facilities}>
-          {featureGroups.map(({title,items}) => (
-            <div key={title}><h3>{title}</h3><ul>{items.map(item => <li key={item}>{item}</li>)}</ul></div>
+          {featureGroups.map(({ title, items }, index) => (
+            <div key={index}>
+              <h3>{title}</h3>
+              <ul>{lines(items).map((item, i) => <li key={i}>{item}</li>)}</ul>
+            </div>
           ))}
         </div>
       </section>
@@ -111,7 +117,6 @@ const AMENITY_IMAGES: Array<{ src: string; altKo: string; altEn: string }> = [
 const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
   highlights: Array<{ title: string; value: string; note: string }>
   carousel: Photo[]
-  featureGroups: Group[]
 }>> = {
   prestige: {
     ko: {
@@ -134,24 +139,6 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
         { src: "/img/retreat/room/prestige_livingroom5.webp", alt: "PRESTIGE 스타일러와 미니바" },
         { src: "/img/retreat/room/prestige_dyson.webp", alt: "PRESTIGE 다이슨 에어랩" },
       ],
-      featureGroups: [
-        {
-          title: "객실 구성",
-          items: ["13평형 투룸 구조 (43㎡)", "이중 통유리 창문 (필드뷰)", "슈퍼싱글 모션베드 2대 (템퍼 1대, 라클라우드 1대)", "바디프랜드 안마의자"],
-        },
-        {
-          title: "가구 & 가전을 갖춘 라운지",
-          items: ["LG 스탠바이미 + UHD TV", "다이슨 공기청정기 & 에어랩", "LG 스타일러 & 필립스 살균기", "캡슐 커피 머신 & 미니바"],
-        },
-        {
-          title: "산모 & 아기 케어",
-          items: ["스토케(Stokke) 아기침대", "메델라 심포니 유축기", "좌욕기 & 비데 (자온 적외선)", "회음부 방석 & 수유 쿠션"],
-        },
-        {
-          title: "포함 서비스",
-          items: ["신생아 케어 2 : 1 (단독 신생아실)", "가슴 관리 입실 기간 무제한 + 퇴실 후 3회", "헤드스파 (산모 2회 · 보호자 1회)", "베이비 스파 2회", "보호자 식사 (주말 총 12회)", "병원 ↔ 조리원 리무진 의전"],
-        },
-      ],
     },
     en: {
       highlights: [
@@ -173,24 +160,6 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
         { src: "/img/retreat/room/prestige_livingroom5.webp", alt: "PRESTIGE Styler and minibar" },
         { src: "/img/retreat/room/prestige_dyson.webp", alt: "PRESTIGE Dyson Airwrap" },
       ],
-      featureGroups: [
-         {
-            title: "Room features",
-            items: ["13 Pyeong Two-Room (43㎡)", "Double-glazed Windows (Field View)", "Super single adjustable beds (1 Tempur, 1 La Cloud)", "Bodyfriend Massage Chair"],
-         },
-         {
-            title: "Furnishings & appliances",
-            items: ["LG StanbyME + UHD TV", "Dyson Purifier & Airwrap", "LG Styler & Philips Sterilizer", "Capsule Coffee & Minibar"],
-         },
-         {
-            title: "Mother & Baby Care",
-            items: ["Stokke Baby Crib", "Medela Symphony Pump (Free Rental)", "Sitz Bath & Bidet", "Nursing Cushion & Pads"],
-         },
-         {
-            title: "Included services",
-            items: ["Newborn Care 2:1 (Private Room)", "Unlimited Breast Care + 3x After", "Head spa (mother twice, partner once)", "Baby spa twice", "12 weekend meals for partners", "Limousine Transfer Service"],
-         },
-      ],
     },
   },
   vvip: {
@@ -210,24 +179,6 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
         { src: "/img/retreat/room/vvip6.webp", alt: "VVIP 세면대" },
         { src: "/img/retreat/room/vvip7.webp", alt: "VVIP 스타일러" },
       ],
-      featureGroups: [
-        {
-          title: "객실 구성",
-          items: ["10.5평형 원룸 구조 (34㎡)", "이중 통유리 창문 (필드뷰)", "템퍼 모션베드 킹(K)", "바디프랜드 안마의자"],
-        },
-        {
-          title: "가구 & 가전",
-          items: ["LG 스탠바이미 + UHD TV", "다이슨 슈퍼소닉 드라이어", "LG 스타일러 & 필립스 살균기", "LG 공기청정기 & 정수기"],
-        },
-        {
-          title: "산모 & 아기 케어",
-          items: ["세이지폴(Sagepole) 아기침대", "메델라 심포니 유축기", "좌욕기 & 비데 (자온 적외선)", "수유 쿠션 & 회음부 방석"],
-        },
-        {
-          title: "포함 서비스",
-          items: ["신생아 케어 3.5 : 1", "가슴 관리 입실 기간 무제한", "헤드스파 (산모 · 보호자 각 1회)", "베이비 스파 1회", vvipMeals.ko],
-        },
-      ],
     },
     en: {
       highlights: [
@@ -244,24 +195,6 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
         { src: "/img/retreat/room/vvip5.webp", alt: "VVIP Bathroom" },
         { src: "/img/retreat/room/vvip6.webp", alt: "VVIP Vanity" },
         { src: "/img/retreat/room/vvip7.webp", alt: "VVIP Clothing care" },
-      ],
-      featureGroups: [
-         {
-            title: "Room features",
-            items: ["10.5 Pyeong Studio (34㎡)", "Double-glazed Windows (Field View)", "Tempur Motion Bed K", "Bodyfriend Massage Chair"],
-         },
-         {
-            title: "Furnishings & appliances",
-            items: ["LG StanbyME + UHD TV", "Dyson Supersonic Dryer", "LG Styler & Philips Sterilizer", "LG Purifier & Water Purifier"],
-         },
-         {
-            title: "Mother & Baby Care",
-            items: ["Sagepole Baby Crib", "Medela Symphony Pump (Free Rental)", "Sitz Bath & Bidet", "Nursing Cushion & Pads"],
-         },
-         {
-            title: "Included services",
-            items: ["Newborn Care 3.5:1", "Unlimited Breast Care", "Head spa (once per parent)", "Baby spa once", vvipMeals.en],
-         },
       ],
     },
   },
@@ -282,24 +215,6 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
         { src: "/img/retreat/room/vip_styler2.webp", alt: "VIP 스타일러", contain: true },
         { src: "/img/retreat/room/vip_medela_lactina.webp", alt: "VIP 메델라 락티나 유축기" },
       ],
-      featureGroups: [
-        {
-          title: "객실 구성",
-          items: ["8.5평형 원룸 구조 (28㎡)", "이중 통유리 창문 (시티뷰)", "라클라우드 모션베드 퀸(Q)", "바디프랜드 안마의자"],
-        },
-        {
-          title: "가구 & 가전",
-          items: ["LG UHD TV (43인치)", "필립스 드라이어", "LG 스타일러 & 필립스 살균기", "LG 공기청정기 & 정수기"],
-        },
-        {
-          title: "산모 & 아기 케어",
-          items: ["원목형 아기침대", "메델라 락티나 유축기", "좌욕기 & 비데 (자온 적외선)", "수유 쿠션 & 회음부 방석"],
-        },
-        {
-          title: "포함 서비스",
-          items: ["신생아 케어 3.5 : 1", "가슴 관리 입실 기간 무제한", "헤드스파 1회 / 베이비 스파 1회", "보호자 식사 1회 (입실 당일)"],
-        },
-      ],
     },
     en: {
       highlights: [
@@ -316,24 +231,6 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
         { src: "/img/retreat/room/vip.webp", alt: "VIP Vanity" },
         { src: "/img/retreat/room/vip_styler2.webp", alt: "VIP LG Styler", contain: true },
         { src: "/img/retreat/room/vip_medela_lactina.webp", alt: "VIP Medela Lactina breast pump" },
-      ],
-      featureGroups: [
-         {
-            title: "Room features",
-            items: ["8.5 Pyeong Studio (28㎡)", "Double-glazed Windows (City View)", "La Cloud Motion Bed Q", "Bodyfriend Massage Chair"],
-         },
-         {
-            title: "Furnishings & appliances",
-            items: ["LG UHD TV (43_inch)", "Philips Dryer", "LG Styler & Philips Sterilizer", "LG Purifier & Water Purifier"],
-         },
-         {
-            title: "Mother & Baby Care",
-            items: ["Wooden Baby Crib", "Medela Lactina Pump", "Sitz Bath & Bidet", "Nursing Cushion & Pads"],
-         },
-         {
-            title: "Included services",
-            items: ["Newborn Care 3.5:1", "Unlimited Breast Care", "Head Spa 1x / Baby Spa 1x", "Partner Meal 1x"],
-         },
       ],
     },
   },

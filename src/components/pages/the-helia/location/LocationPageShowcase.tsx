@@ -91,7 +91,7 @@ export function LocationPageShowcase({ locale }: { locale: Locale }) {
       text: copy.bus,
     },
     {
-      title: ko ? '건물에 도착하면' : 'When you arrive',
+      title: ko ? '도착 안내' : 'When you arrive',
       text: copy.arrival,
     },
   ]
