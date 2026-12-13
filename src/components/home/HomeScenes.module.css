@@ -66,15 +66,8 @@
   .track,.stage { height:auto }
   .stage { position:relative; padding-block:72px }
   .flight { display:none }
-  .stage .skip { position:static; justify-content:center; flex-wrap:wrap; margin-top:24px; max-width:94% }
   .track .stage h2[lang] { font-size:clamp(48px,13vw,105px); line-height:1.06 }
 }
-.skip { display:inline-flex; align-items:center; gap:.7em; min-height:44px; position:absolute; bottom:12svh; font-size:clamp(14px,1.04vw,18px); text-shadow:0 1px 6px #2a251c }
-.skip svg { width:1.1em; transition:transform .4s }
-.skip a:hover svg { transform:translateY(4px) }
-.skip a { display:flex; align-items:center; gap:8px; min-height:44px; padding-inline:12px; border-bottom:1px solid #fff8 }
 @media(max-width:600px) {
   .stage { padding-block:48px 40px }
-  .stage .skip { gap:10px; font-size:13px }
-  .stage .skip a { padding-inline:2px; gap:3px }
 }

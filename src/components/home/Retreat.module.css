@@ -184,6 +184,9 @@
 @media (max-width:1100px) {
   .home { --inset:5vw; --spread:90%; --heading:4.9vw }
 }
+@media(max-width:960px) {
+  .mode { display:none }
+}
 @media(max-width:760px) {
   .home { --inset:6vw; --spread:88%; --section:66px; --heading:clamp(38px,9.7vw,57px) }
   .lobby { --gutter:6vw; --baseline:max(3svh,env(safe-area-inset-bottom)) }
@@ -197,14 +200,6 @@
   .down { display:none }
   .rooms > div { width:var(--spread) }
   .rooms .roomHead { flex-direction:column; align-items:start; gap:12px; margin-bottom:24px }
-  .roomImage { width:100%; height:clamp(320px,107vw,55svh) }
-  .roomCaption { bottom:66px; left:6%; gap:14px }
-  .roomCaption h3 { font-size:clamp(44px,12vw,68px) }
-  .roomControls { bottom:8px; left:calc(6% - 10px); right:auto; gap:4px }
-  .options { justify-content:space-between; gap:12px }
-  .options button { font-size:clamp(21px,6.2vw,32px) }
-  .roomInfo { flex-direction:column; gap:12px; align-items:start; padding-block:22px }
-  .roomInfo p { min-height:3.7em; font-size:15px }
   .rates { gap:0 24px; justify-content:start; padding-top:14px }
   .notice { width:100% }
   .visit { padding-block:56px; min-height:0 }
