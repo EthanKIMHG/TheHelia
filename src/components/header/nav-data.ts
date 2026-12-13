@@ -263,6 +263,19 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "산모들이 함께하는 참여형 클래스에 참여해 보세요.",
         },
       },
+      {
+        id: "dining",
+        href: "/service/dining",
+        label: { ko: "식단 사진", en: "Dining" },
+        description: {
+          ko: "더헬리아에서 실제로 준비한 한식, 특식과 간식을 사진으로 만나보세요.",
+          en: "Explore the Korean meals, special plates and snacks served at The Helia.",
+        },
+        previewImage: {
+          src: "/img/retreat/table/special.webp",
+          alt: { ko: "더헬리아의 특식 한 상", en: "A special plate at The Helia" },
+        },
+      },
     ],
   },
   {

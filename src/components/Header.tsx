@@ -1,5 +1,6 @@
 'use client'
 
+import { HeliaLogo } from '@/components/common/HeliaLogo'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
@@ -36,7 +37,10 @@ export default function Header(): React.JSX.Element {
     if (!rest && new URLSearchParams(window.location.search).get('menu') === 'cinema') showMenu()
   }, [rest, path])
 
-  const brand = <Link href={`/${locale}`} onClick={close} className={styles.brand}>THE HELIA</Link>
+  const brand = <Link href={`/${locale}`} onClick={close} className={styles.brand}
+    aria-label={ko ? '더헬리아 홈' : 'The Helia home'}>
+    <HeliaLogo variant="wordmark" className={styles.logo} />
+  </Link>
   const language = (
     <Link href={`/${ko ? 'en' : 'ko'}${rest}`} onClick={close}
       aria-label={ko ? 'Switch to English' : '한국어로 전환'}>{ko ? 'EN' : 'KO'}</Link>

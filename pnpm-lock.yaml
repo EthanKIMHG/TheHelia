@@ -11,6 +11,9 @@ importers:
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(next@15.2.8(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(react@19.1.0)
+      '@vercel/blob':
+        specifier: ^2.6.1
+        version: 2.6.1
       '@vercel/speed-insights':
         specifier: ^2.0.0
         version: 2.0.0(next@15.2.8(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(react@19.1.0)
@@ -38,6 +41,9 @@ importers:
       react-dom:
         specifier: 19.1.0
         version: 19.1.0(react@19.1.0)
+      sharp:
+        specifier: 0.33.5
+        version: 0.33.5
       tailwind-merge:
         specifier: ^3.4.0
         version: 3.4.0
@@ -54,9 +60,6 @@ importers:
       '@types/react-dom':
         specifier: ^19
         version: 19.2.3(@types/react@19.2.7)
-      '@vercel/blob':
-        specifier: ^2.6.1
-        version: 2.6.1
       tailwindcss:
         specifier: ^4
         version: 4.1.17

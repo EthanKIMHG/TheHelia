@@ -1,5 +1,5 @@
 import type { Locale } from '@/components/header/types'
-import type { FaqItem } from '@/components/stories/faq-data'
+import type { PublicContent } from './cms/content'
 import { SITE_IMAGE_URL, SITE_URL } from '@/lib/site'
 
 function buildLocalizedAbsoluteUrl(locale: Locale, path: string = ''): string {
@@ -34,7 +34,7 @@ type WebPageStructuredDataInput = {
   aboutId?: string
 }
 
-export function buildLodgingBusinessStructuredData(locale: Locale): Record<string, unknown> {
+export function buildLodgingBusinessStructuredData(locale: Locale, { contact, copy }: PublicContent): Record<string, unknown> {
   const isKo = locale === 'ko'
 
   return {
@@ -46,16 +46,12 @@ export function buildLodgingBusinessStructuredData(locale: Locale): Record<strin
       ? '휴식과 회복, 그리고 가족의 시간을 담아내는 프리미엄 산후조리원'
       : 'A premium sanctuary curated for recovery, rest, and cherished family moments.',
     url: buildLocalizedAbsoluteUrl(locale),
-    telephone: '+82-10-5077-3962',
-    email: 'thesaintmom@naver.com',
+    telephone: contact.phone.replace(/^0/, '+82-'),
+    email: contact.email,
     image: [SITE_IMAGE_URL],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: isKo
-        ? '권선구 금곡로 197번길 18-39, 5,6층'
-        : '18-39, Geumgok-ro 197beon-gil, Gwonseon-gu',
-      addressLocality: isKo ? '수원시' : 'Suwon-si',
-      addressRegion: isKo ? '경기도' : 'Gyeonggi-do',
+      streetAddress: copy.address + ", " + copy.building,
       addressCountry: 'KR',
     },
   }
@@ -96,7 +92,7 @@ export function buildWebPageStructuredData(
 
 export function buildFaqPageStructuredData(
   locale: Locale,
-  items: FaqItem[],
+  items: PublicContent['copy']['faq'],
   path: string = '/stories/faq',
 ): Record<string, unknown> {
   return {
@@ -106,10 +102,10 @@ export function buildFaqPageStructuredData(
     inLanguage: locale === 'ko' ? 'ko-KR' : 'en',
     mainEntity: items.map((item) => ({
       '@type': 'Question',
-      name: item.question[locale],
+      name: item.question,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: normalizeStructuredDataText(item.answer[locale]),
+        text: normalizeStructuredDataText(item.answer),
       },
     })),
   }

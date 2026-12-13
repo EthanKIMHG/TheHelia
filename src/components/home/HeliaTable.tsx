@@ -3,29 +3,17 @@
 import { AnimatePresence, motion, useTransform, wrap } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
+import { courses, landingDishes as dishes } from '@/lib/dining'
 import { useRef, useState } from 'react'
 import type { Locale } from '@/components/header/types'
 import { useLandingReveals } from './useLandingReveals'
 import s from './HeliaTable.module.css'
 
-const courses = [
-  { ko: '한식', en: 'Korean' },
-  { ko: '특식', en: 'Specials' },
-  { ko: '간식', en: 'Snacks' },
-]
-const dishes = [
-  { course: 0, src: '/img/retreat/table/wraps.webp', ko: '쌈 채소와 수육, 나물 반찬', en: 'Sliced pork, fresh greens and seasoned vegetables' },
-  { course: 0, src: '/img/retreat/table/rolls.webp', ko: '새우구이와 채소 달걀말이', en: 'Grilled prawns and vegetable egg rolls' },
-  { course: 1, src: '/img/retreat/table/special.webp', ko: '구운 채소와 샐러드를 곁들인 양식 한 접시', en: 'A plated special with grilled vegetables and salad' },
-  { course: 1, src: '/img/retreat/table/cutlet.webp', ko: '바삭한 커틀릿과 토마토 카프레제', en: 'Crisp cutlet with tomato caprese' },
-  { course: 2, src: '/img/retreat/table/berries.webp', ko: '블루베리를 올린 요거트', en: 'Yogurt topped with blueberries' },
-  { course: 2, src: '/img/retreat/table/fruit.webp', ko: '딸기를 곁들인 과일 디저트', en: 'Fruit dessert with strawberries' },
-]
-
 export function HeliaTable({ locale }: { locale: Locale }) {
   const ko = locale === 'ko'
   const section = useRef<HTMLElement>(null)
-  const { reduced, progress, clipPath } = useLandingReveals(section, 8, 7)
+  const { reduced, duration, progress, clipPath } = useLandingReveals(section, 8, 7)
   const y = useTransform(progress, [0, 1], ['10%', '0%'])
   const rotate = useTransform(progress, [0, 1], [-6, 0])
   const [index, setIndex] = useState(0)
@@ -55,7 +43,7 @@ export function HeliaTable({ locale }: { locale: Locale }) {
           <AnimatePresence initial={false}>
             <motion.div key={current.src} initial={{ opacity: 0, scale: reduced ? 1 : 1.06 }}
               animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
-              transition={{ duration: reduced ? 0 : .54, ease: 'easeOut' }}>
+              transition={{ duration: duration(.54), ease: 'easeOut' }}>
               <Image src={current.src} alt={current[locale]} fill sizes="(max-width: 800px) 88vw, 47vw" quality={90} draggable={false} />
             </motion.div>
           </AnimatePresence>
@@ -70,9 +58,9 @@ export function HeliaTable({ locale }: { locale: Locale }) {
       </motion.figure>
       <div className={s.note}>
         <span>{ko ? '실제 제공한 식단으로, 메뉴는 날마다 달라집니다.' : 'Photos of past meals. The menu changes daily.'}</span>
-        <a href="https://www.the-helia.com/21" target="_blank" rel="noopener noreferrer">
+        <Link href={`/${locale}/service/dining`}>
           {ko ? '식단 사진 더 보기' : 'More from our kitchen'} <ArrowUpRight aria-hidden />
-        </a>
+        </Link>
       </div>
     </motion.section>
   )

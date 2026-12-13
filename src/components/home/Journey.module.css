@@ -11,7 +11,7 @@
 .copy h4 { margin:clamp(28px,5vh,68px) 0 16px; font-size:clamp(23px,2vw,42px); line-height:1.4; font-weight:400; letter-spacing:-.045em }
 .copy p { max-width:30em }
 .copy a { min-height:44px }
-@media(max-width:760px), (max-height:580px), (prefers-reduced-motion:reduce) {
+@media(max-width:960px), (hover:none) and (pointer:coarse), (max-height:580px), (prefers-reduced-motion:reduce) {
   .programmes { display:block }
   .stage { display:none }
   .programme { min-height:0; padding:0 }
@@ -45,19 +45,19 @@
   @keyframes dawn { from { opacity:.35; transform:translateY(12px) } }
 }
 @media(max-width:760px) {
-  .day { height:235svh }
   .dayImage[data-time=Morning] img { object-position:76% center }
   .dayImage[data-time=Afternoon] img { object-position:81% center }
   .dayImage[data-time=Evening] :is(img,video) { object-position:29% center }
-  .dayFrame { align-items:flex-end; padding-bottom:11svh }
-  .dayFrame::before { background:linear-gradient(0deg,#1e140bf0,#2c2114a6 43%,#30251412 88%) }
+  .dayFrame { align-items:flex-end }
+  .dayFrame::before { background:linear-gradient(0deg,#1e140bfa,#26190dc4 44%,#30251416 90%) }
   .dayCopy { width:100% }
-  .dayCopy h2[lang] { font-size:min(13.5vw,10svh) }
+  .dayCopy h2[lang] { font-size:clamp(42px,12vw,72px) }
   .hours { margin:26px 0 16px }
-  .next { bottom:2svh }
-  .dayCopy p { min-height:7.6em; line-height:1.7 }
+  .next { bottom:16px }
+  .dayCopy p { min-height:8.5em; line-height:1.7 }
+  .dayCopy:lang(en) p { min-height:10.2em }
 }
-@media(prefers-reduced-motion:reduce),(max-height:580px) {
+@media(max-width:960px), (hover:none) and (pointer:coarse), (prefers-reduced-motion:reduce),(max-height:580px) {
   .day { height:auto }
   .needle { display:none }
   .dayFrame { position:relative; height:auto; min-height:620px; padding-block:105px }
@@ -88,12 +88,11 @@
 .visitCopy { width:100% }
 .visitCopy h2[lang] { font-size:clamp(54px,8.4vw,165px); letter-spacing:-.05em }
 @media(max-width:760px) {
-  .marquee { font-size:15vw }
-  .marquee > span { padding-right:10vw }
+  .marquee { font-size:12vw }
+  .marquee > span { padding-inline:6vw }
   .marquee sup { font-size:13px; margin:.45em 0 0 .7em }
-  .rail { padding-inline:6vw; scroll-snap-type:x proximity }
-  .review { scroll-snap-align:center }
-  .review { width:84vw; padding:6vw }
+  .rail { padding-inline:6vw; scroll-padding-inline:6vw; scroll-snap-type:x proximity }
+  .review { scroll-snap-align:start; width:88vw; padding:6vw }
   .review p { font-size:clamp(18px,4.7vw,23px); margin-bottom:1.6em }
   .review header,.review footer { font-size:13px; gap:7px }
   .storyNav { width:88% }
@@ -101,8 +100,9 @@
 }
 
 /* The nursery uses the same pinned window as mother care. */
-.tourPhoto { touch-action:pan-y; overflow:hidden }
+.tourPhoto { touch-action:pan-y pinch-zoom; overflow:hidden }
 .tourPhoto img { object-fit:cover; pointer-events:none }
+.tourPhoto .spaPhoto img { object-position:51% center }
 .stage .wipe { pointer-events:none }
 .programme[data-nursery] { padding-block:clamp(90px,10svh,140px) 5svh }
 .chapters { margin-top:clamp(26px,4svh,55px); border-top:1px solid var(--line) }
@@ -116,11 +116,49 @@
 @media(prefers-reduced-motion:no-preference) {
   .chapters p:not([hidden]) { animation:dawn .45s ease-out }
 }
-@media(max-width:760px), (max-height:580px), (prefers-reduced-motion:reduce) {
+@media(max-width:960px), (hover:none) and (pointer:coarse), (max-height:580px), (prefers-reduced-motion:reduce) {
   .programme[data-nursery] { padding:0 }
   .programme[data-nursery] .inlinePhoto { height:auto; aspect-ratio:1.46 }
   .programme[data-nursery] .copy { padding-block:32px 56px }
   .chapters { margin-top:20px }
   .chapters button { gap:.7em }
   .chapters p { min-height:0; padding-right:0 }
+}
+
+@media(max-width:960px), (hover:none) and (pointer:coarse) {
+  .marquee { width:100%; text-align:center; justify-content:center }
+  .marquee > span { padding:0 }
+  .rail { cursor:auto; user-select:text; align-items:stretch }
+  .review { display:flex; flex-direction:column }
+  .review footer { margin-top:auto }
+  .hours button { min-height:44px; color:#fffdf5dc }
+  .hours button[aria-pressed=true] { color:white; box-shadow:inset 0 -2px currentColor }
+  .chapters p:not([hidden]),.dayCopy p { animation:mobile-fade .25s ease-out }
+}
+@media(max-width:760px) {
+  .dayFrame { min-height:clamp(540px,78svh,730px); padding-block:120px 76px }
+  .hours button { font-size:clamp(14px,4vw,17px) }
+  .hours button[aria-pressed=true]::before { display:none }
+}
+@media(min-width:761px) and (max-width:960px) and (max-height:520px) {
+  .dayFrame { min-height:100svh; padding-block:48px }
+  .dayCopy { width:55% }
+  .dayCopy h2[lang] { font-size:44px }
+  .hours { margin:18px 0 }
+  .dayCopy p { line-height:1.7 }
+}
+@keyframes mobile-fade { from { opacity:0 } }
+
+.exclusive strong { font-weight:600; color:#875b36 }
+.moments { display:flex; gap:clamp(12px,1.4vw,28px); border-bottom:1px solid #d7c9b7; margin:24px 0 20px }
+.moments button { font:500 clamp(14px,1.16vw,20px)/1.5 var(--font-sans); color:#766a5d; padding:10px 0; margin-bottom:-1px; border-bottom:2px solid transparent }
+.moments button[aria-pressed=true] { border-color:#825633; color:#503621; font-weight:650 }
+.copy .moment { font:400 clamp(15px,1.08vw,19px)/1.9 var(--font-sans); min-height:7.6em }
+.spaLink { display:inline-flex; align-items:center; gap:12px; border-bottom:1px solid; font-size:clamp(15px,1.17vw,20px); margin-top:14px }
+@media(prefers-reduced-motion:no-preference) {
+  .moment { animation:mobile-fade .25s ease-out }
+}
+@media(max-width:600px) {
+  .moments { margin:16px 0; gap:0; justify-content:space-between }
+  .moments button { font-size:clamp(12px,3.5vw,15px) }
 }

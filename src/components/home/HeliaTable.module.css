@@ -13,7 +13,7 @@
 .tabs button[aria-pressed=true],.tabs button:hover { color:white; border-color:currentColor }
 .tabs button[aria-pressed=true]::before { content:""; display:inline-block; width:5px; height:5px; border-radius:50%; margin:0 10px .26em 0; background:currentColor }
 .gallery { align-self:center; min-width:0 }
-.tray { position:relative; aspect-ratio:4/3; overflow:hidden; touch-action:pan-y; background:#4d493e }
+.tray { position:relative; aspect-ratio:4/3; overflow:hidden; touch-action:pan-y pinch-zoom; background:#4d493e }
 .tray div { position:absolute; inset:0 }
 .tray img { object-fit:cover; pointer-events:none }
 .gallery figcaption,.note,.note a { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px }

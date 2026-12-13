@@ -1,6 +1,6 @@
 'use client'
 
-import { useReducedMotion } from 'framer-motion'
+import { useSiteMotion } from '@/components/common/SiteMotion'
 import { useLayoutEffect, useRef } from 'react'
 import { ReactLenis, type LenisRef } from 'lenis/react'
 
@@ -13,7 +13,7 @@ const options = {
 }
 
 export function SmoothScroll() {
-  const reduced = useReducedMotion()
+  const { reduced } = useSiteMotion()
   const controller = useRef<LenisRef>(null)
 
   // Finish native scroll before teardown so its idle callback can't restore classes on the next page.

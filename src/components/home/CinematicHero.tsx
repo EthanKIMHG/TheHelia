@@ -1,6 +1,9 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useContent } from '@/context/content'
+import { useSceneProgress } from './useLandingReveals'
+import { useSiteMotion } from '@/components/common/SiteMotion'
+import { AnimatePresence, motion, useTransform } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react'
 import { useCallback, useRef, useState } from 'react'
 
@@ -16,10 +19,12 @@ const scenes = [
 ]
 
 export function CinematicHero({ locale }: { locale: Locale }): React.JSX.Element {
+  const { copy } = useContent()
   const [index, setIndex] = useState(0)
   const [preference, setPreference] = useState<boolean | null>(null)
   const autoplay = useAutoplay()
-  const playing = preference ?? autoplay
+  const { reduced, duration } = useSiteMotion()
+  const playing = !reduced && (preference ?? autoplay)
   const blocked = useCallback(() => setPreference(false), [])
   const ko = locale === 'ko'
   const move = (step: number) => setIndex(i => (i + scenes.length + step) % scenes.length)
@@ -27,8 +32,7 @@ export function CinematicHero({ locale }: { locale: Locale }): React.JSX.Element
   const advance = () => setIndex(i => i === index ? (i + 1) % scenes.length : i)
   const scene = scenes[index]
   const root = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: root, offset: ['start start', 'end start'] })
+  const scrollYProgress = useSceneProgress(root, 'start start', 'end start')
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.09])
   const opacity = useTransform(scrollYProgress, [.06, .58], [1, 0])
   const titleY = useTransform(scrollYProgress, [0, .65], ['0%', '14%'])
@@ -48,29 +52,29 @@ export function CinematicHero({ locale }: { locale: Locale }): React.JSX.Element
           <AnimatePresence initial={false}>
             <motion.div className={s.frame} key={scene.name}
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              transition={{ duration: reduced ? 0 : .95 }}>
+              transition={{ duration: duration(.95) }}>
               <picture>
                 <source media={portraitMedia} srcSet={`/film/${scene.name}-portrait.webp`} />
                 {/* Each WebP is the exact opening frame of its corresponding video. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/film/${scene.name}.webp`} alt={scene[locale]} draggable={false} fetchPriority="high" />
               </picture>
-              <AmbientFilm name={scene.name} play={playing} onEnd={advance} onBlocked={blocked} />
+              {!reduced && <AmbientFilm name={scene.name} play={playing} onEnd={advance} onBlocked={blocked} />}
             </motion.div>
           </AnimatePresence>
         </motion.div>
-        <motion.div className={s.heading} data-scene={scene.name} style={reduced ? undefined : { opacity, y: titleY }}>
+        <motion.div className={s.heading} style={reduced ? undefined : { opacity, y: titleY }}>
           <h1 lang="en"><span>A Quiet</span> <em>Beginning</em></h1>
-          <p>{ko ? '엄마와 아기가 함께하는, 가장 평온한 시작' : 'A peaceful start for you and your baby'}</p>
+          <p>{copy.hero}</p>
         </motion.div>
         <div className={s.controls}>
           <span aria-live={playing ? 'off' : 'polite'}>0{index + 1} <i /> 03<span className="sr-only">{scene[locale]}</span></span>
           <button onClick={() => move(-1)} aria-label={ko ? '이전 공간' : 'Previous space'}><ArrowLeft /></button>
           <button onClick={() => move(1)} aria-label={ko ? '다음 공간' : 'Next space'}><ArrowRight /></button>
-          <button className={s.pause} onClick={() => setPreference(!playing)}
+          {!reduced && <button className={s.pause} onClick={() => setPreference(!playing)}
             aria-label={playing ? (ko ? '배경 영상 일시 정지' : 'Pause background video') : (ko ? '배경 영상 재생' : 'Play background video')}>
             {playing ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
-          </button>
+          </button>}
         </div>
         <a href="#philosophy" className={s.down} aria-label={ko ? '더헬리아 소개로 이동' : 'Our philosophy'}>Scroll</a>
         <BrandFilm locale={locale} />

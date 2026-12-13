@@ -154,10 +154,10 @@ Medela Symphony/Lactina breast pump, Poled Pixel bottle sterilizer, air purifier
       en: 'Other Inquiries',
     },
     answer: {
-      ko: `∙ 전화 상담 문의 : T.010-5077-3962
-∙ 카톡 상담 문의 : THEHELIA`,
-      en: `∙ Phone Inquiry : T.010-5077-3962
-∙ KakaoTalk Inquiry : THEHELIA`,
+      ko: `∙ 전화 상담 문의 : T.{phone}
+∙ 카톡 상담 문의 : {kakao}`,
+      en: `∙ Phone Inquiry : T.{phone}
+∙ KakaoTalk Inquiry : {kakao}`,
     },
   },
 ]

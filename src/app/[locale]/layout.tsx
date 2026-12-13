@@ -1,3 +1,4 @@
+import { siteContent } from '@/lib/cms/store'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
@@ -64,5 +65,5 @@ export default async function LocaleLayout({
   }
 
   const locale = localeParam as Locale
-  return <LocaleShell locale={locale}>{children}</LocaleShell>
+  return <LocaleShell locale={locale} content={await siteContent(locale)}>{children}</LocaleShell>
 }

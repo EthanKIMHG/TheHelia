@@ -1,5 +1,7 @@
 "use client";
 
+import { useContent } from '@/context/content'
+import { lines, type PublicContent } from '@/lib/cms/content'
 import type { Locale } from "@/components/header/types";
 import styles from "@/components/ui/EditorialPages.module.css";
 import { useOptionalThemeLocale } from "@/context/theme-locale-context";
@@ -14,7 +16,8 @@ type ReservationPageContentProps = {
 export function ReservationPageContent({ locale }: ReservationPageContentProps) {
   const context = useOptionalThemeLocale();
   const activeLocale = locale ?? context?.locale ?? "ko";
-  const copy = useMemo(() => getReservationCopy(activeLocale), [activeLocale]);
+  const content = useContent()
+  const copy = useMemo(() => getReservationCopy(activeLocale, content), [activeLocale, content]);
   const isKo = activeLocale === "ko";
 
   return (
@@ -168,15 +171,13 @@ function NoticeSection({ copy }: { copy: NoticeCopy }) {
   );
 }
 
-function getReservationCopy(locale: Locale) {
+function getReservationCopy(locale: Locale, { contact, copy }: PublicContent) {
   const isKo = locale === "ko";
   return {
     contact: {
       badge: isKo ? "상담 예약 안내" : "Reservation Guidance",
-      title: isKo ? "방문 상담은 사전 예약제로 진행됩니다" : "Consultations Are By Appointment Only",
-      subtitle: isKo
-        ? "네이버 플레이스를 통해 투어 상담 예약을 해주세요. 관련 문의는 전화 또는 카카오톡으로 남겨주세요."
-        : "Reach out by phone or KakaoTalk—our concierge team gets back to you promptly with available slots.",
+      title: copy.reservation,
+      subtitle: copy.description,
       channels: [
         {
           id: "booking",
@@ -186,23 +187,23 @@ function getReservationCopy(locale: Locale) {
             ? "네이버 예약하기 버튼을 누르면 네이버 예약하기 페이지로 이동합니다."
             : "Press the Naver Reservation button to navigate to the Naver Reservation page.",
           cta: isKo ? "네이버 예약하기" : "Naver Reservation",
-          href: "https://booking.naver.com/booking/6/bizes/1021790",
+          href: contact.booking,
           icon: CalendarCheck,
         },
         {
           label: isKo ? "전화 문의" : "Phone enquiries",
-          value: "010-5077-3962",
+          value: contact.phone,
           note: isKo
-            ? "평일 09:00 - 18:00 / 주말·공휴일 10:00 - 16:00"
-            : "Weekdays 09:00 - 18:00 · Weekends & holidays 10:00 - 16:00",
+            ? `평일 ${contact.phoneWeekday} / 주말·공휴일 ${contact.phoneWeekend}`
+            : `Weekdays ${contact.phoneWeekday} · Weekends & holidays ${contact.phoneWeekend}`,
           cta: isKo ? "전화 걸기" : "Call now",
-          href: "tel:01050773962",
+          href: 'tel:' + contact.phone,
           icon: Phone,
         },
         {
           id: "kakao",
           label: isKo ? "카카오톡" : "KakaoTalk",
-          value: "THEHELIA",
+          value: contact.kakao,
           note: isKo
             ? "카카오톡 → 친구추가 → ID 검색에서 위 아이디로 검색해 주세요."
             : "On KakaoTalk, go to Add Friend → Search by ID and enter the ID above.",
@@ -241,9 +242,7 @@ function getReservationCopy(locale: Locale) {
         {
           label: isKo ? "Step 3" : "Step 3",
           title: isKo ? "방문 상담" : "On-Site Consultation",
-          description: isKo
-            ? "5층 입구에서 소독 및 위생복 착용 후 조리원 시설 내부 투어 및 상담을 진행합니다."
-            : "After sanitizing and putting on protective clothing at the 5th-floor entrance, you will tour the center and have a consultation.",
+          description: copy.visit,
           tips: isKo
             ? ["예약 시간 10분 전에 도착해 주세요.", "필요시 아기와 동행 여부를 미리 알려주세요."]
             : ["Arrive about 10 minutes early.", "Let us know if baby or family will come along."],
@@ -266,29 +265,11 @@ function getReservationCopy(locale: Locale) {
       items: [
         {
           title: isKo ? "상담 준비" : "Preparing for Consultation",
-          points: isKo
-            ? [
-                "방문 시 산모수첩을 꼭 지참해 주세요.",
-                "방문 예정일의 객실 운영 상황에 따라 객실 투어가 제한될 수 있습니다.",
-                "모든 객실이 만실인 경우에는 객실 투어가 어려우며, 공용 시설 투어만 진행 가능한 점 양해 부탁드립니다."
-              ]
-            : [
-                "Please bring your maternity record book (Maternal Health Record) when visiting",
-                "Room tours are subject to room availability on the day of your visit.",
-                "If all rooms are fully occupied, only a tour of the common facilities will be available."
-              ],
+          points: lines(copy.preparation),
         },
         {
           title: isKo ? "주차 & 이동" : "Parking & Access",
-          points: isKo
-            ? [
-                "MS 메디컬 스퀘어 지하 1층(B1) 또는 지하 2층(B2) 주차장을 이용해 주세요",
-                "치즈 아동복 매장 옆 주차장 입구를 통해 진입하시면 편리합니다.",
-              ]
-            : [
-                "Please use the B1 or B2 parking garage at MS Medical Square.",
-                "Enter through the parking entrance located next to the Cheese Kids Clothing Store.",
-              ],
+          points: lines(copy.parking),
         },
       ],
     },

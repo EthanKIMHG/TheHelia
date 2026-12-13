@@ -1,3 +1,4 @@
+import { siteContent } from '@/lib/cms/store'
 import type { Metadata } from 'next'
 
 import type { Locale } from '@/components/header/types'
@@ -20,7 +21,7 @@ export default async function LocaleHomePage({
 }: LocalePageProps): Promise<React.JSX.Element> {
   const { locale } = await params
   const normalizedLocale: Locale = normalizeLocale(locale)
-  const lodgingBusinessSchema = buildLodgingBusinessStructuredData(normalizedLocale)
+  const lodgingBusinessSchema = buildLodgingBusinessStructuredData(normalizedLocale, await siteContent(normalizedLocale))
 
   return (
     <>
@@ -28,7 +29,7 @@ export default async function LocaleHomePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(lodgingBusinessSchema),
+          __html: JSON.stringify(lodgingBusinessSchema).replace(/</g, '\\u003c'),
         }}
       />
     </>

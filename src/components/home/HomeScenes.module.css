@@ -1,7 +1,7 @@
 .intro { background:var(--paper) }
 .page { width:min(89%,1630px); margin:auto; padding:clamp(90px,12vw,220px) 0 clamp(62px,8vw,155px) }
 .kicker { display:flex; align-items:center; gap:18px; margin-bottom:clamp(32px,4vw,72px); font:400 clamp(11px,.95vw,16px)/1.4 var(--font-serif); letter-spacing:.3em; text-transform:uppercase }
-.kicker::before { content:''; width:42px; height:1px; background:#a58b6b }
+.signature { width:clamp(41px,3.9vw,68px) }
 .page h2 { font-size:clamp(36px,6.05vw,110px); line-height:1.32; letter-spacing:-.055em }
 .page h2:lang(en) { font:400 min(9vw,166px)/1.02 var(--display); letter-spacing:-.045em }
 .line { display:block }
@@ -30,7 +30,7 @@
 .caption strong { margin-right:auto; font:400 clamp(32px,3.4vw,60px)/1.15 var(--display); letter-spacing:-.04em }
 .notes { display:block; margin-top:10px; color:#e0ddcd; line-height:1.8; font-size:clamp(15px,1.06vw,19px) }
 .follow { position:absolute; left:0; top:0; translate:-50% -50%; display:none; pointer-events:none; background:#27291ff5; border-radius:3px; color:#fff9ea; padding:13px 17px; font-size:15px; white-space:nowrap; gap:8px; align-items:center; opacity:0; transition:opacity .2s }
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+@media(min-width:961px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .window { cursor:none }
   .tile:hover img,.tile:focus-visible img { transform:scale(1.055) }
   .follow { display:flex }
@@ -60,22 +60,21 @@
   .gallery { grid-template-columns:1fr; gap:48px }
   .tile:first-child .window { flex:auto; aspect-ratio:.92 }
   .window { aspect-ratio:1.18 }
-  .track { height:148svh }
-  .track .stage h2[lang] { font-size:18vw }
-  .passing { width:32vw }
-  .seal { width:75vw }
+  .image,.tile:first-child .image { inset:0 }
 }
-@media(prefers-reduced-motion:reduce),(max-height:510px) {
+@media(max-width:960px), (hover:none) and (pointer:coarse), (prefers-reduced-motion:reduce),(max-height:510px) {
   .track,.stage { height:auto }
   .stage { position:relative; padding-block:72px }
-  .flight,.stage .skip { display:none }
-  .track .stage h2[lang] { font-size:clamp(52px,10vw,105px); line-height:1.06 }
+  .flight { display:none }
+  .stage .skip { position:static; justify-content:center; flex-wrap:wrap; margin-top:24px; max-width:94% }
+  .track .stage h2[lang] { font-size:clamp(48px,13vw,105px); line-height:1.06 }
 }
 .skip { display:inline-flex; align-items:center; gap:.7em; min-height:44px; position:absolute; bottom:12svh; font-size:clamp(14px,1.04vw,18px); text-shadow:0 1px 6px #2a251c }
 .skip svg { width:1.1em; transition:transform .4s }
 .skip a:hover svg { transform:translateY(4px) }
 .skip a { display:flex; align-items:center; gap:8px; min-height:44px; padding-inline:12px; border-bottom:1px solid #fff8 }
 @media(max-width:600px) {
+  .stage { padding-block:48px 40px }
   .stage .skip { gap:10px; font-size:13px }
   .stage .skip a { padding-inline:2px; gap:3px }
 }

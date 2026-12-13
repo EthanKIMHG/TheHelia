@@ -1,12 +1,15 @@
 'use client'
 
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, wrap } from 'framer-motion'
+import { useSiteMotion } from '@/components/common/SiteMotion'
+import { motion, useMotionValueEvent, useTransform, wrap } from 'framer-motion'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Columns3, RectangleHorizontal } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRef, useState, type ReactNode } from 'react'
 
 import type { Locale } from '@/components/header/types'
+import { useContent } from '@/context/content'
+import { HomeNotice } from '@/components/common/HomeNotice'
 import { FOOTER_CONTENT } from '@/components/footer/footer-data'
 import { REVIEWS } from '@/components/stories/reviews'
 import { BedUpgradeNoticeModal } from '@/components/common/BedUpgradeNoticeModal'
@@ -14,11 +17,12 @@ import { AmbientFilm, useAutoplay } from './AmbientFilm'
 import { SmoothScroll } from '@/components/common/SmoothScroll'
 import { Philosophy, RoomTile, CareOverture } from './HomeScenes'
 import scenes from './HomeScenes.module.css'
+import { BabySpaTour, SpaMoment } from './BabySpaTour'
 import { HeliaTable } from './HeliaTable'
 import { NurseryChapters, NurseryPhoto } from './NurseryTour'
 import { CinematicHero } from './CinematicHero'
 import { LandingPhoto } from './LandingPhoto'
-import { useLandingReveals } from './useLandingReveals'
+import { useLandingReveals, useSceneProgress } from './useLandingReveals'
 import c from './Journey.module.css'
 import s from './Retreat.module.css'
 
@@ -67,8 +71,8 @@ function Rooms({ locale }: HomeProps) {
   const [compare, setCompare] = useState(true)
   const ko = locale === 'ko'
   const heading = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: heading, offset: ['start end', 'center 44%'] })
+  const { reduced } = useSiteMotion()
+  const scrollYProgress = useSceneProgress(heading, 'start end', 'center 44%')
   const x = useTransform(scrollYProgress, [0, 1], ['12vw', '0vw'])
   const current = rooms[index]
   const move = (step: number) => setIndex(i => wrap(0, rooms.length, i + step))
@@ -151,7 +155,7 @@ const spaPhoto = '/img/spa/us/after-6.jpg'
 const programmes = [
   {
     id: 'newborn', title: 'Newborn',
-    links: [['infant-room', '신생아실', 'Nursery'], ['baby-spa', '베이비 스파', 'Baby spa']],
+    links: [['infant-room', '신생아실', 'Nursery'], ['baby-spa', '베이비 스파 둘러보기', 'Discover the baby spa']],
   },
   {
     id: 'mother', title: 'Mother', image: spaPhoto,
@@ -169,8 +173,8 @@ function Programme({ item, locale, tour }: HomeProps & {
   tour: { index: number; select: (index: number) => void }
 }) {
   const article = useRef<HTMLElement>(null)
-  const reduced = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: article, offset: ['start end', 'end start'] })
+  const { reduced } = useSiteMotion()
+  const scrollYProgress = useSceneProgress(article, 'start end', 'end start')
   const y = useTransform(scrollYProgress, [0, .45, 1], ['12%', '0%', '-8%'])
   const scale = useTransform(scrollYProgress, [0, .65], [1.16, 1])
   return (
@@ -188,7 +192,7 @@ function Programme({ item, locale, tour }: HomeProps & {
         </> : <NurseryChapters locale={locale} {...tour} />}
         <div className={s.links}>
           {item.links.map(([path, ko, en]) => (
-            <TextLink key={path} href={`/${locale}/service/${path}`}>{locale === 'ko' ? ko : en}</TextLink>
+            <TextLink key={path} href={path==='baby-spa' ? '#baby-spa' : `/${locale}/service/${path}`}>{locale === 'ko' ? ko : en}</TextLink>
           ))}
         </div>
       </motion.div>
@@ -199,10 +203,13 @@ function Programme({ item, locale, tour }: HomeProps & {
 function Care({ locale }: HomeProps) {
   const [index, select] = useState(0)
   const tour = { index, select }
+  const [moment, setMoment] = useState(0)
+  const spa = { index: moment, select: setMoment, locale }
   const ref = useRef<HTMLDivElement>(null)
   const { reduced, clipPath } = useLandingReveals(ref, 16, 10)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const wipe = useTransform(scrollYProgress, [.28, .79], ['inset(100% 0 0)', 'inset(0% 0 0)'])
+  const scrollYProgress = useSceneProgress(ref, 'start start', 'end end')
+  const spaWipe = useTransform(scrollYProgress, [.14, .38], ['inset(100% 0 0)', 'inset(0% 0 0)'])
+  const wipe = useTransform(scrollYProgress, [.64, .88], ['inset(100% 0 0)', 'inset(0% 0 0)'])
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15])
   const incoming = useTransform(scrollYProgress, [0, 1], [1.18, 1])
   return (
@@ -213,13 +220,20 @@ function Care({ locale }: HomeProps) {
           <motion.div style={{ scale }}>
             <NurseryPhoto locale={locale} {...tour} />
           </motion.div>
+          <motion.div style={{ clipPath: spaWipe }}>
+            <SpaMoment {...spa} />
+          </motion.div>
           <motion.div className={c.wipe} style={{ clipPath: wipe }}>
             <motion.div style={{ scale: incoming }}>
               <Photo src={spaPhoto} sizes="72vw" />
             </motion.div>
           </motion.div>
         </div>}
-        <div>{programmes.map(item => <Programme key={item.id} item={item} locale={locale} tour={tour} />)}</div>
+        <div>
+          <Programme item={programmes[0]} locale={locale} tour={tour} />
+          <BabySpaTour {...spa} />
+          <Programme item={programmes[1]} locale={locale} tour={tour} />
+        </div>
       </motion.div>
     </section>
   )
@@ -231,12 +245,12 @@ function Day({ locale }: HomeProps) {
   const { reduced, clipPath } = useLandingReveals(frame, 13, 10)
   const autoplay = useAutoplay()
   const stage = useRef<HTMLDivElement>(null)
-  const { scrollYProgress: time } = useScroll({ target: frame, offset: ['start start', 'end end'] })
+  const time = useSceneProgress(frame, 'start start', 'end end')
   const scale = useTransform(time, [0, 1], [1, 1.09])
   const progress = useTransform(time, [0, 1], [.025, 1])
   const part = moments[index]
 
-  // Match the sticky distance even when the mobile browser's address bar changes height.
+  // Only the desktop timeline has a sticky scroll range.
   const distance = () => frame.current && stage.current ? frame.current.offsetHeight - stage.current.offsetHeight : 0
 
   useMotionValueEvent(time, 'change', value => {
@@ -296,8 +310,8 @@ function Stories({ locale }: HomeProps) {
   const section = useRef<HTMLElement>(null)
   const rail = useRef<HTMLDivElement>(null)
   const manual = useRef(false)
-  const reduced = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: section, offset: ['start end', 'end start'] })
+  const { reduced } = useSiteMotion()
+  const scrollYProgress = useSceneProgress(section, 'start end', 'end start')
   const x = useTransform(scrollYProgress, [0, 1], ['-38vw', '-8vw'])
   const y = useTransform(scrollYProgress, [.1, .44], ['9svh', '0svh'])
 
@@ -306,8 +320,7 @@ function Stories({ locale }: HomeProps) {
     const row = rail.current
     if (!row || manual.current || reduced) return
     const width = row.clientWidth
-    // Keep the first card readable when only one fits.
-    row.scrollLeft = width < 760 ? Math.max(0, value - .58) * width * .55 : value * width * .32
+    row.scrollLeft = value * width * .32
   })
   const takeControl = () => { manual.current = true }
   function move(step: number) {
@@ -327,14 +340,14 @@ function Stories({ locale }: HomeProps) {
     <section ref={section} className={c.stories} id="stories" aria-labelledby="stories-title">
       <h2 id="stories-title" className="sr-only">Guest Stories</h2>
       <motion.div className={c.marquee} lang="en" aria-hidden="true" style={reduced ? undefined : { x }}>
-        {Array.from({ length: 6 }, (_, i) => (
+        {Array.from({ length: reduced ? 1 : 6 }, (_, i) => (
           <span key={i}>Guest <em>Stories</em><sup>{REVIEWS.length}</sup></span>
         ))}
       </motion.div>
       <motion.div ref={rail} className={c.rail} style={reduced ? undefined : { y }}
         onFocusCapture={takeControl} onPointerDown={takeControl}
         onWheel={e => { if (e.deltaX || e.shiftKey) takeControl() }}
-        onPan={(event, info) => {
+        onPan={reduced ? undefined : (event, info) => {
           if (event instanceof PointerEvent && event.pointerType === 'mouse' && rail.current) {
             rail.current.scrollLeft -= info.delta.x
           }
@@ -367,6 +380,7 @@ function Stories({ locale }: HomeProps) {
 
 function Visit({ locale }: HomeProps) {
   const ko = locale === 'ko'
+  const { contact, copy } = useContent()
   const { weekday, weekend } = FOOTER_CONTENT[locale].consultation
   const frame = useRef<HTMLElement>(null)
   const { reduced, clipPath, progress: scrollYProgress } = useLandingReveals(frame, 19, 14)
@@ -381,11 +395,11 @@ function Visit({ locale }: HomeProps) {
       <motion.div className={c.visitCopy} style={reduced ? undefined : { y }}>
         <h2 lang="en">Plan <em>Your Visit</em></h2>
         <address>
-          {ko ? '수원시 권선구 금곡로197번길 18-39' : '18-39 Geumgok-ro 197beon-gil, Gwonseon-gu, Suwon'}
-          <span>{ko ? 'MS메디컬스퀘어 5층 안내 데스크' : 'MS Medical Square, reception on 5F'}</span>
+          {copy.address}
+          <span>{copy.building}</span>
         </address>
         <dl className={s.visitHours}>
-          {[weekday, weekend].map(block => (
+          {[{ ...weekday, hours: contact.weekday, note: copy.weekdayNote }, { ...weekend, hours: contact.weekend, note: copy.weekendNote }].map(block => (
             <div key={block.title}>
               <dt>{block.title}</dt>
               <dd>{block.hours}</dd>
@@ -404,16 +418,19 @@ function Visit({ locale }: HomeProps) {
 
 export default function HomePageContent({ locale }: HomeProps) {
   return (
-    <div className={s.home} id="top">
-      <SmoothScroll />
-      <CinematicHero locale={locale} />
-      <Philosophy locale={locale} />
-      <Rooms locale={locale} />
-      <Care locale={locale} />
-      <HeliaTable locale={locale} />
-      <Day locale={locale} />
-      <Stories locale={locale} />
-      <Visit locale={locale} />
-    </div>
+    <>
+      <HomeNotice locale={locale} />
+      <div className={s.home} id="top">
+        <SmoothScroll />
+        <CinematicHero locale={locale} />
+        <Philosophy locale={locale} />
+        <Rooms locale={locale} />
+        <Care locale={locale} />
+        <HeliaTable locale={locale} />
+        <Day locale={locale} />
+        <Stories locale={locale} />
+        <Visit locale={locale} />
+      </div>
+    </>
   )
 }

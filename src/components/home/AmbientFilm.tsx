@@ -1,3 +1,4 @@
+import { useSiteMotion } from '@/components/common/SiteMotion'
 import { useInView } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import s from './Retreat.module.css'
@@ -12,20 +13,16 @@ type Props = {
 export const portraitMedia = '(max-aspect-ratio: 3/4)'
 
 export function useAutoplay() {
+  const { reduced } = useSiteMotion()
   const [allowed, setAllowed] = useState(false)
   useEffect(() => {
-    const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection
-    const update = () => setAllowed(!motion.matches && !connection?.saveData)
+    const update = () => setAllowed(!connection?.saveData)
     update()
-    motion.addEventListener('change', update)
     connection?.addEventListener('change', update)
-    return () => {
-      motion.removeEventListener('change', update)
-      connection?.removeEventListener('change', update)
-    }
+    return () => connection?.removeEventListener('change', update)
   }, [])
-  return allowed
+  return !reduced && allowed
 }
 
 export function AmbientFilm({ name, onEnd, play = true, onBlocked }: Props) {

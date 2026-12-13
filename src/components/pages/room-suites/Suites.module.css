@@ -15,7 +15,7 @@
 .stats dd { font:400 clamp(23px,2.05vw,40px)/1.4 var(--font-serif); letter-spacing:-.04em }
 .stats small { display:block; margin-top:6px }
 .photo,.thumbs button { position:relative; background:#ece4d8 }
-.photo { touch-action:pan-y; aspect-ratio:2; max-height:80svh }
+.photo { touch-action:pan-y pinch-zoom; aspect-ratio:2; max-height:80svh }
 .photos img { object-fit:cover }
 .photos figcaption { margin-top:8px; gap:6px }
 .photos figcaption>span { flex:1; gap:22px }
@@ -70,7 +70,7 @@
  .photos figcaption>span { gap:12px }
  .photos i { font-size:16px }
  .thumbs { gap:9px; margin-top:10px }
- .thumbs button { width:calc((100% - 36px)/5); aspect-ratio:1.17 }
+ .thumbs button { width:calc((100% - 36px)/5); min-height:44px; aspect-ratio:1.17 }
  .group { grid-template-columns:1fr }
  .group:nth-child(2) ul { display:grid; grid-template-columns:1fr 1fr; gap:6px }
  .group:nth-child(2) li { margin:0 }

@@ -59,6 +59,7 @@ export const FOOTER_CONTENT: Record<"ko" | "en", FooterCopy> = {
         items: [
           { label: "룸 & 스위트", href: "/ko/room-suites/prestige" },
           { label: "서비스", href: "/ko/service/helia-spa" },
+          { label: "식단 사진", href: "/ko/service/dining" },
           { label: "예약 안내", href: "/ko/reservation" },
           { label: "가격", href: "/ko/reservation/price" },
         ],
@@ -114,6 +115,7 @@ export const FOOTER_CONTENT: Record<"ko" | "en", FooterCopy> = {
         items: [
           { label: "Rooms & Suites", href: "/en/room-suites/prestige" },
           { label: "Services", href: "/en/service/helia-spa" },
+          { label: "Dining", href: "/en/service/dining" },
           { label: "Reservation", href: "/en/reservation" },
           { label: "Pricing", href: "/en/reservation/price" },
         ],

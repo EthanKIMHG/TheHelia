@@ -34,7 +34,7 @@
 .service { align-items:center; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) }
 .service[data-reverse=true] { grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) }
 .service[data-reverse=true] .viewer { order:2 }
-.viewer .frame { aspect-ratio:1; touch-action:pan-y }
+.viewer .frame { aspect-ratio:1; touch-action:pan-y pinch-zoom }
 .viewer[data-previews=true] .frame { aspect-ratio:1.2 }
 .previews { display:flex; gap:clamp(6px,.65vw,12px); margin-top:clamp(6px,.65vw,12px) }
 .previews button { position:relative; flex:1; min-width:0; height:clamp(68px,7.5vw,135px); background:#e9e3d8; cursor:pointer }

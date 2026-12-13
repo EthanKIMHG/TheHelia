@@ -1,3 +1,4 @@
+import { siteContent } from '@/lib/cms/store'
 import type { Metadata } from 'next'
 
 import { AboutPageShowcase } from '@/components/pages/the-helia/about/AboutPageShowcase'
@@ -32,7 +33,7 @@ export default async function AboutPage({ params }: LocalePageProps): Promise<Re
       ...seoContent,
       aboutId: getLodgingBusinessStructuredDataId(normalizedLocale),
     }),
-    buildLodgingBusinessStructuredData(normalizedLocale),
+    buildLodgingBusinessStructuredData(normalizedLocale, await siteContent(normalizedLocale)),
   ]
 
   return (
@@ -43,7 +44,7 @@ export default async function AboutPage({ params }: LocalePageProps): Promise<Re
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
+          __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
         }}
       />
     </>

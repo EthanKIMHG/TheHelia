@@ -38,23 +38,23 @@ const KOREAN_COPY = {
   babySpa: {
     badge: "BABY SPA",
     title: "베이비 스파",
-    description: "엄마의 양수와 가장 유사한 환경에서 진행되는 아기만을 위한 특별한 물놀이 시간입니다. 아기의 정서적 안정과 신체 발달을 돕습니다.",
+    description: "따뜻한 물에 발끝이 닿을 때, 우리 아기는 어떤 표정을 지을까요? 전용 욕조에서 아기의 반응을 가까이 살피고, 스파가 끝나면 선생님과 함께 목욕을 연습합니다.",
     images: spaPhotos("babySpa", "ko"),
     features: [
       {
-        title: "정서적 안정 & 숙면 유도",
+        title: "아기의 속도에 맞춘 첫 물놀이",
         items: [
-          "엄마 뱃속과 같은 편안함으로 정서적 안정감 부여",
-          "물놀이 후 깊은 수면 유도 및 수면 패턴 개선",
-          "부모와의 교감을 통한 애착 형성",
+          "따뜻한 물의 감촉에 천천히 익숙해지는 시간",
+          "물속에서 손발을 움직이는 아기의 모습 관찰",
+          "눈을 맞추고 말을 건네며 나누는 교감",
         ],
       },
       {
-        title: "신체 발달 & 건강 증진",
+        title: "집에서의 첫 목욕 준비",
         items: [
-          "전신 운동을 통한 근육 발달 및 관절 유연성 증대",
-          "심폐 기능 강화 및 소화 기능 촉진 (배앓이 완화)",
-          "면역력 향상 및 두뇌 발달 자극",
+          "표정과 몸짓으로 아기가 편안해하는 순간 알아보기",
+          "전문가와 일대일로 아기를 안고 씻기는 자세 연습하기",
+          "목욕을 마친 뒤 기저귀를 채우며 돌봄 순서 익히기",
         ],
       },
     ],
@@ -83,23 +83,23 @@ const ENGLISH_COPY = {
   babySpa: {
     badge: "BABY SPA",
     title: "Baby Spa",
-    description: "A special water play time just for babies in an environment most similar to the mother's amniotic fluid. It helps the baby's emotional stability and physical development.",
+    description: "How does your baby respond when their toes touch warm water? Watch those first expressions in a dedicated bath, then practise bathing your baby with a specialist.",
     images: spaPhotos("babySpa", "en"),
     features: [
       {
-        title: "Emotional Stability & Sleep Induction",
+        title: "Water at your baby’s pace",
         items: [
-          "Emotional stability with comfort like in the mother's womb",
-          "Induction of deep sleep and improvement of sleep patterns after water play",
-          "Attachment formation through communion with parents",
+          "Give your baby time to get used to warm water.",
+          "Watch how their fingers and toes move in the water.",
+          "Make eye contact and talk softly to your baby.",
         ],
       },
       {
-        title: "Physical Development & Health Promotion",
+        title: "Getting ready for bath time at home",
         items: [
-          "Muscle development and increased joint flexibility through full-body exercise",
-          "Strengthening of cardiopulmonary function and promotion of digestion (colic relief)",
-          "Improvement of immunity and stimulation of brain development",
+          "Learn to recognise when your baby feels comfortable.",
+          "Practise holding and washing your baby with one-to-one guidance.",
+          "Try the after-bath routine, including changing a diaper.",
         ],
       },
     ],

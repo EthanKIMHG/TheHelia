@@ -1,3 +1,4 @@
+import { siteContent } from '@/lib/cms/store'
 import type { Metadata } from 'next'
 
 import { LocationHeader, LocationPageShowcase } from '@/components/pages/the-helia/location/LocationPageShowcase'
@@ -34,7 +35,7 @@ export default async function LocationPage({
       ...seoContent,
       aboutId: getLodgingBusinessStructuredDataId(normalizedLocale),
     }),
-    buildLodgingBusinessStructuredData(normalizedLocale),
+    buildLodgingBusinessStructuredData(normalizedLocale, await siteContent(normalizedLocale)),
   ]
 
   return (
@@ -46,7 +47,7 @@ export default async function LocationPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
+          __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
         }}
       />
     </>

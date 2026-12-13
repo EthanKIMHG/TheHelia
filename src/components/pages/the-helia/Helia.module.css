@@ -107,7 +107,7 @@
   .tour h2 br { display:none }
   .tour em { padding:0 }
   .tour p { margin:20px 0 }
-  .switch { display:flex; gap:22px; border:0 }
+  .switch { display:flex; flex-wrap:wrap; gap:8px 22px; border:0 }
   .switch button { width:auto; padding:10px 0; gap:8px }
   .timetable { display:grid; gap:10px }
   .location { gap:4vw }

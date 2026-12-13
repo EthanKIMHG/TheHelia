@@ -5,6 +5,8 @@ import Image from "next/image";
 import s from "@/components/ui/DetailBody.module.css";
 import type { Locale } from "@/components/header/types";
 import { ArrowUpRight, Check, Sparkles } from "lucide-react";
+import { useContent } from "@/context/content";
+import { roomTypes, spaTypes, roomImages, lines } from "@/lib/cms/content";
 import Link from "next/link";
 
 type PricePageContentProps = {
@@ -25,47 +27,12 @@ export function PricePageContent({ locale }: PricePageContentProps) {
 }
 
 function MainPriceSection({ isKo }: { isKo: boolean }) {
-  const plans = [
-    {
-      type: "VIP",
-      priceLabel: isKo ? "550만원" : "5.5M KRW",
-      features: [
-        { label: isKo ? "신생아 케어 3.5 : 1" : "Baby Care 3.5 : 1", included: true },
-        { label: isKo ? "산모 헤드스파 1회" : "Mother Head Spa 1x", included: true },
-        { label: isKo ? "보호자 식사 (입실 당일 점심 1회)" : "Partner Meal (Check-in Lunch 1x)", included: true },
-        { label: isKo ? "베이비 스파 1회" : "Baby Spa 1x", included: true },
-        { label: isKo ? "가슴 마사지 (입실 기간 무제한)" : "Breast Care (Unlimited)", included: true },
-        { label: isKo ? "퇴실 후 유축기 할인 대여" : "Pump Rental Discount", included: true },
-      ],
-    },
-    {
-      type: "VVIP",
-      priceLabel: isKo ? "650만원" : "6.5M KRW",
-      features: [
-        { label: isKo ? "신생아 케어 3.5 : 1" : "Baby Care 3.5 : 1", included: true },
-        { label: isKo ? "산모 헤드스파 1회 + 보호자 1회" : "Mother Head Spa 1x + Partner 1x", included: true },
-        { label: isKo ? "보호자 식사 (토요일 점심 1회 특식)" : "Partner Meal (Sat. Special Lunch)", included: true },
-        { label: isKo ? "베이비 스파 1회" : "Baby Spa 1x", included: true },
-        { label: isKo ? "가슴 마사지 (입실 기간 무제한)" : "Breast Care (Unlimited)", included: true },
-        { label: isKo ? "퇴실 후 유축기 무상 대여" : "Free Pump Rental", included: true },
-      ],
-    },
-    {
-      type: "PRESTIGE",
-      priceLabel: isKo ? "950만원" : "9.5M KRW",
-      features: [
-        { label: isKo ? "신생아 케어 2 : 1 (단독 신생아실)" : "Baby Care 2 : 1 (Private Room)", included: true },
-        { label: isKo ? "산모 헤드스파 2회 + 보호자 1회" : "Mother Head Spa 2x + Partner 1x", included: true },
-        { label: isKo ? "보호자 식사 (주말 3끼, 총 12회)" : "Partner Meal (Weekends, 12 total)", included: true },
-        { label: isKo ? "베이비 스파 2회" : "Baby Spa 2x", included: true },
-        { label: isKo ? "가슴 관리 (입실 기간 무제한 + 퇴실 후 3회)" : "Breast Care (Unlimited + 3x After)", included: true },
-        { label: isKo ? "의전 서비스 (입실·퇴실 선택)" : "VIP Transfer (Check-in / Check-out)", included: true },
-        { label: isKo ? "퇴실 후 유축기 무상 대여" : "Free Pump Rental", included: true },
-      ],
-    },
-  ];
-
-  const images = ["/img/headerpreview/vip.jpg", "/img/retreat/room/vvip_livingroom2.webp", "/img/retreat/room/prestige_livingroom3.webp"]
+  const { rooms, copy } = useContent()
+  const plans = roomTypes.map((type, i) => ({
+    type,
+    priceLabel: isKo ? rooms[i][2] + "만원" : Number(rooms[i][2]) / 100 + "M KRW",
+    features: lines(copy.features[i]),
+  }))
   const locale = isKo ? "ko" : "en"
   return (
     <section>
@@ -78,12 +45,12 @@ function MainPriceSection({ isKo }: { isKo: boolean }) {
           <article key={plan.type}>
             <Link className={s.rateLink} href={`/${locale}/room-suites/${plan.type.toLowerCase()}`}>
               <div className={s.frame}>
-                <Image src={images[i]} alt="" fill priority={i === 0} sizes="(max-width: 850px) 90vw, 31vw" />
+                <Image src={roomImages[i]} alt="" fill priority={i === 0} sizes="(max-width: 850px) 90vw, 31vw" />
               </div>
               <h3 lang="en">{i === 2 ? 'Prestige' : plan.type}<ArrowUpRight /></h3>
             </Link>
             <div className={s.amount}>{plan.priceLabel}<span>{isKo ? ' / 2주' : ' / 2 weeks'}</span></div>
-            <ul>{plan.features.map(item => <li key={item.label}>{item.label}</li>)}</ul>
+            <ul>{plan.features.map((item, j) => <li key={j}>{item}</li>)}</ul>
             <Link className={s.book} href={`/${locale}/reservation`}>{isKo ? '방문 상담' : 'Book a visit'}<ArrowUpRight /></Link>
           </article>
         ))}
@@ -93,42 +60,13 @@ function MainPriceSection({ isKo }: { isKo: boolean }) {
 }
 
 function PromotionSection({ isKo }: { isKo: boolean }) {
-  const promotions = isKo
-    ? [
-        "당일 할인 이벤트: 20만원 할인 (매월 선착순 한정)",
-        "재방문 감사 할인: 10만원 할인",
-        "SPA: 산전 2회 + 산후 2회 (총 4회/60분)",
-        "Prestige & VVIP: 메델라 유축기 2주 무상 대여 (2주 이상 예약시)",
-      ]
-    : [
-        "Same-Day Reservation Benefit: ₩200,000 discount (Limited availability each month)",
-        "Returning Guest Benefit: ₩100,000 discount",
-        "SPA Benefit: 2 prenatal + 2 postnatal spa sessions (4 sessions total, 60 minutes each)",
-        "Prestige & VVIP Benefit: Complimentary 2-week rental of a Medela breast pump (for reservations of 2 weeks or longer)",
-      ];
-
-  const notes = isKo
-    ? [
-        "식사 (1일 3식) 및 간식 (1일 3회) 제공",
-        "보호자 식사: 20,000원 / 1식",
-        "쌍둥이 추가 비용: 90만원 / 1주",
-        "BABY SPA 추가: 15만원 / HEAD SPA 추가: 10만원",
-        "포함: 신생아/산모 케어, 청소/세탁, 교육 프로그램",
-        "입실 기간에 따라 금액 및 서비스가 변동될 수 있습니다.",
-      ]
-    : [
-        "Meals (3/day) & Snacks (3/day) included",
-        "Partner Meal: 20,000 KRW / meal",
-        "Twin Surcharge: 900,000 KRW / week",
-        "Add-ons: Baby Spa 150k / Head Spa 100k",
-        "Includes: Care, Cleaning, Laundry, Education",
-        "Rates/Services may vary by stay duration.",
-      ];
-
+  const { copy } = useContent()
+  const promotions = lines(copy.promotions)
+  const notes = lines(copy.notes)
   return (
     <div>
       <section className="grid gap-x-10 gap-y-12 md:grid-cols-2 max-w-7xl mx-auto">
-        <div className="border-t border-border pt-6">
+        {promotions.length > 0 && <div className="border-t border-border pt-6">
           <div className="mb-8 flex items-start justify-between gap-4">
             <div>
               <span className="eyebrow mb-3 block">Benefit</span>
@@ -146,7 +84,7 @@ function PromotionSection({ isKo }: { isKo: boolean }) {
               </li>
             ))}
           </ul>
-        </div>
+        </div>}
 
         <div className="border-t border-border pt-6">
           <div className="mb-8 flex items-start justify-between gap-4">
@@ -178,31 +116,24 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
     : ["Type", "1 Week", "9 Nights 10 Days", "2 Weeks", "3 Weeks"];
 
   const rate = (value: string) => isKo ? value : (Number(value) * 10000).toLocaleString("en-US") + " KRW";
-  const roomRows = [
-    { type: "PRESTIGE", w1: "715", d10: "885", w2: "950", w3: "1520" },
-    { type: "VVIP", w1: "490", d10: "605", w2: "650", w3: "1040" },
-    { type: "VIP", w1: "415", d10: "515", w2: "550", w3: "880" },
-  ];
+  const { rooms, spa, copy } = useContent()
+  const roomRows = roomTypes.map((type, i) => {
+    const [w1, d10, w2, w3] = rooms[i]
+    return { type, w1, d10, w2, w3 }
+  }).reverse()
 
   const spaHeaders = isKo
     ? ["구분", "정상가", "Package 할인가", "산전 예약 할인가"]
     : ["Course", "Regular Price", "Package Discount", "Pre-booking Discount"];
 
-  const spaRows = isKo
-    ? [
-        { type: "PRESTIGE Course", reg: "320만원", pkg: "288만원 (-10%)", pre: "267만원 (-10% 추가)" },
-        { type: "VIP Course", reg: "300만원", pkg: "270만원 (-10%)", pre: "243만원 (-10% 추가)" },
-        { type: "A Course", reg: "250만원", pkg: "225만원 (-10%)", pre: "198만원 (-10% 추가)" },
-        { type: "B Course", reg: "195만원", pkg: "175만원 (-10%)", pre: "158만원 (-10% 추가)" },
-        { type: "C Course", reg: "140만원", pkg: "126만원 (-10%)", pre: "-" },
-      ]
-    : [
-        { type: "PRESTIGE Course", reg: "3.2M KRW", pkg: "2.88M KRW (-10%)", pre: "2.67M KRW (-10% Add)" },
-        { type: "VIP Course", reg: "3M KRW", pkg: "2.7M KRW (-10%)", pre: "2.43M KRW (-10% Add)" },
-        { type: "A Course", reg: "2.5M KRW", pkg: "2.25M KRW (-10%)", pre: "1.98M KRW (-10% Add)" },
-        { type: "B Course", reg: "1.95M KRW", pkg: "1.75M KRW (-10%)", pre: "1.58M KRW (-10% Add)" },
-        { type: "C Course", reg: "1.4M KRW", pkg: "1.26M KRW (-10%)", pre: "-" },
-      ];
+  const spaRows = spaTypes.map((name, i) => {
+    const [reg, pkg, pre] = spa[i].map(value => !value ? "-" : isKo ? value + "만원" : Number(value) / 100 + "M KRW")
+    return {
+      type: name + " Course", reg,
+      pkg: [pkg, copy.packageLabel].join(" ").trim(),
+      pre: pre === "-" ? pre : [pre, copy.preLabel].join(" ").trim(),
+    }
+  })
 
   const roomMobileFields = isKo
     ? [

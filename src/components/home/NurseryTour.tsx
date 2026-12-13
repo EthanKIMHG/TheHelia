@@ -1,5 +1,6 @@
+import { useSiteMotion } from '@/components/common/SiteMotion'
 import type { Locale } from '@/components/header/types'
-import { AnimatePresence, motion, useReducedMotion, wrap } from 'framer-motion'
+import { AnimatePresence, motion, wrap } from 'framer-motion'
 import { Minus, Plus } from 'lucide-react'
 import Image from 'next/image'
 import s from './Journey.module.css'
@@ -37,7 +38,7 @@ const stops = [
 type TourProps = { locale: Locale; index: number; select: (index: number) => void }
 
 export function NurseryPhoto({ index, locale, select }: TourProps) {
-  const reduced = useReducedMotion()
+  const { reduced, duration } = useSiteMotion()
   const stop = stops[index]
   return (
     <motion.div className={s.tourPhoto} onPanEnd={(_, { offset: { x, y } }) => {
@@ -46,7 +47,7 @@ export function NurseryPhoto({ index, locale, select }: TourProps) {
       <AnimatePresence initial={false}>
         <motion.div key={stop.src} initial={{ opacity: 0, scale: reduced ? 1 : 1.08 }}
           animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
-          transition={{ duration: reduced ? 0 : .56, ease: 'easeOut' }}>
+          transition={{ duration: duration(.56), ease: 'easeOut' }}>
           <Image src={stop.src} alt={stop.alt[locale]} fill unoptimized
             style={{ objectPosition: stop.focus }} draggable={false} />
         </motion.div>

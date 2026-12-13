@@ -59,3 +59,7 @@
   .screen .bar h2 { display:none }
   .bar button { background:#130e0a77; border-radius:50% }
 }
+@media(max-width:960px), (hover:none) and (pointer:coarse) {
+  .trigger:is(:hover,:focus-visible) span { transform:none }
+  .screen[open] { animation-duration:.25s }
+}

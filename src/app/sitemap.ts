@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/service/baby-spa',
     '/service/infant-room',
     '/service/moms-class',
+    '/service/dining',
     '/stories/faq',
     '/stories/guest-reviews',
   ] as const

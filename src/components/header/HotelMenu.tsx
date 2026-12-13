@@ -1,8 +1,9 @@
+import { useSiteMotion } from '@/components/common/SiteMotion'
 import { LandingPhoto } from '@/components/home/LandingPhoto'
 import Link from 'next/link'
 import { useEffect, useState, type ReactNode } from 'react'
 
-import { FOOTER_CONTENT } from '@/components/footer/footer-data'
+import { useContent } from '@/context/content'
 import type { Locale, NavItem, NavSubItem } from './types'
 import s from './HotelMenu.module.css'
 
@@ -30,18 +31,21 @@ type Props = {
 }
 
 export default function HotelMenu({ locale, items, close }: Props) {
+  const { reduced } = useSiteMotion()
   const [target, setTarget] = useState(entrance)
   const [src, setSrc] = useState(entrance)
-  const { phone, instagram } = FOOTER_CONTENT[locale].contact
+  const { phone, instagram } = useContent().contact
   const preview = (sub: NavSubItem): void => {
+    if (reduced) return
     const image = landscape[sub.id] ?? sub.previewImage?.src ?? entrance
     setTarget(image)
   }
 
   useEffect(() => {
+    if (reduced || target === src) return
     const timer = window.setTimeout(() => setSrc(target), 100)
     return () => window.clearTimeout(timer)
-  }, [target])
+  }, [target, src, reduced])
 
   return (
     <div className={s.stage}>

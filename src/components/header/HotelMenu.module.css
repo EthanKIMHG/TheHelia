@@ -94,7 +94,7 @@
   .links { margin-top:0 }
   .contact { min-height:56px }
 }
-@media(prefers-reduced-motion:reduce) {
+@media(max-width:960px), (hover:none) and (pointer:coarse), (prefers-reduced-motion:reduce) {
   .list section { animation:none }
   .stage a::after,.list h2::before,.list h2::after { transition:none }
 }

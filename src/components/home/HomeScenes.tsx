@@ -1,4 +1,7 @@
-import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion'
+import { HeliaLogo } from '@/components/common/HeliaLogo'
+import { useSceneProgress } from './useLandingReveals'
+import { useSiteMotion } from '@/components/common/SiteMotion'
+import { motion, useMotionValue, useMotionValueEvent, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -21,9 +24,9 @@ const message = {
 export function Philosophy({ locale }: { locale: Locale }) {
   const title = useRef<HTMLHeadingElement>(null)
   const photo = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
-  const { scrollYProgress: reading } = useScroll({ target: title, offset: ['start 86%', 'end 42%'] })
-  const { scrollYProgress: opening } = useScroll({ target: photo, offset: ['start end', 'start start'] })
+  const { reduced, duration } = useSiteMotion()
+  const reading = useSceneProgress(title, 'start 86%', 'end 42%')
+  const opening = useSceneProgress(photo, 'start end', 'start start')
   const clipPath = useTransform(opening, [0, .95], ['inset(0 21% round 15vw)', 'inset(0 0% round 0vw)'])
   const scale = useTransform(opening, [0, 1], [1.16, 1])
   const ko = locale === 'ko'
@@ -34,7 +37,11 @@ export function Philosophy({ locale }: { locale: Locale }) {
   return (
     <section className={s.intro} id="philosophy" aria-labelledby="intro-title">
       <div className={s.page}>
-        <span className={s.kicker}>Our Philosophy</span>
+        <motion.div className={s.kicker} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
+          viewport={{ once: true }} transition={{ duration: duration(.8) }}>
+          <HeliaLogo variant="symbol" className={s.signature} />
+          Our Philosophy
+        </motion.div>
         <h2 ref={title} id="intro-title" aria-label={lines.join(' ')}>
           {lines.map(line => (
             <span className={s.line} key={line} aria-hidden="true">
@@ -65,8 +72,8 @@ type Room = { name: string; area: number; src: string; tileSrc?: string; ko: str
 
 export function RoomTile({ room, locale }: { room: Room; locale: Locale }) {
   const ref = useRef<HTMLAnchorElement>(null)
-  const reduced = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const { reduced } = useSiteMotion()
+  const scrollYProgress = useSceneProgress(ref, 'start end', 'end start')
   const y = useTransform(scrollYProgress, [0, 1], ['-5%', '5%'])
   const clipPath = useTransform(scrollYProgress, [0, .32], ['inset(0 7% 24% round 6vw)', 'inset(0 0% 0% round 0vw)'])
   const px = useMotionValue(0)
@@ -101,12 +108,12 @@ export function RoomTile({ room, locale }: { room: Room; locale: Locale }) {
         onPointerLeave={() => { pointer.current = null }}>
         <motion.span className={s.image} style={reduced ? undefined : { y }}>
           <Image src={room.tileSrc ?? room.src} alt="" fill
-            sizes={room.tileSrc ? '(max-width: 760px) 160vw, 115vw' : '(max-width: 760px) 100vw, 47vw'}
+            sizes={room.tileSrc ? '(max-width: 760px) 88vw, 115vw' : '(max-width: 760px) 100vw, 47vw'}
             quality={88} />
         </motion.span>
-        <motion.span aria-hidden="true" className={s.follow} style={{ x: cursorX, y: cursorY }}>
+        {!reduced && <motion.span aria-hidden="true" className={s.follow} style={{ x: cursorX, y: cursorY }}>
           {locale === 'ko' ? '객실 둘러보기' : 'Explore room'} <ArrowUpRight />
-        </motion.span>
+        </motion.span>}
       </motion.span>
       <span className={s.caption}><strong>{room.name}</strong><span>{room.area} m²</span><ArrowUpRight aria-hidden /></span>
       <span className={s.notes}>{room[locale]}</span>
@@ -141,8 +148,8 @@ function PassingPhoto({ progress, item }: Progress & { item: typeof details[numb
 
 export function CareOverture({ locale }: { locale: Locale }) {
   const track = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: track, offset: ['start start', 'end end'] })
+  const { reduced } = useSiteMotion()
+  const scrollYProgress = useSceneProgress(track, 'start start', 'end end')
   const scale = useTransform(scrollYProgress, [0, 1], [.72, 2.6])
   const headingScale = useTransform(scrollYProgress, [0, .5, 1], [.85, 1, .75])
   const headingY = useTransform(scrollYProgress, [.62, 1], ['0svh', '-10svh'])

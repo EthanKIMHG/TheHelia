@@ -1,0 +1,17 @@
+.wordmark, .symbol { display:block; flex:none }
+/* Let the header's existing colour transition tint the official wordmark. */
+.wordmark {
+  background-color:currentColor;
+  -webkit-mask:url('/img/logo/header_logo.png') center / contain no-repeat;
+  mask:url('/img/logo/header_logo.png') center / contain no-repeat;
+  aspect-ratio:590 / 225;
+}
+.symbol {
+  display:grid;
+  place-items:center;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+  aspect-ratio:3 / 4;
+}
+/* Compensate for the generous transparent padding on the original PNG. */
+.symbol img { width:134%; height:auto; max-width:none }

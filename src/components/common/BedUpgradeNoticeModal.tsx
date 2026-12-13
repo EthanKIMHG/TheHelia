@@ -1,6 +1,7 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useSiteMotion } from '@/components/common/SiteMotion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, X } from 'lucide-react'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
@@ -17,7 +18,7 @@ export function BedUpgradeNoticeModal({ triggerClass }: { triggerClass?: string 
   const [isOpen, setIsOpen] = useState(false)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
-  const shouldReduceMotion = useReducedMotion()
+  const { reduced, duration } = useSiteMotion()
 
   useEffect(() => {
     const isPreview = new URLSearchParams(window.location.search).get(PREVIEW_QUERY) === PREVIEW_VALUE
@@ -78,20 +79,20 @@ export function BedUpgradeNoticeModal({ triggerClass }: { triggerClass?: string 
             <motion.div
               aria-hidden="true"
               className="absolute inset-0 cursor-default bg-black/70 backdrop-blur-sm"
-              initial={shouldReduceMotion ? false : { opacity: 0 }}
+              initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
+              transition={{ duration: duration(.25) }}
               onClick={() => setIsOpen(false)}
             />
 
             <motion.div
               className="zone-dark relative z-10 w-fit max-w-full rounded-[var(--radius-lg)]"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 28, scale: 0.97 }}
+              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 18, scale: 0.98 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.98 }}
               transition={{
-                duration: shouldReduceMotion ? 0 : 0.38,
+                duration: duration(.38),
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
@@ -126,7 +127,7 @@ export function BedUpgradeNoticeModal({ triggerClass }: { triggerClass?: string 
                     aria-label="팝업 닫기"
                     onClick={() => setIsOpen(false)}
                     style={{ borderRadius: 'var(--radius-pill)' }}
-                    className="press-grow absolute right-2.5 top-2.5 grid size-9 place-items-center border border-border bg-accent/85 text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:right-4 sm:top-4 sm:size-10"
+                    className="press-grow absolute right-2.5 top-2.5 grid size-11 place-items-center border border-border bg-accent/85 text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:right-4 sm:top-4"
                   >
                     <X aria-hidden size={19} strokeWidth={1.5} />
                   </button>
@@ -136,7 +137,7 @@ export function BedUpgradeNoticeModal({ triggerClass }: { triggerClass?: string 
                   <button
                     type="button"
                     onClick={dismissForOneDay}
-                    className="group flex items-center gap-2.5 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    className="group flex min-h-11 items-center gap-2.5 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                   >
                     <span className="grid size-4 place-items-center border border-primary transition-colors group-hover:border-foreground" />
                     1일 동안 보지 않기
@@ -145,7 +146,7 @@ export function BedUpgradeNoticeModal({ triggerClass }: { triggerClass?: string 
                   <button
                     type="button"
                     onClick={() => setIsOpen(false)}
-                    className="text-secondary transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    className="min-h-11 text-secondary transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                   >
                     닫기
                   </button>
