@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import { TransitionLink as Link } from '@/components/common/TransitionLink'
 import { ArrowUpRight, Plus } from 'lucide-react'
 import type { Locale } from '@/components/header/types'
 import { TourViewer } from './TourViewer'
@@ -38,8 +38,8 @@ export function AboutPageShowcase({ locale }: { locale: Locale }) {
       image: '/img/retreat/infant/infant1.webp',
       alt: ko ? '복도 통창으로 바라본 신생아실' : 'The nursery seen through the corridor windows',
       title: ko ? '아기가 지내는 신생아실' : 'Close to your baby',
-      text: ko ? 'A동과 B동에 신생아실을 따로 두고, 전담 간호 인력이 24시간 아기를 돌봅니다. 복도에서는 통창으로, 객실에서는 젤리캠으로 아기를 만날 수 있어요.' :
-        'Each wing has its own nursery with round-the-clock nursing care. See your baby through the corridor windows or on JellyCam from your suite.',
+      text: ko ? '신생아실 1실과 2실에서 전담 간호 인력이 24시간 아기를 돌봅니다. 복도에서는 통창으로, 객실에서는 젤리캠으로 아기를 만날 수 있어요.' :
+        'Our nurses care for babies around the clock in Nursery 1 and Nursery 2. See your baby through the corridor windows or on JellyCam from your suite.',
       label: ko ? '신생아실 알아보기' : 'Inside the nursery',
       href: '/service/infant-room',
     },
