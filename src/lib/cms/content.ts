@@ -8,6 +8,10 @@ export const topics = [
   { id: 'booking', ko: '예약과 결제', en: 'Booking & payment', items: [2, 7, 8, 10] },
 ]
 export const roomTypes = ['VIP', 'VVIP', 'PRESTIGE'] as const
+export const vvipMeals = {
+  ko: '보호자 식사 총 2회 (입실 당일 점심 포함)',
+  en: '2 partner meals, including lunch on check-in day',
+}
 export const spaTypes = ['PRESTIGE', 'VIP', 'A', 'B', 'C'] as const
 export const roomImages = ['/img/headerpreview/vip.webp', '/img/retreat/room/vvip_livingroom2.webp', '/img/retreat/room/prestige_livingroom3.webp']
 export const periods = ['1주', '9박 10일', '2주', '3주']
@@ -60,12 +64,12 @@ function languageDefaults(locale: Locale) {
 
   const koFeatures = [
     "신생아 케어 3.5 : 1\n산모 헤드스파 1회\n보호자 식사 (입실 당일 점심 1회)\n베이비 스파 1회\n가슴 마사지 (입실 기간 무제한)\n퇴실 후 유축기 할인 대여",
-    "신생아 케어 3.5 : 1\n산모 헤드스파 1회 + 보호자 1회\n보호자 식사 (토요일 점심 1회 특식)\n베이비 스파 1회\n가슴 마사지 (입실 기간 무제한)\n퇴실 후 유축기 무상 대여",
+    `신생아 케어 3.5 : 1\n산모 헤드스파 1회 + 보호자 1회\n${vvipMeals.ko}\n베이비 스파 1회\n가슴 마사지 (입실 기간 무제한)\n퇴실 후 유축기 무상 대여`,
     "신생아 케어 2 : 1 (단독 신생아실)\n산모 헤드스파 2회 + 보호자 1회\n보호자 식사 (주말 3끼, 총 12회)\n베이비 스파 2회\n가슴 관리 (입실 기간 무제한 + 퇴실 후 3회)\n의전 서비스 (입실·퇴실 선택)\n퇴실 후 유축기 무상 대여"
 ]
   const enFeatures = [
     "Baby Care 3.5 : 1\nMother Head Spa 1x\nPartner Meal (Check-in Lunch 1x)\nBaby Spa 1x\nBreast Care (Unlimited)\nPump Rental Discount",
-    "Baby Care 3.5 : 1\nMother Head Spa 1x + Partner 1x\nPartner Meal (Sat. Special Lunch)\nBaby Spa 1x\nBreast Care (Unlimited)\nFree Pump Rental",
+    `Baby Care 3.5 : 1\nMother Head Spa 1x + Partner 1x\n${vvipMeals.en}\nBaby Spa 1x\nBreast Care (Unlimited)\nFree Pump Rental`,
     "Baby Care 2 : 1 (Private Room)\nMother Head Spa 2x + Partner 1x\nPartner Meal (Weekends, 12 total)\nBaby Spa 2x\nBreast Care (Unlimited + 3x After)\nVIP Transfer (Check-in / Check-out)\nFree Pump Rental"
 ]
   return {
@@ -136,7 +140,9 @@ export function publicContent(data: Content, locale: Locale) {
     ...item, answer: item.answer.replaceAll('{phone}', phone).replaceAll('{kakao}', () => contact.kakao),
   }))
   return {
-    rooms, spa, contact: {
+    rooms,
+    spa: spa.map(([, packagePrice, prenatalPrice]) => ({ packagePrice, prenatalPrice })),
+    contact: {
       ...contact, phone,
       weekday: hours(contact.weekday), weekend: hours(contact.weekend),
       phoneWeekday: hours(contact.phoneWeekday), phoneWeekend: hours(contact.phoneWeekend),

@@ -2,9 +2,9 @@ import { HeliaLogo } from '@/components/common/HeliaLogo'
 import { useSceneProgress } from './useLandingReveals'
 import { useSiteMotion } from '@/components/common/SiteMotion'
 import { motion, useMotionValue, useMotionValueEvent, useSpring, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import { TransitionLink as Link } from '@/components/common/TransitionLink'
 import { useRef, type PointerEvent } from 'react'
 import type { Locale } from '@/components/header/types'
 import s from './HomeScenes.module.css'
@@ -146,7 +146,7 @@ function PassingPhoto({ progress, item }: Progress & { item: typeof details[numb
   )
 }
 
-export function CareOverture({ locale }: { locale: Locale }) {
+export function CareOverture() {
   const track = useRef<HTMLDivElement>(null)
   const { reduced } = useSiteMotion()
   const scrollYProgress = useSceneProgress(track, 'start start', 'end end')
@@ -167,11 +167,6 @@ export function CareOverture({ locale }: { locale: Locale }) {
         <motion.h2 id="care-title" lang="en" style={reduced ? undefined : { scale: headingScale, y: headingY }}>
           Mother <em>&amp; Baby</em>
         </motion.h2>
-        <div className={s.skip}>
-          <a href="#newborn">{locale === 'ko' ? '신생아실' : 'Newborn care'} <ArrowDown aria-hidden /></a>
-          <a href="#mother">{locale === 'ko' ? '산모 케어' : 'Mother care'} <ArrowDown aria-hidden /></a>
-          <a href="#dining">{locale === 'ko' ? '식사' : 'Dining'} <ArrowDown aria-hidden /></a>
-        </div>
       </div>
     </div>
   )

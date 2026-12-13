@@ -7,7 +7,7 @@ import type { Locale } from "@/components/header/types";
 import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { useContent } from "@/context/content";
 import { roomTypes, spaTypes, roomImages, lines } from "@/lib/cms/content";
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/common/TransitionLink";
 
 type PricePageContentProps = {
   locale: Locale;
@@ -123,15 +123,20 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
   }).reverse()
 
   const spaHeaders = isKo
-    ? ["구분", "정상가", "Package 할인가", "산전 예약 할인가"]
-    : ["Course", "Regular Price", "Package Discount", "Pre-booking Discount"];
+    ? ["구분", "Package 할인가", "산전 예약 할인가"]
+    : ["Course", "Package Discount", "Pre-booking Discount"];
 
+  const spaRate = (value: string, label: string) => {
+    if (!value) return "-";
+    const price = isKo ? value + "만원" : Number(value) / 100 + "M KRW";
+    return [price, label].join(" ").trim();
+  };
   const spaRows = spaTypes.map((name, i) => {
-    const [reg, pkg, pre] = spa[i].map(value => !value ? "-" : isKo ? value + "만원" : Number(value) / 100 + "M KRW")
+    const { packagePrice, prenatalPrice } = spa[i];
     return {
-      type: name + " Course", reg,
-      pkg: [pkg, copy.packageLabel].join(" ").trim(),
-      pre: pre === "-" ? pre : [pre, copy.preLabel].join(" ").trim(),
+      type: name + " Course",
+      pkg: spaRate(packagePrice, copy.packageLabel),
+      pre: spaRate(prenatalPrice, copy.preLabel),
     }
   })
 
@@ -151,12 +156,10 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
 
   const spaMobileFields = isKo
     ? [
-        { key: "reg", label: "정상가" },
         { key: "pkg", label: "Package" },
         { key: "pre", label: "산전 예약가" },
       ]
     : [
-        { key: "reg", label: "Regular" },
         { key: "pkg", label: "Package" },
         { key: "pre", label: "Pre-booking" },
       ];
@@ -238,12 +241,11 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
                   <dl>
                     {spaMobileFields.map((field) => {
                       const value = row[field.key as keyof typeof row];
-                      const isRegular = field.key === "reg";
                       const isPreBooking = field.key === "pre";
                       return (
                         <div key={`${row.type}-${field.key}`} className="flex items-center justify-between gap-3 border-b border-border py-2.5">
                           <dt className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{field.label}</dt>
-                          <dd className={`text-right text-[15px] leading-snug tabular-nums ${isPreBooking ? "font-display-serif text-foreground" : isRegular ? "text-secondary line-through decoration-border" : "text-foreground/80"}`}>
+                          <dd className={`text-right text-[15px] leading-snug tabular-nums ${isPreBooking ? "font-display-serif text-foreground" : "text-foreground/80"}`}>
                             {value}
                           </dd>
                         </div>
@@ -267,7 +269,6 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
                   {spaRows.map((row) => (
                     <tr key={row.type}>
                       <td className="px-6 py-6 font-display-serif text-lg font-normal text-foreground">{row.type}</td>
-                      <td className="px-6 py-6 text-center tabular-nums text-secondary line-through decoration-border">{row.reg}</td>
                       <td className="px-6 py-6 text-center tabular-nums text-foreground/80">{row.pkg}</td>
                       <td className="px-6 py-6 text-center font-display-serif text-lg tabular-nums text-foreground">{row.pre}</td>
                     </tr>

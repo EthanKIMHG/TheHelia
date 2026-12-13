@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useTransform, wrap } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
-import Link from 'next/link'
+import { TransitionLink as Link } from '@/components/common/TransitionLink'
 import type { Locale } from '@/components/header/types'
 import { useSiteMotion } from '@/components/common/SiteMotion'
 import { useSceneProgress } from './useLandingReveals'

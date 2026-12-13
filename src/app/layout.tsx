@@ -3,6 +3,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 
+import PageTransition from '@/components/PageTransition'
 import { SITE_URL } from '@/lib/site'
 
 import './globals.css'
@@ -63,7 +64,7 @@ export default function RootLayout({
   return (
     <html lang="ko" className={`${display.variable} ${korean.variable} ${cormorant.variable}`}>
       <body className="antialiased">
-        {children}
+        <PageTransition>{children}</PageTransition>
         <Analytics />
         <SpeedInsights />
         {/* Liquid Glass refraction filter — warps the backdrop behind .glass surfaces

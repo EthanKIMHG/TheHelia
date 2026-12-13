@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
+import { TransitionLink as Link } from '@/components/common/TransitionLink'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { type ReactNode } from 'react'
 import { getSubPageContent } from './header/nav-data'
@@ -34,13 +34,13 @@ const pages: Record<string, Detail> = {
   },
   '/room-suites/prestige': {
     title: ['Prestige', 'Suite'], facts: '43 m²', photo: '/img/retreat/room/prestige_livingroom3.webp',
-    ko: '독립된 침실과 거실이 있어 가족과 함께 지내면서도 편안히 쉴 수 있습니다.',
-    en: 'Separate living and sleeping spaces give your family time together and room to rest.',
+    ko: '독립된 침실과 거실이 있어 배우자와 함께 지내면서도 편안히 쉴 수 있습니다.',
+    en: 'Separate living and sleeping spaces give you and your spouse time together and room to rest.',
   },
   '/service/infant-room': {
     title: ['Newborn', 'Care'], focus: '73% center',
-    ko: 'A동과 B동으로 나뉜 신생아실. 통창과 24시간 젤리캠으로 아기의 하루를 함께하세요.',
-    en: 'Two nursery wings, A and B. Watch your baby through wide windows or check in anytime with JellyCam.',
+    ko: '신생아실 1실과 2실 모두 통창과 24시간 젤리캠으로 아기를 만나실 수 있습니다.',
+    en: 'In both Nursery 1 and Nursery 2, you can see your baby through wide windows or check in anytime with JellyCam.',
   },
   '/service/baby-spa': {
     title: ['Baby', 'Spa'], focus: '71% 45%',

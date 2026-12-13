@@ -16,10 +16,10 @@ const stops = [
     alt: { ko: '통창 앞에서 신생아실을 바라보는 엄마', en: 'A mother looking through the nursery window' },
   },
   {
-    title: { ko: 'A동과 B동, 두 곳의 신생아실', en: 'Two separate nursery wings' },
+    title: { ko: '신생아실 1실과 2실', en: 'Nursery 1 and Nursery 2' },
     body: {
-      ko: '신생아실을 A동과 B동으로 나누어 운영합니다. 입실 전에는 독립된 관찰실 세 곳에서 아기의 상태를 먼저 살핍니다.',
-      en: 'The nursery operates in two separate wings, A and B. On arrival, each baby is checked in one of three private observation rooms.',
+      ko: '신생아실은 1실과 2실로 나누어 운영합니다. 입실 전에는 독립된 관찰실 세 곳에서 아기의 상태를 먼저 살핍니다.',
+      en: 'Before your baby joins Nursery 1 or Nursery 2, our team checks on your baby in one of three private observation rooms.',
     },
     src: '/img/retreat/infant/infant4.webp', focus: '58% center',
     alt: { ko: '신생아실과 관찰실로 이어지는 복도', en: 'The corridor leading to the nursery and observation rooms' },
