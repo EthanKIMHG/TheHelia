@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { FileDown, ImagePlus, Paperclip, X } from 'lucide-react'
+import { FileDown, Paperclip, X } from 'lucide-react'
 import { koreaDay, type Notice } from '@/lib/cms/content'
 import { assetURL, fileTypes, imageTypes, maxUpload } from '@/lib/cms/attachments'
 import { validHours } from '@/lib/cms/validate'
@@ -89,42 +89,49 @@ export function Schedule({n,edit}:{n:Notice,edit:(patch:Partial<Notice>)=>void})
   </>
 }
 
-export function Upload({kind,n,edit}:{kind:'image'|'file',n:Notice,edit:(patch:Partial<Notice>)=>void}) {
+const accepted = [...imageTypes, ...fileTypes, '.png', '.jpg', '.jpeg', '.webp', '.pdf', '.txt']
+
+export function Upload({n,edit}:{n:Notice,edit:(patch:Partial<Notice>)=>void}) {
   const [error,setError]=useState('')
   const ref=useRef<HTMLInputElement>(null)
-  const image = kind==='image'
-  const types = image ? imageTypes : fileTypes
-  const label = image?'공지 이미지':'첨부 파일'
-  const name = image?n.imageName:n.fileName
-  function choose(file?:File) {
+
+  function choose(file:File) {
     setError('')
-    if (file && (!types.includes(file.type) || !file.size || file.size>maxUpload)) {
-      setError('파일 형식과 용량을 확인해 주세요. 최대 4MB까지 가능합니다.')
+    const image = imageTypes.includes(file.type)
+    if ((!image && !fileTypes.includes(file.type)) || !file.size || file.size>maxUpload) {
+      setError('파일 형식과 용량을 확인해 주세요. 파일당 최대 4MB까지 가능합니다.')
       return
     }
-    const id = file ? URL.createObjectURL(file) : ''
-    if (image) edit({image:id,imageName:file?.name ?? '',imageAlt:''})
-    else edit({file:id,fileName:file?.name ?? ''})
+    const id = URL.createObjectURL(file)
+    if (image) edit({image:id,imageName:file.name,imageAlt:''})
+    else edit({file:id,fileName:file.name})
   }
+
   return <div className={s.upload}>
     <div>
-      <b>{label}</b>
-      <small>{image?'JPG · PNG · WebP':'PDF · TXT'} · 최대 4MB</small>
-      <input hidden type="file" ref={ref} accept={types.join(',')} aria-label={label+' 선택'}
-        onChange={e=>{ if (e.target.files?.length) choose(e.target.files[0]); e.target.value='' }}/>
-      <button className={s.secondary} onClick={()=>ref.current?.click()}>
-        {image?<ImagePlus/>:<Paperclip/>}{n[kind]?'교체':image?'이미지 선택':'파일 선택'}
+      <b>첨부 파일</b>
+      <small>PNG · JPG · WebP · PDF · TXT · 각 4MB까지</small>
+      <input hidden type="file" ref={ref} accept={accepted.join(',')} aria-label="첨부 파일 선택"
+        onChange={e=>{ const file=e.target.files?.[0]; if(file) choose(file); e.target.value='' }}/>
+      <button type="button" className={s.secondary} onClick={()=>ref.current?.click()}>
+        <Paperclip/>파일 선택
       </button>
     </div>
+    <small>이미지는 팝업에 바로 표시되고 PDF와 TXT는 다운로드로 제공됩니다. 이미지와 문서는 하나씩 등록할 수 있고, 같은 종류를 다시 선택하면 교체됩니다.</small>
     {error && <span role="alert" className={s.error}>{error}</span>}
-    {n[kind] && <>
+    {n.image && <>
       <div className={s.selected}>
-        {image?<img src={assetURL(n.image)} alt="선택한 공지 이미지"/>:<FileDown/>}
-        <a href={assetURL(n[kind])} download={name}>{name}</a>
-        <button aria-label={label+' 제거'} onClick={()=>choose()}><X/></button>
+        <img src={assetURL(n.image)} alt="선택한 공지 이미지"/>
+        <span>{n.imageName}</span>
+        <button type="button" aria-label="공지 이미지 제거" onClick={()=>edit({image:'',imageName:'',imageAlt:''})}><X/></button>
       </div>
-      {image && <label className={s.field}>이미지 설명<input value={n.imageAlt} maxLength={250}
-        placeholder="이미지에 담긴 핵심 내용을 적어 주세요" onChange={e=>edit({imageAlt:e.target.value})}/></label>}
+      <label className={s.field}>이미지 설명 (선택)<input value={n.imageAlt} maxLength={250}
+        placeholder="화면 읽기 프로그램을 위해 안내 내용을 적어 주세요" onChange={e=>edit({imageAlt:e.target.value})}/></label>
     </>}
+    {n.file && <div className={s.selected}>
+      <FileDown/>
+      <a href={assetURL(n.file)} download={n.fileName}>{n.fileName}</a>
+      <button type="button" aria-label="첨부 문서 제거" onClick={()=>edit({file:'',fileName:''})}><X/></button>
+    </div>}
   </div>
 }

@@ -151,10 +151,10 @@ export function Popup({data,locale,update}:EditProps) {
       <Schedule n={n} edit={edit}/>
     </Panel>
     <Panel title="공지 내용">
-      <Field label="공지 제목" value={n.title} set={title=>edit({title})} max={100}/>
-      <Field label="내용" rows={6} value={n.body} set={body=>edit({body})}/>
-      <Upload kind="image" n={n} edit={edit}/>
-      <Upload kind="file" n={n} edit={edit}/>
+      <Upload n={n} edit={edit}/>
+      <Field label={n.image?'공지 제목 (선택)':'공지 제목'} value={n.title} set={title=>edit({title})} max={100}
+        hint="이미지만 띄우려면 제목과 내용을 모두 비워 두세요."/>
+      <Field label={n.image?'내용 (선택)':'내용'} rows={4} value={n.body} set={body=>edit({body})}/>
       <small>선택한 파일은 사이트에 반영할 때 업로드됩니다. 방문자에게 공개할 자료만 선택하세요.</small>
       <div className={s.pair}>
         <label className={s.field}>연결 페이지<select value={n.destination} onChange={e=>edit({destination:e.target.value})}>

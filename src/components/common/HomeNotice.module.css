@@ -5,7 +5,7 @@
 .symbol { width:36px }
 .heading span[lang] { font:clamp(11px,3.2vw,14px) var(--font-cormorant),serif; text-transform:uppercase; color:#79654f; letter-spacing:.15em }
 .x { position:absolute; right:10px; top:12px; display:grid; place-items:center; width:44px; height:44px }
-.modal h2:focus { outline:none }
+.modal h2:focus,.modal article:focus { outline:none }
 .modal h2 { margin:25px 0 15px; font-size:clamp(23px,5vw,30px); line-height:1.4; font-weight:600; word-break:keep-all }
 .modal p { white-space:pre-line; font-size:15px; line-height:1.9; color:#635445 }
 .modal a { display:block; margin-top:28px; padding:14px; text-align:center; color:#fff; background:#453829; font-size:15px }
@@ -20,3 +20,28 @@
 .modal .file svg { flex:none }
 .modal .file span { font:14px/1.5 var(--font-sans); text-transform:none; letter-spacing:0; color:inherit }
 .modal footer { position:sticky; bottom:0; background:#faf8f4 }
+
+/* A finished poster owns the full surface. Keep the controls outside its artwork. */
+.modal[data-poster][open] {
+  display:flex;
+  flex-direction:column;
+  padding:0;
+  width:fit-content;
+  min-width:min(310px,94vw);
+  max-width:min(700px,94vw);
+  max-height:94dvh;
+  overflow:hidden;
+}
+.modal[data-poster] article { padding:0; min-height:0; overflow:auto; overscroll-behavior:contain }
+.modal[data-poster] article>img {
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:min(700px,94vw);
+  max-height:max(420px,calc(94dvh - 56px));
+  margin:0 auto;
+}
+.modal[data-poster] footer { position:static; flex:none; padding:0 8px; gap:8px }
+.modal[data-poster] footer button { min-height:54px; padding:10px 14px }
+.modal[data-poster] article>a { margin:0 }
+.modal .unavailable { padding:24px; text-align:center }

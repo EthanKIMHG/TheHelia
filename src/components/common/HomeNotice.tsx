@@ -14,24 +14,35 @@ export function NoticeDialog({ notice, locale, close, hide }: {
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
+  const article = useRef<HTMLElement>(null)
   const ko = locale === 'ko'
+  const poster = !!notice.image && !notice.title.trim() && !notice.body.trim()
+  const label = ko ? '공지사항' : 'Notice'
+  const description = notice.imageAlt.trim() || notice.title.trim() || label
+  const [failed, setFailed] = useState(false)
   useEffect(() => {
     const dialog = ref.current!
     dialog.showModal()
-    heading.current?.focus({preventScroll:true})
+    const target = heading.current ?? article.current
+    target?.focus({preventScroll:true})
     return () => dialog.close()
   }, [])
   return (
-    <dialog className={s.modal} ref={ref} onCancel={close} aria-labelledby="notice-title" data-lenis-prevent>
-      <article>
-        <div className={s.heading}>
-          <HeliaLogo variant="symbol" className={s.symbol} />
-          <span lang="en">The Helia &nbsp; / &nbsp; Notice</span>
-        </div>
-        <button type="button" className={s.x} aria-label={ko ? '공지 닫기' : 'Close notice'} onClick={close}><X size={21}/></button>
-        <h2 id="notice-title" ref={heading} tabIndex={-1}>{notice.title || (ko ? '공지 제목' : 'Notice')}</h2>
-        {notice.image && <img src={assetURL(notice.image)} alt={notice.imageAlt || notice.title}/>}
-        {notice.body && <p>{notice.body}</p>}
+    <dialog className={s.modal} ref={ref} onCancel={close} data-lenis-prevent data-poster={poster || undefined}
+      aria-label={poster ? label : undefined} aria-labelledby={poster ? undefined : 'notice-title'}>
+      <article ref={article} tabIndex={poster ? -1 : undefined}>
+        {!poster && <>
+          <div className={s.heading}>
+            <HeliaLogo variant="symbol" className={s.symbol} />
+            <span lang="en">The Helia &nbsp; / &nbsp; Notice</span>
+          </div>
+          <button type="button" className={s.x} aria-label={ko ? '공지 닫기' : 'Close notice'} onClick={close}><X size={21}/></button>
+          <h2 id="notice-title" ref={heading} tabIndex={-1}>{notice.title.trim() || label}</h2>
+        </>}
+        {notice.image && (failed
+          ? <p className={s.unavailable} role="status">{ko ? '공지 이미지를 불러오지 못했습니다.' : 'Could not load the notice image.'}<br/>{description}</p>
+          : <img src={assetURL(notice.image)} alt={description} onError={()=>setFailed(true)}/>)}
+        {notice.body.trim() && <p>{notice.body}</p>}
         {notice.file && <a className={s.file} href={assetURL(notice.file)} download={notice.fileName}>
           <Download size={18}/><span>{notice.fileName}</span>
         </a>}

@@ -59,8 +59,10 @@ export function validate(data: Content, preview=false): string {
         (n.file && !/^[^\/\\\x00-\x1f]{1,180}\.(pdf|txt)$/i.test(n.fileName)) ||
         (n.file && !n.file.startsWith('blob:') && !n.fileName.toLowerCase().endsWith(n.file.slice(-4))))
       return prefix+'공지 이미지와 첨부 파일을 확인해 주세요.'
-    if (!Object.hasOwn(destinations,n.destination) || (n.enabled && (!n.title.trim() || (!n.body.trim() && !n.image && !n.file) || (n.destination && !n.button.trim()))))
-      return prefix + '팝업 제목, 내용과 연결 버튼 문구를 확인해 주세요.'
+    if (n.enabled && !n.image && (!n.title.trim() || (!n.body.trim() && !n.file)))
+      return prefix + '팝업 이미지를 선택하거나 제목과 함께 내용 또는 문서를 등록해 주세요.'
+    if (!Object.hasOwn(destinations,n.destination) || (n.enabled && n.destination && !n.button.trim()))
+      return prefix + '연결 페이지와 버튼 문구를 확인해 주세요.'
   }
   return ''
 }
