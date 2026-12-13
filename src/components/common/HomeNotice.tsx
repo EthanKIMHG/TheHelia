@@ -1,6 +1,7 @@
 'use client'
 
 import { HeliaLogo } from '@/components/common/HeliaLogo'
+import { TransitionLink } from '@/components/common/TransitionLink'
 import { useEffect, useRef, useState } from 'react'
 import { assetURL } from '@/lib/cms/attachments'
 import { X, Download } from 'lucide-react'
@@ -46,7 +47,8 @@ export function NoticeDialog({ notice, locale, close, hide }: {
         {notice.file && <a className={s.file} href={assetURL(notice.file)} download={notice.fileName}>
           <Download size={18}/><span>{notice.fileName}</span>
         </a>}
-        {notice.destination && <a href={'/'+locale+notice.destination} onClick={e => { if (!hide) e.preventDefault() }}>{notice.button} ↗</a>}
+        {notice.destination && <TransitionLink href={'/'+locale+notice.destination} prefetch={false}
+          onClick={e => { if (!hide) e.preventDefault() }}>{notice.button} ↗</TransitionLink>}
       </article>
       <footer>
         <button type="button" onClick={hide ?? close}>{ko ? '오늘 하루 보지 않기' : 'Hide for today'}</button>
