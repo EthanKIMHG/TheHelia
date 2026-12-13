@@ -1,10 +1,12 @@
 "use client";
 
-import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { GlassCard } from "@/components/ui/glass/GlassCard";
-import { GlassChip } from "@/components/ui/glass/GlassChip";
+import Image from "next/image";
+import s from "@/components/ui/DetailBody.module.css";
 import type { Locale } from "@/components/header/types";
-import { Check, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check, Sparkles } from "lucide-react";
+import { useContent } from "@/context/content";
+import { roomTypes, spaTypes, roomImages, lines } from "@/lib/cms/content";
 import Link from "next/link";
 
 type PricePageContentProps = {
@@ -15,8 +17,7 @@ export function PricePageContent({ locale }: PricePageContentProps) {
   const isKo = locale === "ko";
 
   return (
-    <div className="space-y-12 md:space-y-24 pb-20">
-      <PriceHeader isKo={isKo} />
+    <div className="space-y-16 md:space-y-24">
       <MainPriceSection isKo={isKo} />
       <PromotionSection isKo={isKo} />
       <DetailRatesSection isKo={isKo} />
@@ -25,270 +26,47 @@ export function PricePageContent({ locale }: PricePageContentProps) {
   );
 }
 
-function PriceHeader({ isKo }: { isKo: boolean }) {
-  return (
-    <ScrollReveal>
-      <header className="mt-16 mb-20 space-y-6 text-center">
-        <div className="eyebrow">
-          {isKo ? "2025 프로모션" : "2025 Promotion"}
-        </div>
-        <h2 className="break-keep font-display-serif text-4xl font-normal leading-[1.4] text-foreground md:text-5xl">
-          {isKo ? (
-            <>
-              Premium <span className="text-primary italic">Recovery</span>
-            </>
-          ) : (
-             <>
-              Premium <span className="text-primary italic">Recovery</span>
-            </>
-          )}
-        </h2>
-        <p className="mx-auto max-w-[30ch] break-keep text-lg leading-[1.85] text-secondary md:max-w-2xl md:text-xl">
-          {isKo
-            ? "가장 소중한 순간, 더헬리아가 선사하는 완벽한 휴식"
-            : "The most precious moment, perfect relaxation presented by The Helia."}
-        </p>
-      </header>
-    </ScrollReveal>
-  );
-}
-
 function MainPriceSection({ isKo }: { isKo: boolean }) {
-  const plans = [
-    {
-      type: "VIP",
-      price: "550",
-      mobilePriceLabel: isKo ? "550만원" : "5.5M KRW",
-      desc: isKo ? "합리적인 가격의 프리미엄 케어" : "Rational Premium Care",
-      features: [
-        { label: isKo ? "신생아 케어 3.5 : 1" : "Baby Care 3.5 : 1", included: true },
-        { label: isKo ? "산모 헤드스파 1회" : "Mother Head Spa 1x", included: true },
-        { label: isKo ? "보호자 식사 (입실 당일 점심 1회)" : "Partner Meal (Check-in Lunch 1x)", included: true },
-        { label: isKo ? "베이비 스파 1회" : "Baby Spa 1x", included: true },
-        { label: isKo ? "가슴 마사지 (입실 기간 무제한)" : "Breast Care (Unlimited)", included: true },
-        { label: isKo ? "퇴실 후 유축기 할인 대여" : "Pump Rental Discount", included: true },
-      ],
-      highlight: false,
-    },
-    {
-      type: "VVIP",
-      price: "650",
-      mobilePriceLabel: isKo ? "650만원" : "6.5M KRW",
-      desc: isKo ? "가장 많은 분들이 선택한 베스트" : "Most Popular Choice",
-      features: [
-        { label: isKo ? "신생아 케어 3.5 : 1" : "Baby Care 3.5 : 1", included: true },
-        { label: isKo ? "산모 헤드스파 1회 + 보호자 1회" : "Mother Head Spa 1x + Partner 1x", included: true },
-        { label: isKo ? "보호자 식사 (토요일 점심 1회 특식)" : "Partner Meal (Sat. Special Lunch)", included: true },
-        { label: isKo ? "베이비 스파 1회" : "Baby Spa 1x", included: true },
-        { label: isKo ? "가슴 마사지 (입실 기간 무제한)" : "Breast Care (Unlimited)", included: true },
-        { label: isKo ? "퇴실 후 유축기 무상 대여" : "Free Pump Rental", included: true },
-      ],
-      highlight: true,
-      tag: isKo ? "MOST POPULAR" : "MOST POPULAR",
-    },
-    {
-      type: "PRESTIGE",
-      price: "950",
-      mobilePriceLabel: isKo ? "950만원" : "9.5M KRW",
-      desc: isKo ? "압도적인 럭셔리와 프라이빗 케어" : "Overwhelming Luxury & Private Care",
-      features: [
-        { label: isKo ? "신생아 케어 2 : 1 (단독 신생아실)" : "Baby Care 2 : 1 (Private Room)", included: true },
-        { label: isKo ? "산모 헤드스파 2회 + 보호자 1회" : "Mother Head Spa 2x + Partner 1x", included: true },
-        { label: isKo ? "보호자 식사 (주말 3끼, 총 12회)" : "Partner Meal (Weekends, 12 total)", included: true },
-        { label: isKo ? "베이비 스파 2회" : "Baby Spa 2x", included: true },
-        { label: isKo ? "가슴 관리 (입실 기간 무제한 + 퇴실 후 3회)" : "Breast Care (Unlimited + 3x After)", included: true },
-        { label: isKo ? "의전 서비스 (입실·퇴실 선택)" : "VIP Transfer (Check-in / Check-out)", included: true },
-        { label: isKo ? "퇴실 후 유축기 무상 대여" : "Free Pump Rental", included: true },
-      ],
-      highlight: false,
-      isPremium: true
-    },
-  ];
-
+  const { rooms, copy } = useContent()
+  const plans = roomTypes.map((type, i) => ({
+    type,
+    priceLabel: isKo ? rooms[i][2] + "만원" : Number(rooms[i][2]) / 100 + "M KRW",
+    features: lines(copy.features[i]),
+  }))
+  const locale = isKo ? "ko" : "en"
   return (
-    <ScrollReveal>
-      <section className="max-w-7xl mx-auto px-4 md:px-0 space-y-6">
-        <div className="md:hidden space-y-6">
-          <div className="border-t border-border pt-6 text-center">
-            <p className="eyebrow">
-              {isKo ? "Room Price" : "Room Price"}
-            </p>
-            <h3 className="mt-3 break-keep font-display-serif text-2xl font-normal leading-[1.4] text-foreground">
-              {isKo ? "2주 기준 객실 요금" : "2-Week Room Rates"}
-            </h3>
-            <p className="mx-auto mt-2 max-w-[28ch] break-keep text-sm leading-[1.85] text-secondary">
-              {isKo
-                ? "등급별 금액과 포함된 혜택을 모두 확인하세요."
-                : "See the rates and every included benefit for each tier."}
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            {plans.map((plan) => {
-              const isVVIP = plan.highlight;
-
-              return (
-                <GlassCard
-                  as="article"
-                  key={plan.type}
-                  tone={isVVIP ? "prominent" : "light"}
-                  radius="card"
-                  className="p-5"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
-                        {plan.type}
-                      </p>
-                      <p className="mt-2 break-keep text-sm leading-[1.85] text-secondary">
-                        {plan.desc}
-                      </p>
-                    </div>
-                    {isVVIP ? (
-                      <span className="shrink-0 font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-foreground">
-                        {isKo ? "추천" : "Popular"}
-                      </span>
-                    ) : null}
-                  </div>
-
-                  <div className="mt-5 flex items-end gap-2">
-                    <p className="font-display-serif text-[2.4rem] font-normal leading-none tabular-nums text-foreground">
-                      {plan.mobilePriceLabel}
-                    </p>
-                    <p className="pb-1 text-xs text-secondary">
-                      {isKo ? "/ 2주" : "/ 2w"}
-                    </p>
-                  </div>
-
-                  <ul className="mt-5 space-y-3 border-t border-border pt-5">
-                    {plan.features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-sm leading-relaxed">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={1.5} />
-                        <span className="break-keep text-foreground/80">
-                          {feature.label}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </GlassCard>
-              );
-            })}
-          </div>
-
-          <Link href={`/${isKo ? "ko" : "en"}/reservation`} className="press-grow block w-full rounded-[var(--radius-pill)] bg-foreground py-4 text-center font-sans text-sm font-semibold tracking-wide text-background shadow-[var(--shadow-glass-strong)] transition-opacity hover:opacity-90">
-            {isKo ? "상담 예약하기" : "Book Now"}
-          </Link>
-        </div>
-
-        <div className="hidden md:grid md:grid-cols-3 gap-6 lg:gap-8">
-          {plans.map((plan) => {
-            const isVVIP = plan.highlight;
-
-            return (
-              <GlassCard
-                key={plan.type}
-                tone={isVVIP ? "prominent" : "light"}
-                radius="md"
-                className="relative flex flex-col p-8 md:p-10"
-              >
-                {plan.tag && (
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                    <GlassChip className="gap-1.5 px-4 font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
-                      <Sparkles className="h-3 w-3" strokeWidth={1.5} />
-                      {plan.tag}
-                    </GlassChip>
-                  </div>
-                )}
-
-                <div className="mb-10">
-                  <h3 className="mb-3 font-display-serif text-3xl font-normal text-foreground">
-                    {plan.type}
-                  </h3>
-                  <p className="mb-8 text-sm leading-[1.85] text-secondary">
-                    {plan.desc}
-                  </p>
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="font-display-serif text-4xl font-normal tabular-nums text-foreground">
-                      {plan.price}
-                    </span>
-                    <span className="text-base text-secondary">
-                      {isKo ? "만원" : "0k KRW"}
-                      <span className="text-xs ml-1 font-normal opacity-70">
-                        {isKo ? "/ 2주" : "/ 2w"}
-                      </span>
-                    </span>
-                  </div>
-                </div>
-
-                <ul className="mb-10 flex-1 space-y-4">
-                  {plan.features.map((feature, i) => (
-                    <li key={i} className="flex items-start gap-3 text-[15px] leading-relaxed">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-primary" strokeWidth={1.5} />
-                      <span className="text-foreground/80">
-                        {feature.label}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="border-t border-border pt-6">
-                  <Link href={`/${isKo ? "ko" : "en"}/reservation`} className="block w-full">
-                    <button className={`w-full rounded-[var(--radius-pill)] py-4 font-sans text-sm font-semibold tracking-wide
-                      ${isVVIP
-                        ? "press-grow bg-foreground text-background shadow-[var(--shadow-glass-strong)] hover:opacity-90"
-                        : "glass glass-press text-foreground"
-                      }
-                    `}>
-                      {isKo ? "상담 예약하기" : "Book Now"}
-                    </button>
-                  </Link>
-                </div>
-              </GlassCard>
-            );
-          })}
-        </div>
-      </section>
-    </ScrollReveal>
-  );
+    <section>
+      <div className={s.rowTitle}>
+        <h2>{isKo ? "2주 기준 객실 요금" : "Two-week rates"}</h2>
+        <a href="#refund-policy">{isKo ? "환불 규정" : "Refund policy"} <ArrowUpRight /></a>
+      </div>
+      <div className={s.rates}>
+        {plans.map((plan, i) => (
+          <article key={plan.type}>
+            <Link className={s.rateLink} href={`/${locale}/room-suites/${plan.type.toLowerCase()}`}>
+              <div className={s.frame}>
+                <Image src={roomImages[i]} alt="" fill priority={i === 0} sizes="(max-width: 850px) 90vw, 31vw" />
+              </div>
+              <h3 lang="en">{i === 2 ? 'Prestige' : plan.type}<ArrowUpRight /></h3>
+            </Link>
+            <div className={s.amount}>{plan.priceLabel}<span>{isKo ? ' / 2주' : ' / 2 weeks'}</span></div>
+            <ul>{plan.features.map((item, j) => <li key={j}>{item}</li>)}</ul>
+            <Link className={s.book} href={`/${locale}/reservation`}>{isKo ? '방문 상담' : 'Book a visit'}<ArrowUpRight /></Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
 }
 
 function PromotionSection({ isKo }: { isKo: boolean }) {
-  const promotions = isKo
-    ? [
-        "당일 할인 이벤트: 20만원 할인 (매월 선착순 한정)",
-        "재방문 감사 할인: 10만원 할인",
-        "SPA: 산전 2회 + 산후 2회 (총 4회/60분)",
-        "Prestige & VVIP: 메델라 유축기 2주 무상 대여 (2주 이상 예약시)",
-      ]
-    : [
-        "Same-Day Reservation Benefit: ₩200,000 discount (Limited availability each month)",
-        "Returning Guest Benefit: ₩100,000 discount",
-        "SPA Benefit: 2 prenatal + 2 postnatal spa sessions (4 sessions total, 60 minutes each)",
-        "Prestige & VVIP Benefit: Complimentary 2-week rental of a Medela breast pump (for reservations of 2 weeks or longer)",
-      ];
-
-  const notes = isKo
-    ? [
-        "식사 (1일 3식) 및 간식 (1일 3회) 제공",
-        "보호자 식사: 20,000원 / 1식",
-        "쌍둥이 추가 비용: 90만원 / 1주",
-        "BABY SPA 추가: 15만원 / HEAD SPA 추가: 10만원",
-        "포함: 신생아/산모 케어, 청소/세탁, 교육 프로그램",
-        "입실 기간에 따라 금액 및 서비스가 변동될 수 있습니다.",
-      ]
-    : [
-        "Meals (3/day) & Snacks (3/day) included",
-        "Partner Meal: 20,000 KRW / meal",
-        "Twin Surcharge: 900,000 KRW / week",
-        "Add-ons: Baby Spa 150k / Head Spa 100k",
-        "Includes: Care, Cleaning, Laundry, Education",
-        "Rates/Services may vary by stay duration.",
-      ];
-
+  const { copy } = useContent()
+  const promotions = lines(copy.promotions)
+  const notes = lines(copy.notes)
   return (
-    <ScrollReveal>
+    <div>
       <section className="grid gap-x-10 gap-y-12 md:grid-cols-2 max-w-7xl mx-auto">
-        <div className="border-t border-border pt-6">
+        {promotions.length > 0 && <div className="border-t border-border pt-6">
           <div className="mb-8 flex items-start justify-between gap-4">
             <div>
               <span className="eyebrow mb-3 block">Benefit</span>
@@ -306,7 +84,7 @@ function PromotionSection({ isKo }: { isKo: boolean }) {
               </li>
             ))}
           </ul>
-        </div>
+        </div>}
 
         <div className="border-t border-border pt-6">
           <div className="mb-8 flex items-start justify-between gap-4">
@@ -328,7 +106,7 @@ function PromotionSection({ isKo }: { isKo: boolean }) {
           </ul>
         </div>
       </section>
-    </ScrollReveal>
+    </div>
   );
 }
 
@@ -337,31 +115,25 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
     ? ["구분", "1주 (만원)", "9박 10일 (만원)", "2주 (만원)", "3주 (만원)"]
     : ["Type", "1 Week", "9 Nights 10 Days", "2 Weeks", "3 Weeks"];
 
-  const roomRows = [
-    { type: "PRESTIGE", w1: "715", d10: "885", w2: "950", w3: "1520" },
-    { type: "VVIP", w1: "490", d10: "605", w2: "650", w3: "1040" },
-    { type: "VIP", w1: "415", d10: "515", w2: "550", w3: "880" },
-  ];
+  const rate = (value: string) => isKo ? value : (Number(value) * 10000).toLocaleString("en-US") + " KRW";
+  const { rooms, spa, copy } = useContent()
+  const roomRows = roomTypes.map((type, i) => {
+    const [w1, d10, w2, w3] = rooms[i]
+    return { type, w1, d10, w2, w3 }
+  }).reverse()
 
   const spaHeaders = isKo
     ? ["구분", "정상가", "Package 할인가", "산전 예약 할인가"]
     : ["Course", "Regular Price", "Package Discount", "Pre-booking Discount"];
 
-  const spaRows = isKo
-    ? [
-        { type: "PRESTIGE Course", reg: "320만원", pkg: "288만원 (-10%)", pre: "267만원 (-10% 추가)" },
-        { type: "VIP Course", reg: "300만원", pkg: "270만원 (-10%)", pre: "243만원 (-10% 추가)" },
-        { type: "A Course", reg: "250만원", pkg: "225만원 (-10%)", pre: "198만원 (-10% 추가)" },
-        { type: "B Course", reg: "195만원", pkg: "175만원 (-10%)", pre: "158만원 (-10% 추가)" },
-        { type: "C Course", reg: "140만원", pkg: "126만원 (-10%)", pre: "-" },
-      ]
-    : [
-        { type: "PRESTIGE Course", reg: "3.2M KRW", pkg: "2.88M KRW (-10%)", pre: "2.67M KRW (-10% Add)" },
-        { type: "VIP Course", reg: "3M KRW", pkg: "2.7M KRW (-10%)", pre: "2.43M KRW (-10% Add)" },
-        { type: "A Course", reg: "2.5M KRW", pkg: "2.25M KRW (-10%)", pre: "1.98M KRW (-10% Add)" },
-        { type: "B Course", reg: "1.95M KRW", pkg: "1.75M KRW (-10%)", pre: "1.58M KRW (-10% Add)" },
-        { type: "C Course", reg: "1.4M KRW", pkg: "1.26M KRW (-10%)", pre: "-" },
-      ];
+  const spaRows = spaTypes.map((name, i) => {
+    const [reg, pkg, pre] = spa[i].map(value => !value ? "-" : isKo ? value + "만원" : Number(value) / 100 + "M KRW")
+    return {
+      type: name + " Course", reg,
+      pkg: [pkg, copy.packageLabel].join(" ").trim(),
+      pre: pre === "-" ? pre : [pre, copy.preLabel].join(" ").trim(),
+    }
+  })
 
   const roomMobileFields = isKo
     ? [
@@ -391,7 +163,7 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
 
   return (
     <div className="space-y-16">
-      <ScrollReveal>
+      <div>
         <section>
           <div className="mb-8 border-t border-border pt-6">
             <h3 className="font-display-serif text-2xl font-normal leading-[1.4] text-foreground">
@@ -415,10 +187,7 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
                         <div key={`${row.type}-${field.key}`} className="border-b border-border py-2">
                           <dt className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{field.label}</dt>
                           <dd className="mt-1 font-display-serif text-sm tabular-nums text-foreground">
-                            {value}
-                            <span className="ml-1 font-sans text-[11px] text-secondary">
-                              {isKo ? "만원" : "10k KRW"}
-                            </span>
+                            {rate(value)}{isKo && "만원"}
                           </dd>
                         </div>
                       );
@@ -441,10 +210,10 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
                   {roomRows.map((row) => (
                     <tr key={row.type}>
                       <td className="px-6 py-6 font-display-serif text-lg font-normal text-foreground">{row.type}</td>
-                      <td className="px-6 py-6 text-center font-display-serif tabular-nums text-foreground/70">{row.w1}</td>
-                      <td className="px-6 py-6 text-center font-display-serif tabular-nums text-foreground/70">{row.d10}</td>
-                      <td className="px-6 py-6 text-center font-display-serif tabular-nums text-foreground">{row.w2}</td>
-                      <td className="px-6 py-6 text-center font-display-serif tabular-nums text-foreground/70">{row.w3}</td>
+                      <td className="px-6 py-6 text-center font-display-serif tabular-nums text-foreground/70">{rate(row.w1)}</td>
+                      <td className="px-6 py-6 text-center font-display-serif tabular-nums text-foreground/70">{rate(row.d10)}</td>
+                      <td className="px-6 py-6 text-center font-display-serif tabular-nums text-foreground">{rate(row.w2)}</td>
+                      <td className="px-6 py-6 text-center font-display-serif tabular-nums text-foreground/70">{rate(row.w3)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -452,9 +221,9 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
             </div>
           </div>
         </section>
-      </ScrollReveal>
+      </div>
 
-      <ScrollReveal>
+      <div>
         <section>
           <div className="mb-8 border-t border-border pt-6">
             <h3 className="font-display-serif text-2xl font-normal leading-[1.4] text-foreground">
@@ -508,7 +277,7 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
             </div>
           </div>
         </section>
-      </ScrollReveal>
+      </div>
     </div>
   );
 }
@@ -550,8 +319,8 @@ function RefundPolicySection({ isKo }: { isKo: boolean }) {
   ];
 
   return (
-    <ScrollReveal>
-      <section className="mb-20">
+    <div>
+      <section id="refund-policy" className="scroll-mt-8">
         <div className="mb-8 border-t border-border pt-6">
             <h3 className="font-display-serif text-2xl font-normal leading-[1.4] text-foreground">
             {isKo ? "환불 규정" : "Refund Policy"}
@@ -600,6 +369,6 @@ function RefundPolicySection({ isKo }: { isKo: boolean }) {
             : "* For cancellations due to medical reasons, change of mind, or maladjustment, the refund will be calculated by deducting the usage fee from the total amount, and then deducting 10% of the remaining unused amount. (Usage fee is based on regular price, not discounted price.)"}
         </p>
       </section>
-    </ScrollReveal>
+    </div>
   );
 }

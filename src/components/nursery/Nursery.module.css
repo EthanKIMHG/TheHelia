@@ -1,0 +1,33 @@
+.intro,.diptych { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:4.5vw }
+.intro h2,.heading { margin-top:16px; font:400 clamp(28px,2.85vw,52px)/1.42 var(--font-serif); letter-spacing:-.045em; text-wrap:balance }
+.intro p,.care p,.arrival p { font:400 clamp(15px,1.14vw,20px)/1.92 var(--font-sans); color:#655b4e; letter-spacing:-.02em; text-wrap:pretty }
+.diptych { gap:clamp(12px,1.4vw,26px); margin-top:clamp(28px,3.4vw,65px) }
+.diptych figure div,.photo,.care figure,.arrival figure { position:relative; aspect-ratio:1.5; background:#e9e3d8; overflow:hidden }
+.diptych img,.photo img,.care img,.arrival img { object-fit:cover }
+.diptych figcaption { font:400 14px/1.6 var(--font-sans); margin-top:13px; color:#675e51 }
+.window { padding:clamp(24px,3.6vw,70px); background:#34372a; color:#fbf8ef }
+.window .intro { margin:clamp(25px,4vw,72px) 0 1vw }
+.window .intro p,.window .intro span { color:#eee7d9 }
+.window .photo { aspect-ratio:2.14 }
+.care,.arrival { display:grid; grid-template-columns:1.03fr 1fr; gap:6vw; align-items:center }
+.care figure { aspect-ratio:1.14 }
+.care h3,.arrival h3 { margin:16px 0 10px; font:400 clamp(24px,2.1vw,44px)/1.4 var(--font-serif); letter-spacing:-.045em }
+.care+.care { margin-top:clamp(42px,5vw,95px) }
+.care+.care figure { order:2 }
+.sectionTitle { margin-bottom:clamp(24px,3vw,60px) }
+.arrival { align-items:start; border-top:1px solid var(--rule); padding-top:clamp(52px,6vw,98px) }
+.arrival figure { aspect-ratio:1.48; margin-top:30px }
+.arrival li { position:relative; padding:0 0 23px 52px; margin-bottom:24px; border-bottom:1px solid var(--rule) }
+.arrival li:last-child { margin:0; padding-bottom:0; border:0 }
+.arrival i { position:absolute; top:1px; left:0; font:italic 400 28px/1 var(--display); color:#947655 }
+.arrival h3 { font-size:clamp(21px,1.7vw,32px); margin-top:0 }
+@media(max-width:760px) {
+  .intro,.diptych,.care,.arrival { grid-template-columns:1fr; gap:18px }
+  .diptych { gap:30px }
+  .diptych figcaption { margin-top:8px; font-size:13px }
+  .window { margin-inline:-6.8%; padding:6vw 6.8% 10vw }
+  .window .photo,.care figure { aspect-ratio:1.45 }
+  .care+.care figure { order:0 }
+  .arrival { gap:36px }
+  .arrival li { padding-left:42px }
+}

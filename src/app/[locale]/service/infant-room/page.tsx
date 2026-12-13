@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 
 import { NewbornPageContent } from '@/components/pages/service/infant-room/NewbornPageContent'
 import { SubPageTemplate } from '@/components/SubPageTemplate'
-import { blobUrl } from '@/lib/media'
 import { buildSubPageMetadata, normalizeLocale, type LocalePageProps } from '@/lib/seo'
 
 export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
@@ -21,14 +20,8 @@ export default async function InfantRoomPage({
     <SubPageTemplate
       path="/service/infant-room"
       localeOverride={normalizedLocale}
-      fullWidth
-      heroVariant="cinematic"
-      heroImageSrc={blobUrl('img/subhero/us/infant-room.jpg')}
-      heroImageAlt={
-        normalizedLocale === 'ko'
-          ? '신생아실에서 포근하게 잠든 아기'
-          : 'A newborn sleeping peacefully in the infant room'
-      }
+      heroImageSrc="/img/retreat/infant/watch.webp"
+      heroImageAlt={normalizedLocale === 'ko' ? '신생아실 통창 앞에서 아기를 바라보는 엄마' : 'A mother looking through the nursery window'}
     >
       <NewbornPageContent locale={normalizedLocale} />
     </SubPageTemplate>

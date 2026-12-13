@@ -1,19 +1,25 @@
-"use client";
+'use client'
 
-import { useReducedMotion } from "framer-motion";
-import { ReactLenis } from "lenis/react";
-import { type ReactNode } from "react";
+import { useSiteMotion } from '@/components/common/SiteMotion'
+import { useLayoutEffect, useRef } from 'react'
+import { ReactLenis, type LenisRef } from 'lenis/react'
 
-export function SmoothScroll({ children }: { children: ReactNode }) {
-  const shouldReduceMotion = useReducedMotion();
+// Keep native touch, keyboard and anchor behaviour. This controller only mounts on the landing page.
+const options = {
+  lerp: .115,
+  smoothWheel: true,
+  syncTouch: false,
+  prevent: (node: HTMLElement) => node.tagName === 'DIALOG' || node.hasAttribute('data-lenis-prevent'),
+}
 
-  if (shouldReduceMotion) {
-    return <>{children}</>;
-  }
+export function SmoothScroll() {
+  const { reduced } = useSiteMotion()
+  const controller = useRef<LenisRef>(null)
 
-  return (
-    <ReactLenis root options={{ lerp: 0.1, duration: 1.5, smoothWheel: true }}>
-      {children}
-    </ReactLenis>
-  );
+  // Finish native scroll before teardown so its idle callback can't restore classes on the next page.
+  useLayoutEffect(() => {
+    return () => controller.current?.lenis?.stop()
+  }, [])
+
+  return reduced ? null : <ReactLenis ref={controller} root options={options} />
 }

@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 
 import { SubPageTemplate } from '@/components/SubPageTemplate'
 import { BabySpaPageContent } from '@/components/service/BabySpaPageContent'
-import { blobUrl } from '@/lib/media'
 import { buildSubPageMetadata, normalizeLocale, type LocalePageProps } from '@/lib/seo'
 
 export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
@@ -21,13 +20,8 @@ export default async function BabySpaPage({
     <SubPageTemplate
       path="/service/baby-spa"
       localeOverride={normalizedLocale}
-      heroVariant="cinematic"
-      heroImageSrc={blobUrl('img/subhero/us/baby-spa.jpg')}
-      heroImageAlt={
-        normalizedLocale === 'ko'
-          ? '따뜻한 물에서 편안하게 목욕을 즐기는 아기'
-          : 'A baby enjoying a warm, gentle bath'
-      }
+      heroImageSrc="/img/retreat/spa/after-bath.webp"
+      heroImageAlt={normalizedLocale === 'ko' ? '목욕 후 타월에 싸여 엄마 품에서 잠든 아기' : 'A sleeping baby wrapped in a towel after bath time'}
     >
       <BabySpaPageContent />
     </SubPageTemplate>

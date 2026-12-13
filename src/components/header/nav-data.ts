@@ -1,4 +1,3 @@
-import { blobUrl } from "@/lib/media";
 
 import { Locale, NavItem, NavItemDefinition, SubNavItemDefinition } from "./types";
 
@@ -12,8 +11,8 @@ export const NAV_ITEMS: NavItemDefinition[] = [
     previewImage: {
       src: "/img/main/homepage_2.jpg",
       alt: {
-        en: "Family lounge area at The Helia",
-        ko: "더헬리아 가족 전용 라운지 전경"
+        en: "The Helia lobby",
+        ko: "더헬리아 로비 전경"
       }
     },
     sub: [
@@ -31,8 +30,8 @@ export const NAV_ITEMS: NavItemDefinition[] = [
         previewImage: {
           src: "/img/main/homepage_2.jpg",
           alt: {
-            en: "Family lounge area at The Helia",
-            ko: "더헬리아 가족 전용 라운지 전경",
+            en: "The Helia lobby",
+            ko: "더헬리아 로비 전경",
           },
         },
         previewCopy: {
@@ -52,10 +51,10 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "방문 전 가장 편안한 길 안내와 도착 팁을 확인하세요.",
         },
         previewImage: {
-          src: "/img/location2.png",
+          src: "/img/location2.webp",
           alt: {
-            en: "Exterior of MS Medical Square where The Helia is located",
-            ko: "더헬리아 산후조리원이 위치한 MS메디컬스퀘어 외관",
+            en: "Exterior of MS Medical Square, home to The Helia",
+            ko: "더헬리아가 있는 MS메디컬스퀘어 외관",
           },
         },
         previewCopy: {
@@ -76,7 +75,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
       ko: "회복 단계에 맞춘 프라이빗 객실을 만나보세요.",
     },
     previewImage: {
-      src: blobUrl("img/subhero/room-suite.jpg"),
+      src: "/img/retreat/subhero/room-suite.webp",
       alt: {
         en: "Room & Suites",
         ko: "룸 & 스위트"
@@ -95,7 +94,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "아늑함을 더한 VIP 객실을 살펴보세요.",
         },
         previewImage: {
-          src: "/img/headerpreview/vip.jpg",
+          src: "/img/headerpreview/vip.webp",
           alt: {
             en: "VIP room details",
             ko: "VIP 객실 디테일",
@@ -118,10 +117,10 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "맞춤 케어가 담긴 VVIP 플로어를 경험해 보세요.",
         },
         previewImage: {
-          src: "/img/headerpreview/vvip.jpg",
+          src: "/img/retreat/room/vvip_livingroom2.webp",
           alt: {
-            en: "VVIP suite lounge",
-            ko: "VVIP 스위트 라운지",
+            en: "VVIP suite bedroom",
+            ko: "VVIP 스위트 침실",
           },
         },
         previewCopy: {
@@ -165,7 +164,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
       ko: "산모와 아기를 위한 프리미엄 케어를 만나보세요.",
     },
     previewImage: {
-      src: blobUrl("img/subhero/us/service.jpg"),
+      src: "/img/retreat/subhero/us/service.webp",
       alt: {
         en: "Premium spa and wellness care at The Helia",
         ko: "더 헬리아의 프리미엄 스파 & 웰니스 케어"
@@ -184,7 +183,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "산모를 위한 시그니처 테라피로 몸과 마음을 쉬어가세요.",
         },
         previewImage: {
-          src: "/img/headerpreview/spa.png",
+          src: "/img/retreat/oil.webp",
           alt: {
             en: "Helia spa treatment",
             ko: "헬리아 스파 케어",
@@ -207,7 +206,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "신생아를 위한 섬세한 스파 케어를 만나보세요.",
         },
         previewImage: {
-          src: "/img/headerpreview/babyspa.jpg",
+          src: "/img/headerpreview/babyspa.webp",
           alt: {
             en: "Baby spa session",
             ko: "베이비 스파 세션",
@@ -226,19 +225,19 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "신생아실",
         },
         description: {
-          en: "See how we create a safe and cozy space for babies.",
-          ko: "아기를 위한 안전하고 포근한 공간을 확인해 보세요.",
+          en: "Explore two nursery wings and round-the-clock care.",
+          ko: "두 동으로 나누어 운영하는 신생아실과 24시간 돌봄을 소개합니다.",
         },
         previewImage: {
-          src: "/img/headerpreview/infantroom.png",
+          src: "/img/infantroom.webp",
           alt: {
             en: "Infant room care",
             ko: "신생아실 케어",
           },
         },
         previewCopy: {
-          en: "Warm lighting and expert care keep every baby at ease.",
-          ko: "포근한 조명과 전문 케어가 아기를 안심시켜 드립니다.",
+          en: "Two nursery wings, wide viewing windows and 24-hour JellyCam access.",
+          ko: "A동과 B동으로 나뉜 신생아실, 통창과 24시간 젤리캠으로 언제든 아기를 만나세요.",
         },
       },
       {
@@ -253,7 +252,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "하루하루를 채워 줄 산모 클래스와 프로그램을 소개합니다.",
         },
         previewImage: {
-          src: "/img/main/homepage_5.jpg",
+          src: "/img/retreat/class.webp",
           alt: {
             en: "Mom's class gathering",
             ko: "산모 교육 프로그램",
@@ -262,6 +261,19 @@ export const NAV_ITEMS: NavItemDefinition[] = [
         previewCopy: {
           en: "Classes bring mothers together with hands-on learning.",
           ko: "산모들이 함께하는 참여형 클래스에 참여해 보세요.",
+        },
+      },
+      {
+        id: "dining",
+        href: "/service/dining",
+        label: { ko: "식단 사진", en: "Dining" },
+        description: {
+          ko: "더헬리아에서 실제로 준비한 한식, 특식과 간식을 사진으로 만나보세요.",
+          en: "Explore the Korean meals, special plates and snacks served at The Helia.",
+        },
+        previewImage: {
+          src: "/img/retreat/table/special.webp",
+          alt: { ko: "더헬리아의 특식 한 상", en: "A special plate at The Helia" },
         },
       },
     ],
@@ -277,7 +289,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
       ko: "조리원 예약 관련 내용을 확인하세요.",
     },
     previewImage: {
-      src: blobUrl("img/subhero/reservation2.jpg"),
+      src: "/img/retreat/subhero/reservation2.webp",
       alt: {
         en: "Reservation",
         ko: "예약"
@@ -289,22 +301,22 @@ export const NAV_ITEMS: NavItemDefinition[] = [
         href: "/reservation",
         label: {
           en: "Reservation",
-          ko: "예약 하기",
+          ko: "예약하기",
         },
         description: {
           en: "Check availability and request your preferred stay.",
           ko: "원하시는 기간을 확인하고 예약을 신청하세요.",
         },
         previewImage: {
-          src: "/img/headerpreview/reservation.png",
+          src: "/img/retreat/consultation.webp",
           alt: {
-            en: "Reservation concierge",
-            ko: "예약 컨시어지",
+            en: "Consultation room at The Helia (AI reconstruction)",
+            ko: "더헬리아 예약 상담실 (실사진 기반 AI 재구성)",
           },
         },
         previewCopy: {
-          en: "Reserve easily with personal guides for tailored stays.",
-          ko: "맞춤 가이드를 통해 간편하게 예약을 진행하세요.",
+          en: "Book a visit to explore our rooms and care programmes.",
+          ko: "방문 상담을 예약하고 객실과 케어 프로그램을 직접 살펴보세요.",
         },
       },
       {
@@ -319,7 +331,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "가격 정보와 맞춤 패키지를 살펴보세요.",
         },
         previewImage: {
-          src: "/img/headerpreview/price.jpg",
+          src: "/img/headerpreview/price.webp",
           alt: {
             en: "Price detail brochure",
             ko: "가격 안내 브로슈어",
@@ -343,7 +355,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
       ko: "더헬리아와 함께한 따뜻한 이야기와 유익한 정보를 전해드립니다.",
     },
     previewImage: {
-      src: blobUrl("img/subhero/stories.jpg"),
+      src: "/img/retreat/subhero/stories.webp",
       alt: {
         en: "Stories",
         ko: "스토리"
@@ -362,7 +374,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "더헬리아에서 머문 가족들의 진심 어린 후기를 만나보세요.",
         },
         previewImage: {
-          src: "/img/main/homepage_6.jpg",
+          src: "/img/main/homepage_6.webp",
           alt: {
             en: "Guest review moments",
             ko: "고객 후기 장면",

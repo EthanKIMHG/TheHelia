@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 type FadeInUpProps = {
@@ -10,13 +10,14 @@ type FadeInUpProps = {
 };
 
 export function FadeInUp({ children, className, delay = 0 }: FadeInUpProps) {
+  const reduced = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 40 }}
+      initial={reduced ? false : { opacity: 0.7, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, ease: "easeOut", delay }}
+      viewport={{ once: true, margin: "40px" }}
+      transition={{ duration: reduced ? 0 : 0.45, ease: "easeOut", delay: reduced ? 0 : delay }}
     >
       {children}
     </motion.div>

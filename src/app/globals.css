@@ -12,8 +12,8 @@
   --color-accent: var(--accent);
   --color-border: var(--border);
 
-  --font-serif: var(--font-playfair), serif;
-  --font-korean: var(--font-nanum-myeongjo, "Nanum Myeongjo"), serif;
+  --font-serif: var(--font-display), serif;
+  --font-korean: var(--font-maru, "MaruBuri"), serif;
   --font-sans: "Pretendard", -apple-system, sans-serif;
 
   --radius-brand: 0rem;
@@ -21,19 +21,33 @@
 
 /* 4. CSS Variables — bright quiet luxury (see Design_System.md) */
 :root {
-  --background: #FBF9F4;
+  --background: #FAF8F4;
   /* Bright Warm Ivory */
   --foreground: #3A2E22;
   /* Espresso */
-  --primary: #A29380;
+  --primary: #79654F;
   /* Taupe — eyebrows, labels, quiet accents */
-  --secondary: #84776A;
+  --secondary: #746658;
   /* Clay — muted body copy */
   --accent: #EAE1D1;
   /* Sand — soft tinted surfaces */
   --border: #E4DBCB;
   /* Hairline */
 }
+
+
+:root {
+  --bar-height:clamp(76px,6.5vw,108px);
+  --font-serif:var(--font-display), Georgia, serif;
+  --font-korean:var(--font-maru), 'AppleMyungjo', serif;
+  --font-sans:'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+}
+@media(max-width:800px) { :root { --bar-height:66px } }
+html { scroll-padding-top:var(--bar-height) }
+html:has(dialog[open]) { overflow:hidden }
+button,a { touch-action:manipulation }
+button { cursor:pointer }
+:focus-visible { outline:2px solid currentColor; outline-offset:4px }
 
 /* 4b. Liquid Glass — structural material tokens.
    Adopted from the Liquid Glass Design System (iOS 26 glass), re-tuned for
@@ -161,20 +175,6 @@ body {
   position: relative;
 }
 
-/* Grain Texture Overlay */
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
 @layer utilities {
   .text-balance {
     text-wrap: balance;
@@ -185,8 +185,6 @@ body::before {
   }
 
   .font-locale-ko .font-serif,
-  .font-locale-ko .font-sans,
-  .font-locale-ko .font-mono,
   .font-locale-ko .font-playfair {
     font-family: var(--font-korean);
   }
@@ -375,7 +373,7 @@ body::before {
 }
 
 /* Respect reduced-motion across CSS-driven transitions and animations.
-   Framer Motion descendants inherit the matching policy from MotionConfig. */
+   SiteMotionProvider handles the matching policy for React components. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -394,4 +392,11 @@ body::before {
   .press-grow:active {
     transform: none;
   }
+}
+
+/* Compact and touch layouts use native scrolling and opacity-only transitions. */
+@media (max-width:960px), (hover:none) and (pointer:coarse) {
+  html { scroll-behavior:auto }
+  *, *::before, *::after { transition:none !important }
+  .press-grow:active,.glass-press:active { transform:none }
 }

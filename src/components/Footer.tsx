@@ -1,28 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLenis } from "lenis/react";
-import {
-  Building,
-  Calendar1Icon,
-  CalendarClock,
-  FileText,
-  Instagram,
-  MailIcon,
-  MapPinIcon,
-  PhoneIcon,
-  X,
-} from "lucide-react";
-
+import { FileText, X } from "lucide-react";
 import { GlassCard } from "@/components/ui/glass/GlassCard";
 import { useThemeLocale } from "@/context/theme-locale-context";
-import { FOOTER_CONTENT } from "./footer/footer-data";
+import { LandingFooter } from "./home/LandingFooter";
 
 export function Footer() {
   const { locale } = useThemeLocale();
   const lenis = useLenis();
-  const copy = FOOTER_CONTENT[locale];
   const [isPolicyModalOpen, setIsPolicyModalOpen] = useState(false);
   const [policyModalTitle, setPolicyModalTitle] = useState("");
   const [policyTextByLocale, setPolicyTextByLocale] = useState<{
@@ -35,13 +22,6 @@ export function Footer() {
   const [isPolicyLoading, setIsPolicyLoading] = useState(false);
   const [policyLoadError, setPolicyLoadError] = useState<string | null>(null);
   const policyText = policyTextByLocale[locale];
-
-  const policyLabels =
-    locale === "ko"
-      ? ["이용약관", "개인정보 처리방침"]
-      : ["Terms of Service", "Privacy Policy"];
-
-  const isPolicyItem = (label: string) => policyLabels.includes(label);
 
   const closePolicyModal = () => {
     setIsPolicyModalOpen(false);
@@ -120,141 +100,8 @@ export function Footer() {
   }, [isPolicyModalOpen, lenis]);
 
   return (
-    <footer className="zone-dark px-6 py-14 text-foreground md:px-12 md:py-20">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 ">
-        <div className="flex flex-col xl:gap-32 md:gap-12 md:flex-row md:items-start md:justify-between gap-4">
-          <div className="max-w-xl ">
-            <span className="inline-block py-2 font-sans text-xs font-semibold uppercase tracking-[0.32em] text-primary">
-              {copy.tagline}
-            </span>
-            <p className="text-[22px] font-normal leading-relaxed">
-              {copy.description}
-            </p>
-            <div className="flex gap-4 mt-5">
-              <Link
-                href={`/${locale}/reservation`}
-                style={{ borderRadius: "var(--radius-pill)" }}
-                className="glass-on-dark press-grow cursor-pointer px-5 py-2.5 transition-colors"
-              >
-                <span className="text-sm tracking-[0.08em]">{copy.linkLabel.reservation}</span>
-              </Link>
-              <Link
-                href={`/${locale}/the-helia/location`}
-                style={{ borderRadius: "var(--radius-pill)" }}
-                className="glass-on-dark press-grow cursor-pointer px-5 py-2.5 transition-colors"
-              >
-                <span className="text-sm tracking-[0.08em]">{copy.linkLabel.location}</span>
-              </Link>
-            </div>
-          </div>
-          <div className="flex flex-col gap-4 text-sm">
-            <div className="flex items-start gap-3">
-              <MapPinIcon className="h-4 w-4" />
-              <span className="text-sm md:text-base">{copy.contact.address}</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <PhoneIcon className="h-4 w-4 " />
-              <span className="text-sm md:text-base">{copy.contact.phone}</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <MailIcon className="h-4 w-4 " />
-              <span className="text-sm md:text-base">{copy.contact.email}</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <Building className="h-4 w-4 " />
-              <span className="text-sm md:text-base">biz: {copy.contact.biz}</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <Instagram className="h-4 w-4 " />
-              <span className="text-sm md:text-base">{copy.contact.instagram}</span>
-            </div>
-            
-          </div>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {(
-            [copy.consultation.weekday, copy.consultation.weekend] as const
-          ).map((block, idx) => (
-            <div
-              key={block.title}
-              className="border-t border-border pt-6"
-            >
-              <div className="flex items-center gap-3 text-foreground/82">
-                {idx === 0 ? (
-                  <Calendar1Icon className="h-5 w-5 text-primary" strokeWidth={1.5} />
-                ) : (
-                  <CalendarClock className="h-5 w-5 text-primary" strokeWidth={1.5} />
-                )}
-                <span className="font-sans text-xs font-semibold uppercase tracking-[0.24em]">
-                  {block.title}
-                </span>
-              </div>
-              <div className="mt-4 text-[22px] font-normal text-foreground">
-                {block.hours}
-              </div>
-              {block.note && (
-                <p className="mt-2 text-xs text-secondary">{block.note}</p>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div className="grid gap-8 border-t border-border pt-8 md:grid-cols-3">
-          {copy.sections.map((section) => (
-            <div key={section.title} className="space-y-4">
-              <h4 className="font-sans text-xs font-semibold uppercase tracking-[0.28em] text-primary">
-                {section.title}
-              </h4>
-              <div className="flex flex-col gap-3 text-sm text-foreground/82">
-                {section.items.map((item) =>
-                  item.href ? (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      className="transition hover:text-primary/80"
-                    >
-                      {item.label}
-                    </Link>
-                  ) : isPolicyItem(item.label) ? (
-                    <button
-                      type="button"
-                      key={item.label}
-                      onClick={() => void openPolicyModal(item.label)}
-                      className="w-fit text-left transition hover:text-primary/80"
-                    >
-                      {item.label}
-                    </button>
-                  ) : (
-                    <span key={item.label}>{item.label}</span>
-                  ),
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="flex flex-col gap-3 border-t border-border pt-6 text-xs text-secondary md:flex-row md:items-center md:justify-between">
-          <span>{copy.copyright}</span>
-          <div className="flex gap-5">
-            {copy.sections[2].items.map((item) =>
-              isPolicyItem(item.label) ? (
-                <button
-                  type="button"
-                  key={item.label}
-                  onClick={() => void openPolicyModal(item.label)}
-                  className="text-left transition hover:text-primary/80"
-                >
-                  {item.label}
-                </button>
-              ) : (
-                <span key={item.label}>{item.label}</span>
-              ),
-            )}
-          </div>
-        </div>
-      </div>
-
+    <footer className="zone-dark text-foreground">
+      <LandingFooter locale={locale} onPolicy={openPolicyModal} />
       {isPolicyModalOpen ? (
         <div
           className="fixed inset-0 z-[120] flex items-center justify-center bg-black/70 px-4 py-5 backdrop-blur-sm md:px-10"

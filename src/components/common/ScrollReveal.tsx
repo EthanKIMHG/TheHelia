@@ -1,46 +1,25 @@
-"use client";
+'use client'
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef, type ReactNode } from "react";
+import { motion, useReducedMotion } from 'framer-motion'
+import type { ReactNode } from 'react'
 
 type ScrollRevealProps = {
-  children: ReactNode;
-  className?: string;
-  offset?: [string, string]; // e.g., ["start end", "end start"]
-};
+  children: ReactNode
+  className?: string
+  offset?: [string, string]
+}
 
-export function ScrollReveal({
-  children,
-  className,
-}: ScrollRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-
-  // Slow Fade-in Up Scrollytelling
-  // 0 -> 0.3: Fade In & Rise (Entry)
-  const opacity = useTransform(
-    scrollYProgress,
-    [0, 0.3, 0.8, 1],
-    [0, 1, 1, 0]
-  );
-  
-  const y = useTransform(
-    scrollYProgress,
-    [0, 0.3, 0.8, 1],
-    [80, 0, 0, -50]
-  );
-
+export function ScrollReveal({ children, className }: ScrollRevealProps): React.JSX.Element {
+  const reduced = useReducedMotion()
   return (
     <motion.div
-      ref={ref}
-      style={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity, y }}
       className={className}
+      initial={reduced ? false : { y: 12, opacity: 0.92 }}
+      whileInView={{ y: 0, opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: reduced ? 0 : 0.45, ease: 'easeOut' }}
     >
       {children}
     </motion.div>
-  );
+  )
 }

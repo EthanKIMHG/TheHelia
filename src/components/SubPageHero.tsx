@@ -1,6 +1,5 @@
 'use client'
 
-import { ScrollReveal } from "@/components/common/ScrollReveal";
 import clsx from "clsx";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -36,7 +35,7 @@ export function SubPageHero({
             quality={85}
             fill
             priority
-            sizes="100vw"
+            sizes="(min-width: 768px) max(105vh, 100vw), max(660px, 93vh, 100vw)"
             className="object-cover"
           />
           <div
@@ -45,11 +44,11 @@ export function SubPageHero({
               { hidden: secondPath === "the-helia" },
             )}
           >
-            <ScrollReveal>
+            <div>
               <span className="mx-auto block max-w-[14ch] break-keep font-display-serif text-2xl font-normal leading-[1.4] tracking-[0.2em] drop-shadow-md md:max-w-none md:text-4xl">
                 {title}
               </span>
-            </ScrollReveal>
+            </div>
           </div>
         </div>
       </section>
@@ -64,13 +63,13 @@ export function SubPageHero({
         quality={90}
         fill
         priority
-        sizes="100vw"
-        className="object-cover"
+        sizes="(min-width: 768px) max(105vh, 100vw), max(660px, 93vh, 100vw)"
+        className={clsx("object-cover", imageSrc === "/img/retreat/newborn.webp" && "object-[70%_center] md:object-center")}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/25 to-foreground/10" />
       <div className="absolute inset-x-0 bottom-0">
         <div className="mx-auto max-w-6xl px-4 pb-10 md:pb-16">
-          <ScrollReveal>
+          <div>
             {eyebrow ? (
               <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.32em] text-white/80">
                 {eyebrow}
@@ -84,7 +83,7 @@ export function SubPageHero({
                 {copy}
               </p>
             ) : null}
-          </ScrollReveal>
+          </div>
         </div>
       </div>
     </section>

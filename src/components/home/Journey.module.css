@@ -1,0 +1,164 @@
+/* The programmes share one photographic window on tall screens. */
+.care { background:var(--olive) }
+.programmes { position:relative; display:grid; grid-template-columns:53% 47%; background:var(--linen) }
+.stage { position:sticky; top:0; height:100svh; overflow:hidden; background:#cbb699 }
+.stage div,.inlinePhoto div,.dayImage { position:absolute; inset:0 }
+.stage img,.inlinePhoto img { object-position:57% center }
+.programme { min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding:9vh 5vw }
+.inlinePhoto { display:none; position:relative; overflow:hidden }
+.copy h3[lang] { font:400 min(7.6vw,14svh)/.94 var(--display); letter-spacing:-.045em }
+.copy em { display:block; padding-left:24% }
+.copy h4 { margin:clamp(28px,5vh,68px) 0 16px; font-size:clamp(23px,2vw,42px); line-height:1.4; font-weight:400; letter-spacing:-.045em }
+.copy p { max-width:30em }
+.copy a { min-height:44px }
+@media(max-width:960px), (hover:none) and (pointer:coarse), (max-height:580px), (prefers-reduced-motion:reduce) {
+  .programmes { display:block }
+  .stage { display:none }
+  .programme { min-height:0; padding:0 }
+  .inlinePhoto { display:block; height:clamp(270px,80vw,65svh) }
+  .copy { padding:48px var(--inset) 70px }
+  .copy h3[lang] { font-size:clamp(46px,12vw,96px) }
+  .copy em { display:inline; padding:0 }
+  .copy h4 { margin:22px 0 10px }
+  .copy a { margin-top:18px }
+}
+
+/* The day is a single continuous scene with direct access to each moment. */
+.day { position:relative; height:260svh; background:var(--linen); color:#fffaf2 }
+.dayFrame { position:sticky; top:0; height:100svh; isolation:isolate; overflow:hidden; display:flex; align-items:center; padding:8svh var(--inset) 0 }
+.dayImage { z-index:-2; background:#4a4136 }
+.dayImage img,.dayImage video { object-position:60% 40% }
+.dayFrame::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#20180fc9, #30251877 42%, #31251912 78%),linear-gradient(0deg,#22150975,transparent 40%) }
+.dayCopy { width:min(43vw,710px); text-shadow:0 1px 16px #29190840 }
+.dayCopy h2[lang] { font:400 min(8.2vw,15svh)/.96 var(--display); letter-spacing:-.043em }
+.dayCopy h2 em { display:block; margin-left:10% }
+.hours { position:relative; display:grid; grid-template-columns:repeat(3,1fr); max-width:27em; margin:clamp(28px,6svh,76px) 0 24px; border-bottom:1px solid #fff7 }
+.hours button { padding-bottom:10px; color:#fffaf2b5; font-size:clamp(16px,1.34vw,25px); transition:color .3s }
+.hours button:hover,.hours button[aria-pressed=true] { color:white }
+.hours button[aria-pressed=true]::before { content:""; display:inline-block; width:5px; height:5px; background:currentColor; border-radius:50%; margin:0 10px .25em 0 }
+.needle { position:absolute; bottom:-1px; width:100%; height:2px; background:#ffedd5; transform-origin:left }
+.dayCopy p { min-height:6em; max-width:27em; color:inherit; font-size:clamp(16px,1.21vw,23px); line-height:1.9 }
+.next { position:absolute; bottom:4svh; right:var(--inset); font:400 clamp(17px,1.5vw,28px)/1 var(--display); display:flex; align-items:center; gap:12px; min-height:44px; text-shadow:0 1px 10px #201409 }
+.next svg { max-width:19px }
+@media(prefers-reduced-motion:no-preference) {
+  .dayCopy p { animation:dawn .65s ease-out }
+  @keyframes dawn { from { opacity:.35; transform:translateY(12px) } }
+}
+@media(max-width:760px) {
+  .dayImage[data-time=Morning] img { object-position:76% center }
+  .dayImage[data-time=Afternoon] img { object-position:81% center }
+  .dayImage[data-time=Evening] :is(img,video) { object-position:29% center }
+  .dayFrame { align-items:flex-end }
+  .dayFrame::before { background:linear-gradient(0deg,#1e140bfa,#26190dc4 44%,#30251416 90%) }
+  .dayCopy { width:100% }
+  .dayCopy h2[lang] { font-size:clamp(42px,12vw,72px) }
+  .hours { margin:26px 0 16px }
+  .next { bottom:16px }
+  .dayCopy p { min-height:8.5em; line-height:1.7 }
+  .dayCopy:lang(en) p { min-height:10.2em }
+}
+@media(max-width:960px), (hover:none) and (pointer:coarse), (prefers-reduced-motion:reduce),(max-height:580px) {
+  .day { height:auto }
+  .needle { display:none }
+  .dayFrame { position:relative; height:auto; min-height:620px; padding-block:105px }
+}
+
+/* Counter-moving type and a native swipeable row. */
+.stories { position:relative; background:#f7efdf; overflow:hidden; padding:clamp(72px,8vw,180px) 0 clamp(48px,6vw,130px) }
+.marquee { display:flex; width:max-content; font:400 clamp(74px,7.7vw,174px)/1.16 var(--display); letter-spacing:-.05em; margin-bottom:clamp(32px,4vw,84px) }
+.marquee > span { padding-right:5vw }
+.marquee sup { top:auto; display:inline-block; vertical-align:top; margin:.68em 0 0 .85em; font:400 clamp(15px,1.22vw,26px)/1.6 var(--font-serif); color:#996340; letter-spacing:0; padding:0 .52em; background:#ecdcc2 }
+.rail { position:relative; display:flex; align-items:flex-start; gap:clamp(12px,1vw,24px); padding-inline:4vw; overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; cursor:grab; user-select:none }
+.rail::-webkit-scrollbar { display:none }
+.rail:active { cursor:grabbing }
+.review { flex:none; width:clamp(360px,35.8vw,820px); padding:clamp(24px,2.45vw,60px); background:#f0e4cd; transition:background-color .3s }
+.review:hover,.review:focus-within { background:#ecdec2 }
+.review header,.review footer,.storyNav { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.review header,.review footer { font-size:clamp(14px,1vw,19px) }
+.review header span { font-variant-numeric:tabular-nums; color:#745836 }
+.review header h3 { font-size:inherit; color:#725132 }
+.review p { margin:1.12em 0 2.5em; font-size:clamp(20px,1.56vw,36px); line-height:1.65; letter-spacing:-.035em; color:#382e21; text-wrap:pretty }
+.review footer { justify-content:flex-start }
+.review footer img { width:2.65em; height:2.65em; object-fit:cover }
+.review a { position:relative; display:inline-flex; align-items:center; margin-left:auto; min-height:44px; gap:5px }
+.review a:hover { text-decoration:underline; text-underline-offset:5px }
+.review a svg { width:1.16em }
+.storyNav { width:92%; margin:clamp(28px,3vw,66px) auto 0 }
+.storyNav a { margin:0; min-height:44px }
+.visitCopy { width:100% }
+.visitCopy h2[lang] { font-size:clamp(54px,8.4vw,165px); letter-spacing:-.05em }
+@media(max-width:760px) {
+  .marquee { font-size:12vw }
+  .marquee > span { padding-inline:6vw }
+  .marquee sup { font-size:13px; margin:.45em 0 0 .7em }
+  .rail { padding-inline:6vw; scroll-padding-inline:6vw; scroll-snap-type:x proximity }
+  .review { scroll-snap-align:start; width:88vw; padding:6vw }
+  .review p { font-size:clamp(18px,4.7vw,23px); margin-bottom:1.6em }
+  .review header,.review footer { font-size:13px; gap:7px }
+  .storyNav { width:88% }
+  .visitCopy h2[lang] { font-size:13vw }
+}
+
+/* The nursery uses the same pinned window as mother care. */
+.tourPhoto { touch-action:pan-y pinch-zoom; overflow:hidden }
+.tourPhoto img { object-fit:cover; pointer-events:none }
+.tourPhoto .spaPhoto img { object-position:51% center }
+.stage .wipe { pointer-events:none }
+.programme[data-nursery] { padding-block:clamp(90px,10svh,140px) 5svh }
+.chapters { margin-top:clamp(26px,4svh,55px); border-top:1px solid var(--line) }
+.chapters>div { border-bottom:1px solid var(--line) }
+.chapters button { display:flex; width:100%; gap:1em; align-items:center; text-align:left; padding:clamp(12px,1.9svh,24px) 0; font:400 clamp(18px,1.6vw,34px)/1.45 var(--font-serif); letter-spacing:-.045em }
+.chapters i { font:italic 400 1.05em var(--display); color:#936e4c; letter-spacing:0 }
+.chapters button svg { margin-left:auto; width:1em; flex:none }
+.chapters button:hover { color:#905c38 }
+.chapters button[aria-disabled=true] { cursor:default }
+.chapters p { font:400 clamp(15px,1.07vw,19px)/1.85 var(--font-sans); padding:0 3% 1.28em 0; letter-spacing:-.02em; min-height:calc(5.55em + 1.28em) }
+@media(prefers-reduced-motion:no-preference) {
+  .chapters p:not([hidden]) { animation:dawn .45s ease-out }
+}
+@media(max-width:960px), (hover:none) and (pointer:coarse), (max-height:580px), (prefers-reduced-motion:reduce) {
+  .programme[data-nursery] { padding:0 }
+  .programme[data-nursery] .inlinePhoto { height:auto; aspect-ratio:1.46 }
+  .programme[data-nursery] .copy { padding-block:32px 56px }
+  .chapters { margin-top:20px }
+  .chapters button { gap:.7em }
+  .chapters p { min-height:0; padding-right:0 }
+}
+
+@media(max-width:960px), (hover:none) and (pointer:coarse) {
+  .marquee { width:100%; text-align:center; justify-content:center }
+  .marquee > span { padding:0 }
+  .rail { cursor:auto; user-select:text; align-items:stretch }
+  .review { display:flex; flex-direction:column }
+  .review footer { margin-top:auto }
+  .hours button { min-height:44px; color:#fffdf5dc }
+  .hours button[aria-pressed=true] { color:white; box-shadow:inset 0 -2px currentColor }
+  .chapters p:not([hidden]),.dayCopy p { animation:mobile-fade .25s ease-out }
+}
+@media(max-width:760px) {
+  .dayFrame { min-height:clamp(540px,78svh,730px); padding-block:120px 76px }
+  .hours button { font-size:clamp(14px,4vw,17px) }
+  .hours button[aria-pressed=true]::before { display:none }
+}
+@media(min-width:761px) and (max-width:960px) and (max-height:520px) {
+  .dayFrame { min-height:100svh; padding-block:48px }
+  .dayCopy { width:55% }
+  .dayCopy h2[lang] { font-size:44px }
+  .hours { margin:18px 0 }
+  .dayCopy p { line-height:1.7 }
+}
+@keyframes mobile-fade { from { opacity:0 } }
+
+.exclusive strong { font-weight:600; color:#875b36 }
+.moments { display:flex; gap:clamp(12px,1.4vw,28px); border-bottom:1px solid #d7c9b7; margin:24px 0 20px }
+.moments button { font:500 clamp(14px,1.16vw,20px)/1.5 var(--font-sans); color:#766a5d; padding:10px 0; margin-bottom:-1px; border-bottom:2px solid transparent }
+.moments button[aria-pressed=true] { border-color:#825633; color:#503621; font-weight:650 }
+.copy .moment { font:400 clamp(15px,1.08vw,19px)/1.9 var(--font-sans); min-height:7.6em }
+.spaLink { display:inline-flex; align-items:center; gap:12px; border-bottom:1px solid; font-size:clamp(15px,1.17vw,20px); margin-top:14px }
+@media(prefers-reduced-motion:no-preference) {
+  .moment { animation:mobile-fade .25s ease-out }
+}
+@media(max-width:600px) {
+  .moments { margin:16px 0; gap:0; justify-content:space-between }
+  .moments button { font-size:clamp(12px,3.5vw,15px) }
+}

@@ -1,0 +1,66 @@
+import { fileId, imageId } from './attachments'
+import { defaults, topics, destinations, type Content } from './content'
+
+// Reject missing or unexpected fields, including malformed nested lists, before publishing.
+function hasShape(value: unknown, sample: unknown, key = ''): boolean {
+  if (typeof sample === 'string') return typeof value === 'string' && value.length <= 4000
+  if (typeof sample === 'boolean') return typeof value === 'boolean'
+  if (Array.isArray(sample)) {
+    return Array.isArray(value) && (key === 'faq' ? value.length >= 1 && value.length <= 80 : value.length === sample.length)
+      && value.every((item, i) => hasShape(item, sample[key === 'faq' ? 0 : i]))
+  }
+  if (!sample || typeof sample !== 'object' || !value || typeof value !== 'object' || Array.isArray(value)) return false
+  return Object.keys(sample).length === Object.keys(value).length && Object.entries(sample).every(([k,v]) =>
+    Object.hasOwn(value, k) && hasShape((value as Record<string,unknown>)[k], v, k))
+}
+
+function validDate(day: string) {
+  if (!day) return true
+  const date = new Date(day)
+  return /^\d{4}-\d\d-\d\d$/.test(day) && Number.isFinite(date.getTime()) && date.toISOString().startsWith(day)
+}
+
+const time = /^(?:[01]\d|2[0-3]):[0-5]\d$/
+export const validHours = (s:string) => {
+  const [start,end,...rest] = s.split(' - ')
+  return !rest.length && time.test(start) && time.test(end) && start<end
+}
+export function validate(data: Content, preview=false): string {
+  if (!hasShape(data, defaults)) return '입력 형식이나 항목 수를 확인해 주세요. 항목당 최대 4,000자입니다.'
+  const price = (v: string) => /^[1-9]\d{0,4}$/.test(v)
+  if (!data.rooms.flat().every(price) || data.spa.some(row => row.some((v,i) => !(i === 2 && !v) && !price(v))))
+    return '요금은 만원 단위로 1부터 99999까지 숫자만 입력해 주세요.'
+  const c = data.contact
+  const { lunch, ...required } = c
+  if (![c.weekday,c.weekend,c.phoneWeekday,c.phoneWeekend].every(v=>v==='휴무' || validHours(v)) || (lunch && !validHours(lunch)))
+    return '상담 및 점심 종료 시간은 시작 시간보다 늦어야 합니다.'
+  if (Object.values(required).some(v => !v.trim() || v.length > 250)) return '기본 정보에 비어 있거나 너무 긴 항목이 있어요.'
+  if (!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(c.phone)) return '국내 전화번호를 확인해 주세요. 예) 010-1234-5678'
+  if (!/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(c.email)) return '이메일 주소를 확인해 주세요.'
+  if (!/^@[\w.]{1,30}$/.test(c.instagram)) return '인스타그램은 @계정 형식으로 입력해 주세요.'
+  if (!/^https:\/\/booking\.naver\.com\/[^\s]+$/.test(c.booking)) return '네이버 예약 주소는 https://booking.naver.com/ 으로 시작해야 합니다.'
+  if (!/^-?\d+(\.\d+)?$/.test(c.lat) || !/^-?\d+(\.\d+)?$/.test(c.lng) || Math.abs(+c.lat)>90 || Math.abs(+c.lng)>180)
+    return '지도 위도와 경도를 확인해 주세요.'
+  for (const lang of ['ko','en'] as const) {
+    const {notice:n, faq, features, promotions, packageLabel, preLabel, weekdayNote, weekendNote, ...fields} = data[lang]
+    const prefix = lang === 'ko' ? '한국어 · ' : 'English · '
+    if (Object.values(fields).some(v => !v.trim()) || features.some(v => !v.trim())) return prefix + '문구, 방문 안내, 객실 혜택을 모두 입력해 주세요.'
+    if (n.title.length > 100 || n.button.length > 40) return prefix + '공지 제목은 100자, 버튼은 40자까지 입력해 주세요.'
+    if (fields.hero.length > 80) return prefix + '홈 첫 문장은 80자까지 입력해 주세요.'
+    if (!faq.length || new Set(faq.map(q => q.id)).size !== faq.length ||
+      faq.some(q => !q.id || !topics.some(t=>t.id===q.group) || !q.question.trim() || !q.answer.trim()))
+      return prefix + '자주 묻는 질문의 주제, 질문과 답변을 확인해 주세요.'
+    if (!validDate(n.start) || !validDate(n.end) || !time.test(n.startTime) || !time.test(n.endTime) ||
+        (n.start && n.end && n.start+n.startTime > n.end+n.endTime))
+      return prefix + '팝업 게시 기간을 확인해 주세요.'
+    if ((n.image && !imageId.test(n.image) && !(preview && n.image.startsWith('blob:'))) ||
+        (n.file && !fileId.test(n.file) && !(preview && n.file.startsWith('blob:'))) ||
+        (!!n.image !== !!n.imageName) || (!!n.file !== !!n.fileName) ||
+        (n.file && !/^[^\/\\\x00-\x1f]{1,180}\.(pdf|txt)$/i.test(n.fileName)) ||
+        (n.file && !n.file.startsWith('blob:') && !n.fileName.toLowerCase().endsWith(n.file.slice(-4))))
+      return prefix+'공지 이미지와 첨부 파일을 확인해 주세요.'
+    if (!Object.hasOwn(destinations,n.destination) || (n.enabled && (!n.title.trim() || (!n.body.trim() && !n.image && !n.file) || (n.destination && !n.button.trim()))))
+      return prefix + '팝업 제목, 내용과 연결 버튼 문구를 확인해 주세요.'
+  }
+  return ''
+}

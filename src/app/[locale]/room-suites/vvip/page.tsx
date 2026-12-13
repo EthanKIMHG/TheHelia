@@ -20,7 +20,6 @@ export default async function VvipSuitePage({
     <RoomSuiteTemplate
         path="/room-suites/vvip"
         localeOverride={normalizedLocale}
-        hrefPrefix={`/${normalizedLocale}`}
     >
       <RoomSuiteShowcase suiteId="vvip" locale={normalizedLocale} />
     </RoomSuiteTemplate>

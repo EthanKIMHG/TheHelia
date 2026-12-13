@@ -1,12 +1,10 @@
 "use client";
 
 import { useOptionalThemeLocale } from "@/context/theme-locale-context";
+import { spaPhotos } from "./spaPhotos";
 import { SpaServiceBento } from "./SpaServiceBento";
 
-import { ScrollReveal } from "@/components/common/ScrollReveal";
-import { GlassCard } from "@/components/ui/glass/GlassCard";
-import { blobUrl } from "@/lib/media";
-import { Droplets, GraduationCap, MapPin, Sparkles } from "lucide-react";
+import s from "../ui/DetailBody.module.css";
 import Image from "next/image";
 
 export function BabySpaPageContent() {
@@ -15,131 +13,48 @@ export function BabySpaPageContent() {
   const isKo = locale === "ko";
   const copy = isKo ? KOREAN_COPY : ENGLISH_COPY;
 
+  const lessons = spaPhotos("lessons", locale);
+  const { point1, point2, point3, point4 } = copy.strengths
   return (
-    <div className="w-full flex flex-col gap-12 pb-24">
-      <div className="flex flex-col gap-24 mt-12">
-        {/* Baby Spa Bento */}
-        <SpaServiceBento
-          badge={copy.babySpa.badge}
-          title={copy.babySpa.title}
-          description={copy.babySpa.description}
-          images={copy.babySpa.images}
-          features={copy.babySpa.features}
-        />
-        
-        {/* Strengths Section */}
-        <BabySpaStrengths copy={copy.strengths} />
-      </div>
-    </div>
-  );
-}
-
-function BabySpaStrengths({ copy }: { copy: typeof KOREAN_COPY.strengths }) {
-  return (
-    <ScrollReveal>
-      <section className="space-y-12">
-        {/* Row 1: Experience & Exclusivity */}
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-           {/* Image */}
-           <GlassCard radius="lg" className="relative overflow-hidden h-[360px] lg:h-auto group">
-             <Image
-               src={blobUrl("img/babyspa/strength-babyspa1.png")}
-               alt={copy.point1.title}
-               fill
-               className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-             />
-           </GlassCard>
-
-           {/* Text Column */}
-           <div className="flex flex-col justify-center lg:py-8">
-              <div className="space-y-10">
-                 {/* Point 1 */}
-                 <div className="flex gap-5 items-start border-t border-border pt-6">
-                    <Droplets className="mt-1 h-5 w-5 shrink-0 text-primary" strokeWidth={1.5} />
-                    <div className="space-y-3">
-                       <h3 className="break-keep font-display-serif text-xl font-normal leading-[1.5] text-foreground">{copy.point1.title}</h3>
-                       <p className="break-keep text-secondary leading-[1.85] text-[15px]">{copy.point1.desc}</p>
-                    </div>
-                 </div>
-
-                 {/* Point 2 */}
-                 <div className="flex gap-5 items-start border-t border-border pt-6">
-                    <MapPin className="mt-1 h-5 w-5 shrink-0 text-primary" strokeWidth={1.5} />
-                    <div className="space-y-3">
-                       <h3 className="break-keep font-display-serif text-xl font-normal leading-[1.5] text-foreground">{copy.point2.title}</h3>
-                       <p className="break-keep text-secondary leading-[1.85] text-[15px]">{copy.point2.desc}</p>
-                    </div>
-                 </div>
-              </div>
-           </div>
-        </div>
-
-        {/* Row 2: Quality & Education */}
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-           {/* Text Column */}
-           <div className="order-2 lg:order-1 flex flex-col justify-center lg:py-8">
-              <div className="space-y-10">
-                 {/* Point 3 */}
-                 <div className="flex gap-5 items-start border-t border-border pt-6">
-                    <Sparkles className="mt-1 h-5 w-5 shrink-0 text-primary" strokeWidth={1.5} />
-                    <div className="space-y-3">
-                       <h3 className="break-keep font-display-serif text-xl font-normal leading-[1.5] text-foreground">{copy.point3.title}</h3>
-                       <p className="break-keep text-secondary leading-[1.85] text-[15px]">{copy.point3.desc}</p>
-                    </div>
-                 </div>
-
-                 {/* Point 4 */}
-                 <div className="flex gap-5 items-start border-t border-border pt-6">
-                    <GraduationCap className="mt-1 h-5 w-5 shrink-0 text-primary" strokeWidth={1.5} />
-                    <div className="space-y-3">
-                       <h3 className="break-keep font-display-serif text-xl font-normal leading-[1.5] text-foreground">{copy.point4.title}</h3>
-                       <p className="break-keep text-secondary leading-[1.85] text-[15px]">{copy.point4.desc}</p>
-                    </div>
-                 </div>
-              </div>
-           </div>
-
-           {/* Image */}
-           <GlassCard radius="lg" className="order-1 lg:order-2 relative overflow-hidden h-[360px] lg:h-auto group">
-             <Image
-               src={blobUrl("img/babyspa/strength-babyspa2.png")}
-               alt={copy.point4.title}
-               fill
-               className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-             />
-           </GlassCard>
-        </div>
+    <div className={s.sequence}>
+      <SpaServiceBento {...copy.babySpa} />
+      <section className={s.pairs}>
+        {[[point1,point2],[point3,point4]].map((pair,i) => (
+          <article key={pair[0].title}>
+            <div className={s.frame}>
+              <Image src={lessons[i].src} alt={lessons[i].alt} fill sizes="(max-width:760px) 88vw, 44vw" />
+            </div>
+            {pair.map(({title,desc}) => (
+              <div className={s.feature} key={title}><h3>{title}</h3><p>{desc}</p></div>
+            ))}
+          </article>
+        ))}
       </section>
-    </ScrollReveal>
-  );
+    </div>
+  )
 }
 
 const KOREAN_COPY = {
   babySpa: {
     badge: "BABY SPA",
     title: "베이비 스파",
-    description: "엄마의 양수와 가장 유사한 환경에서 진행되는 아기만을 위한 특별한 물놀이 시간입니다. 아기의 정서적 안정과 신체 발달을 돕습니다.",
-    images: [
-      { src: blobUrl("img/babyspa/babyspa1.jpg"), alt: "더헬리아 베이비 스파 프로그램 전경" },
-      { src: blobUrl("img/babyspa/babyspa2.jpg"), alt: "더헬리아 베이비 스파 프로그램 전경2" },
-      { src: blobUrl("img/babyspa/babyspa3.jpg"), alt: "더헬리아 베이비 스파 프로그램 전경3" },
-      { src: blobUrl("img/babyspa/babyspa4.jpg"), alt: "더헬리아 베이비 스파 프로그램 전경4" },
-    ],
+    description: "따뜻한 물에 발끝이 닿을 때, 우리 아기는 어떤 표정을 지을까요? 전용 욕조에서 아기의 반응을 가까이 살피고, 스파가 끝나면 선생님과 함께 목욕을 연습합니다.",
+    images: spaPhotos("babySpa", "ko"),
     features: [
       {
-        title: "정서적 안정 & 숙면 유도",
+        title: "아기의 속도에 맞춘 첫 물놀이",
         items: [
-          "엄마 뱃속과 같은 편안함으로 정서적 안정감 부여",
-          "물놀이 후 깊은 수면 유도 및 수면 패턴 개선",
-          "부모와의 교감을 통한 애착 형성",
+          "따뜻한 물의 감촉에 천천히 익숙해지는 시간",
+          "물속에서 손발을 움직이는 아기의 모습 관찰",
+          "눈을 맞추고 말을 건네며 나누는 교감",
         ],
       },
       {
-        title: "신체 발달 & 건강 증진",
+        title: "집에서의 첫 목욕 준비",
         items: [
-          "전신 운동을 통한 근육 발달 및 관절 유연성 증대",
-          "심폐 기능 강화 및 소화 기능 촉진 (배앓이 완화)",
-          "면역력 향상 및 두뇌 발달 자극",
+          "표정과 몸짓으로 아기가 편안해하는 순간 알아보기",
+          "전문가와 일대일로 아기를 안고 씻기는 자세 연습하기",
+          "목욕을 마친 뒤 기저귀를 채우며 돌봄 순서 익히기",
         ],
       },
     ],
@@ -168,28 +83,23 @@ const ENGLISH_COPY = {
   babySpa: {
     badge: "BABY SPA",
     title: "Baby Spa",
-    description: "A special water play time just for babies in an environment most similar to the mother's amniotic fluid. It helps the baby's emotional stability and physical development.",
-    images: [
-      { src: blobUrl("img/babyspa/babyspa1.jpg"), alt: "Baby spa program image at The Helia" },
-      { src: blobUrl("img/babyspa/babyspa2.jpg"), alt: "Baby spa program image at The Helia 2" },
-      { src: blobUrl("img/babyspa/babyspa3.jpg"), alt: "Baby spa program image at The Helia 3" },
-      { src: blobUrl("img/babyspa/babyspa4.jpg"), alt: "Baby spa program image at The Helia 4" },
-    ],
+    description: "How does your baby respond when their toes touch warm water? Watch those first expressions in a dedicated bath, then practise bathing your baby with a specialist.",
+    images: spaPhotos("babySpa", "en"),
     features: [
       {
-        title: "Emotional Stability & Sleep Induction",
+        title: "Water at your baby’s pace",
         items: [
-          "Emotional stability with comfort like in the mother's womb",
-          "Induction of deep sleep and improvement of sleep patterns after water play",
-          "Attachment formation through communion with parents",
+          "Give your baby time to get used to warm water.",
+          "Watch how their fingers and toes move in the water.",
+          "Make eye contact and talk softly to your baby.",
         ],
       },
       {
-        title: "Physical Development & Health Promotion",
+        title: "Getting ready for bath time at home",
         items: [
-          "Muscle development and increased joint flexibility through full-body exercise",
-          "Strengthening of cardiopulmonary function and promotion of digestion (colic relief)",
-          "Improvement of immunity and stimulation of brain development",
+          "Learn to recognise when your baby feels comfortable.",
+          "Practise holding and washing your baby with one-to-one guidance.",
+          "Try the after-bath routine, including changing a diaper.",
         ],
       },
     ],

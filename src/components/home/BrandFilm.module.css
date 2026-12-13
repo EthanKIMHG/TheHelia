@@ -1,0 +1,65 @@
+.trigger {
+  position:absolute;
+  right:var(--gutter);
+  bottom:var(--baseline);
+  color:white;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font:400 clamp(14px,1.1vw,18px)/1.4 var(--font-serif);
+  text-shadow:0 1px 6px #291408bd;
+  letter-spacing:.045em;
+  white-space:nowrap;
+}
+.trigger:lang(ko) { font-family:var(--font-korean) }
+.trigger small { font:400 14px/1.3 var(--font-serif); letter-spacing:.06em }
+.trigger span {
+  display:grid;
+  place-items:center;
+  width:40px;
+  aspect-ratio:1;
+  border:1px solid #fffc;
+  border-radius:50%;
+  background:#3022191c;
+  transition:background .32s,color .32s,transform .32s;
+}
+.trigger span svg { width:14px; margin-left:2px }
+.trigger:is(:hover,:focus-visible) span { background:#fffaf3; color:#463121; transform:scale(1.07) }
+.screen {
+  background:transparent;
+  color:#fffcf7;
+  width:100%;
+  height:100dvh;
+  max-height:none;
+  max-width:none;
+  margin:0;
+  padding:0;
+  border:none;
+  overscroll-behavior:contain;
+}
+.screen::backdrop { background:#130e0af5 }
+.screen[open] { display:grid; place-items:center; animation:appear .35s ease-out }
+@keyframes appear { from { opacity:0 } }
+.player { width:min(92vw,1520px,calc((100dvh - 132px) * 2)); padding-bottom:50px }
+.bar { display:flex; align-items:center; justify-content:space-between; min-height:60px }
+.screen .bar h2 { font:400 clamp(23px,2.2vw,38px)/1.25 var(--display); letter-spacing:-.02em }
+.bar button { display:grid; place-items:center; width:44px; margin-right:-10px }
+.player video { width:100%; height:auto; aspect-ratio:2; background:#1c1510 }
+.player a { display:block; margin-top:12px; text-align:center; text-decoration:underline }
+@media(max-width:760px) {
+  .trigger { gap:8px; font-size:13px }
+  .trigger span { width:34px }
+  .trigger small { display:none }
+  .player { width:100% }
+  .bar { padding-inline:5vw }
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .player { padding:0; width:min(100vw,200dvh) }
+  .bar { position:absolute; top:0; right:18px; z-index:1 }
+  .screen .bar h2 { display:none }
+  .bar button { background:#130e0a77; border-radius:50% }
+}
+@media(max-width:960px), (hover:none) and (pointer:coarse) {
+  .trigger:is(:hover,:focus-visible) span { transform:none }
+  .screen[open] { animation-duration:.25s }
+}

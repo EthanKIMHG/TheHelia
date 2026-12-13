@@ -20,7 +20,6 @@ export default async function PrestigeSuitePage({
     <RoomSuiteTemplate
         path="/room-suites/prestige"
         localeOverride={normalizedLocale}
-        hrefPrefix={`/${normalizedLocale}`}
     >
       <RoomSuiteShowcase suiteId="prestige" locale={normalizedLocale} />
     </RoomSuiteTemplate>

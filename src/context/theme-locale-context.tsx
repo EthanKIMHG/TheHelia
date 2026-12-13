@@ -11,7 +11,6 @@ import {
 } from "react";
 import { MotionConfig } from "framer-motion";
 
-type ThemeMode = "light" | "dark";
 type SupportedLocale = "ko" | "en";
 
 type ThemeLocaleContextValue = {
@@ -25,79 +24,25 @@ const ThemeLocaleContext = createContext<ThemeLocaleContextValue | undefined>(
   undefined,
 );
 
-const THEME_STORAGE_KEY = "theme";
-const THEME_COOKIE_KEY = "theme";
-const LOCALE_STORAGE_KEY = "locale";
-
-const resolveInitialLocale = (preferred: SupportedLocale): SupportedLocale => {
-  if (typeof window === "undefined") return preferred;
-
-  const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-  if (stored === "ko" || stored === "en") {
-    if (stored === preferred) {
-      return stored;
-    }
-    window.localStorage.setItem(LOCALE_STORAGE_KEY, preferred);
-    return preferred;
-  }
-
-  window.localStorage.setItem(LOCALE_STORAGE_KEY, preferred);
-  return preferred;
-};
-
 type ThemeLocaleProviderProps = {
   children: ReactNode;
   initialLocale?: SupportedLocale;
-  initialTheme?: ThemeMode;
 };
 
 export function ThemeLocaleProvider({
   children,
   initialLocale = "ko",
 }: ThemeLocaleProviderProps) {
-  const [locale, setLocaleState] = useState<SupportedLocale>(() =>
-    resolveInitialLocale(initialLocale),
-  );
+  const [locale, setLocale] = useState<SupportedLocale>(initialLocale);
+  useEffect(() => setLocale(initialLocale), [initialLocale]);
 
   useEffect(() => {
-    setLocaleState(initialLocale);
-    if (typeof window !== "undefined") {
-      window.localStorage.setItem(LOCALE_STORAGE_KEY, initialLocale);
-    }
-  }, [initialLocale]);
-
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-    document.documentElement.setAttribute("data-theme", "light");
-    if (typeof window !== "undefined") {
-      window.localStorage.setItem(THEME_STORAGE_KEY, "light");
-      document.cookie = `${THEME_COOKIE_KEY}=light; path=/; max-age=31536000`;
-    }
-  }, []);
-
-  useEffect(() => {
-    if (typeof document === "undefined") return;
     document.documentElement.lang = locale;
-    if (typeof window !== "undefined") {
-      window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
-    }
+    document.documentElement.dataset.theme = "light";
   }, [locale]);
 
-  const setLocale = useCallback((value: SupportedLocale) => {
-    setLocaleState(value);
-    if (typeof window !== "undefined") {
-      window.localStorage.setItem(LOCALE_STORAGE_KEY, value);
-    }
-  }, []);
-
   const toggleLocale = useCallback(() => {
-    setLocaleState((current) => {
-      const next = current === "ko" ? "en" : "ko";
-      if (typeof window !== "undefined") {
-        window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
-      }
-      return next;
-    });
+    setLocale(current => current === "ko" ? "en" : "ko");
   }, []);
 
   const value = useMemo<ThemeLocaleContextValue>(

@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 
 import { getSubPageContent } from '@/components/header/nav-data'
 import type { Locale } from '@/components/header/types'
-import { blobUrl } from '@/lib/media'
 import { SITE_IMAGE_URL } from '@/lib/site'
 
 export type LocalePageProps = {
@@ -34,49 +33,49 @@ export type PageSeoContent = {
 
 const PAGE_IMAGE_OVERRIDES: Partial<Record<string, RouteImageOverride>> = {
   '/the-helia/about': {
-    src: '/img/private.jpg',
+    src: '/img/main/homepage_2.jpg',
     alt: {
-      ko: '더헬리아 산후조리원 가족 전용 라운지 전경',
-      en: 'Family lounge area at The Helia postpartum care center',
+      ko: '더헬리아 산후조리원 로비',
+      en: 'The Helia lobby',
     },
   },
   '/the-helia/location': {
-    src: '/img/location2.png',
+    src: '/img/location2.webp',
     alt: {
-      ko: '더헬리아 산후조리원이 위치한 MS메디컬스퀘어 외관',
-      en: 'Exterior of MS Medical Square where The Helia is located',
+      ko: '더헬리아가 있는 MS메디컬스퀘어 외관',
+      en: 'Exterior of MS Medical Square, home to The Helia',
     },
   },
   '/reservation': {
-    src: '/img/headerpreview/reservation.png',
+    src: '/img/retreat/consultation.webp',
     alt: {
-      ko: '더헬리아 예약 상담 안내 이미지',
-      en: 'Reservation consultation image for The Helia',
+      ko: '더헬리아 예약 상담실 (실사진 기반 AI 재구성)',
+      en: 'Consultation room at The Helia (AI reconstruction)',
     },
   },
   '/reservation/price': {
-    src: '/img/headerpreview/price.jpg',
+    src: '/img/headerpreview/price.webp',
     alt: {
       ko: '더헬리아 가격 안내 대표 이미지',
       en: 'Pricing overview image for The Helia',
     },
   },
   '/room-suites/prestige': {
-    src: blobUrl('img/room/prestige_livingroom1.jpg'),
+    src: '/img/retreat/room/prestige_livingroom1.webp',
     alt: {
       ko: '더헬리아 프레스티지 스위트 거실 전경',
       en: 'Living area of the Prestige suite at The Helia',
     },
   },
   '/room-suites/vvip': {
-    src: blobUrl('img/room/vvip_livingroom1.jpg'),
+    src: '/img/retreat/room/vvip_livingroom2.webp',
     alt: {
       ko: '더헬리아 VVIP 스위트 객실 전경',
       en: 'VVIP suite overview at The Helia',
     },
   },
   '/room-suites/vip': {
-    src: '/img/headerpreview/vip.jpg',
+    src: '/img/headerpreview/vip.webp',
     alt: {
       ko: '더헬리아 VIP 객실 대표 이미지',
       en: 'VIP room image at The Helia',
@@ -90,21 +89,21 @@ const PAGE_IMAGE_OVERRIDES: Partial<Record<string, RouteImageOverride>> = {
     },
   },
   '/service/baby-spa': {
-    src: blobUrl('img/babyspa/babyspa1.jpg'),
+    src: '/img/retreat/babyspa/babyspa1.webp',
     alt: {
       ko: '더헬리아 베이비 스파 프로그램 대표 이미지',
       en: 'Baby spa program image at The Helia',
     },
   },
   '/service/infant-room': {
-    src: '/img/infantroom.jpg',
+    src: '/img/infantroom.webp',
     alt: {
       ko: '더헬리아 신생아실 전경',
       en: 'Nursery room view at The Helia',
     },
   },
   '/service/moms-class': {
-    src: '/img/main/homepage_5.jpg',
+    src: '/img/retreat/class.webp',
     alt: {
       ko: '더헬리아 산모 교육 프로그램 대표 이미지',
       en: 'Mothers class image at The Helia',
@@ -118,7 +117,7 @@ const PAGE_IMAGE_OVERRIDES: Partial<Record<string, RouteImageOverride>> = {
     },
   },
   '/stories/guest-reviews': {
-    src: '/img/main/homepage_6.jpg',
+    src: '/img/main/homepage_6.webp',
     alt: {
       ko: '더헬리아 고객 후기 대표 이미지',
       en: 'Guest reviews image for The Helia',
@@ -196,7 +195,7 @@ export function buildHomePageMetadata(locale: Locale): Metadata {
         locale === 'ko'
           ? '더 헬리아 산후조리원은 산모와 아기를 위한 프리미엄 산후케어 공간으로, 회복과 휴식 그리고 가족의 첫 시간을 세심하게 준비합니다.'
           : 'The Helia is a premium postpartum care center crafted for recovery, rest, and the first days your family shares together.',
-      imageUrl: '/img/main/homepage_1.jpg',
+      imageUrl: '/img/retreat/lobby-share.jpg',
       imageAlt:
         locale === 'ko'
           ? '더헬리아 산후조리원 메인 공간 전경'

@@ -1,16 +1,20 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { ArrowUpRight, CalendarDays } from 'lucide-react'
 
 import { useThemeLocale } from '@/context/theme-locale-context'
 
 import { TransitionLink } from './TransitionLink'
 
-export function FloatingReservationCta(): React.JSX.Element {
+export function FloatingReservationCta(): React.JSX.Element | null {
   const { locale } = useThemeLocale()
 
+  const path = usePathname()
+  if (path === `/${locale}` || path === `/${locale}/reservation`) return null
+
   return (
-    <div className="fixed bottom-6 right-4 z-30 md:bottom-10 md:right-10">
+    <div className="fixed bottom-10 right-10 z-30 hidden xl:block">
       <TransitionLink
         href={`/${locale}/reservation`}
         style={{ borderRadius: 'var(--radius-pill)' }}

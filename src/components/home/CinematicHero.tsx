@@ -1,56 +1,84 @@
-"use client";
+'use client'
 
+import { useContent } from '@/context/content'
+import { useSceneProgress } from './useLandingReveals'
+import { useSiteMotion } from '@/components/common/SiteMotion'
+import { AnimatePresence, motion, useTransform } from 'framer-motion'
+import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react'
+import { useCallback, useRef, useState } from 'react'
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useRef } from "react";
-import { Locale } from "../header/types";
-import HeroCarousel from "./HeroCarousel";
+import type { Locale } from '@/components/header/types'
+import { AmbientFilm, portraitMedia, useAutoplay } from './AmbientFilm'
+import { BrandFilm } from './BrandFilm'
+import s from './Retreat.module.css'
 
-import { usePageLoad } from "@/components/common/PageLoadContext";
+const scenes = [
+  { name: 'lobby', ko: '더헬리아 로비', en: 'The Helia lobby' },
+  { name: 'suite', ko: '프레스티지 거실', en: 'Prestige lounge' },
+  { name: 'entrance', ko: '더헬리아 입구', en: 'The Helia entrance' },
+]
 
-export function CinematicHero({locale} : {locale: Locale}) {
-  const { setCriticalImageLoading } = usePageLoad();
-
-  // Set critical image loading to true on mount
-  useEffect(() => {
-    setCriticalImageLoading(true);
-  }, [setCriticalImageLoading]);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollY } = useScroll();
-  const opacity = useTransform(scrollY, [0, 500], [1, 0]);
-  const y = useTransform(scrollY, [0, 500], [0, 150]);
+export function CinematicHero({ locale }: { locale: Locale }): React.JSX.Element {
+  const { copy } = useContent()
+  const [index, setIndex] = useState(0)
+  const [preference, setPreference] = useState<boolean | null>(null)
+  const autoplay = useAutoplay()
+  const { reduced, duration } = useSiteMotion()
+  const playing = !reduced && (preference ?? autoplay)
+  const blocked = useCallback(() => setPreference(false), [])
+  const ko = locale === 'ko'
+  const move = (step: number) => setIndex(i => (i + scenes.length + step) % scenes.length)
+  // An outgoing film can finish during a manual crossfade.
+  const advance = () => setIndex(i => i === index ? (i + 1) % scenes.length : i)
+  const scene = scenes[index]
+  const root = useRef<HTMLDivElement>(null)
+  const scrollYProgress = useSceneProgress(root, 'start start', 'end start')
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.09])
+  const opacity = useTransform(scrollYProgress, [.06, .58], [1, 0])
+  const titleY = useTransform(scrollYProgress, [0, .65], ['0%', '14%'])
 
   return (
-    <div ref={containerRef} className="relative h-svh w-full overflow-hidden bg-accent">
-      {/* 1. Full-bleed photography with soft ivory veils */}
-      <div className="absolute inset-0 z-0">
-        <HeroCarousel onLoadComplete={() => setCriticalImageLoading(false)} />
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-44 bg-gradient-to-b from-background/60 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-72 bg-gradient-to-t from-background/80 via-background/30 to-transparent" />
-      </div>
-
-      {/* 2. Minimal centered wordmark */}
-      <motion.div
-        style={{ opacity, y }}
-        className="relative z-20 h-full w-full"
-      >
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
-          className="font-force-playfair absolute inset-x-0 bottom-40 px-6 text-center text-4xl font-normal uppercase tracking-[0.3em] indent-[0.3em] text-foreground md:bottom-32 md:text-6xl md:tracking-[0.4em] md:indent-[0.4em]"
-        >
-          The Helia
-        </motion.h1>
-
-        {/* Scroll Indicator — thin drip line */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1 }}
-          className="absolute bottom-0 left-1/2 h-16 w-px -translate-x-1/2 bg-gradient-to-b from-foreground/55 to-transparent"
-        />
-      </motion.div>
+    <div ref={root} className={s.lobby}>
+      <motion.section className={s.hero} aria-label={ko ? '공간 둘러보기' : 'Tour The Helia'}
+        onPanEnd={(_, { offset: { x, y } }) => {
+          if (Math.abs(x) > Math.max(55, Math.abs(y))) move(x < 0 ? 1 : -1)
+        }}
+        onKeyDown={e => {
+          if (e.target instanceof Element && e.target.closest('dialog')) return
+          if (e.key === 'ArrowRight') move(1)
+          if (e.key === 'ArrowLeft') move(-1)
+        }}>
+        <motion.div className={s.reel} style={reduced ? undefined : { scale }}>
+          <AnimatePresence initial={false}>
+            <motion.div className={s.frame} key={scene.name}
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              transition={{ duration: duration(.95) }}>
+              <picture>
+                <source media={portraitMedia} srcSet={`/film/${scene.name}-portrait.webp`} />
+                {/* Each WebP is the exact opening frame of its corresponding video. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/film/${scene.name}.webp`} alt={scene[locale]} draggable={false} fetchPriority="high" />
+              </picture>
+              {!reduced && <AmbientFilm name={scene.name} play={playing} onEnd={advance} onBlocked={blocked} />}
+            </motion.div>
+          </AnimatePresence>
+        </motion.div>
+        <motion.div className={s.heading} style={reduced ? undefined : { opacity, y: titleY }}>
+          <h1 lang="en"><span>A Quiet</span> <em>Beginning</em></h1>
+          <p>{copy.hero}</p>
+        </motion.div>
+        <div className={s.controls}>
+          <span aria-live={playing ? 'off' : 'polite'}>0{index + 1} <i /> 03<span className="sr-only">{scene[locale]}</span></span>
+          <button onClick={() => move(-1)} aria-label={ko ? '이전 공간' : 'Previous space'}><ArrowLeft /></button>
+          <button onClick={() => move(1)} aria-label={ko ? '다음 공간' : 'Next space'}><ArrowRight /></button>
+          {!reduced && <button className={s.pause} onClick={() => setPreference(!playing)}
+            aria-label={playing ? (ko ? '배경 영상 일시 정지' : 'Pause background video') : (ko ? '배경 영상 재생' : 'Play background video')}>
+            {playing ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
+          </button>}
+        </div>
+        <a href="#philosophy" className={s.down} aria-label={ko ? '더헬리아 소개로 이동' : 'Our philosophy'}>Scroll</a>
+        <BrandFilm locale={locale} />
+      </motion.section>
     </div>
-  );
+  )
 }

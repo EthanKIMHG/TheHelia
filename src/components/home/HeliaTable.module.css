@@ -1,0 +1,36 @@
+.table {
+  display:grid; grid-template-columns:39% minmax(0,1fr); column-gap:7vw;
+  background:#34372a; color:var(--paper); align-content:center;
+  padding:clamp(85px,8vw,156px) var(--inset) clamp(70px,6vw,124px);
+}
+.content { align-self:center }
+.content h2[lang] { font:400 clamp(72px,8.2vw,168px)/.79 var(--display); letter-spacing:-.045em; margin-bottom:.4em }
+.content h2 em { display:block; padding-left:27% }
+.content h3 { font:400 clamp(22px,2.05vw,41px)/1.5 var(--font-serif); letter-spacing:-.04em }
+.table .content p { margin:16px 0 26px; max-width:28em; color:#e0dacc; font:400 clamp(15px,1.13vw,20px)/1.9 var(--font-sans); letter-spacing:-.02em }
+.tabs { display:flex; max-width:27em }
+.tabs button { flex:1; border-bottom:1px solid #f3ebd349; color:#d0c9b9; font-size:clamp(16px,1.22vw,24px); padding:10px 0 15px }
+.tabs button[aria-pressed=true],.tabs button:hover { color:white; border-color:currentColor }
+.tabs button[aria-pressed=true]::before { content:""; display:inline-block; width:5px; height:5px; border-radius:50%; margin:0 10px .26em 0; background:currentColor }
+.gallery { align-self:center; min-width:0 }
+.tray { position:relative; aspect-ratio:4/3; overflow:hidden; touch-action:pan-y pinch-zoom; background:#4d493e }
+.tray div { position:absolute; inset:0 }
+.tray img { object-fit:cover; pointer-events:none }
+.gallery figcaption,.note,.note a { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px }
+.gallery figcaption { margin-top:13px; text-align:center; font-size:clamp(14px,1.12vw,21px) }
+.gallery figcaption i { font:italic 1.26em var(--display); margin-right:12px; color:#e4d4be; white-space:nowrap }
+.gallery button { width:44px; flex:none; display:grid; place-items:center }
+.gallery button:hover { background:#ffffff14 }
+.note { grid-column:1/-1; border-top:1px solid #fff4; margin-top:clamp(35px,4vw,85px); padding-top:14px; font:400 14px/1.6 var(--font-sans); color:#ded8ca }
+.note a { flex:none; color:white }
+.note a:hover { text-decoration:underline; text-underline-offset:6px }
+@media(max-width:800px) {
+  .table { display:block; padding:72px var(--inset) 54px }
+  .content h2[lang] { font-size:clamp(54px,13.7vw,96px); line-height:1; margin-bottom:24px }
+  .content h2 em { display:inline; padding:0 }
+  .table .content p,.tabs { max-width:none }
+  .gallery { margin-top:26px }
+  .gallery figcaption { margin-top:6px; gap:3px; font-size:13px }
+  .gallery figcaption i { display:block; margin:0 0 3px }
+  .note { margin-top:20px; font-size:12px; flex-wrap:wrap; gap:0 }
+}

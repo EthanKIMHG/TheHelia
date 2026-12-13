@@ -1,6 +1,5 @@
 "use client";
 
-import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Plus } from "lucide-react";
@@ -132,7 +131,7 @@ export function SpaHorizontalAccordion({ items }: SpaHorizontalAccordionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <ScrollReveal>
+    <div>
       <div className="hidden md:flex w-full gap-4 lg:gap-6">
         {items.map((item, index) => (
           <AccordionCard
@@ -181,6 +180,6 @@ export function SpaHorizontalAccordion({ items }: SpaHorizontalAccordionProps) {
           </div>
         ))}
       </div>
-    </ScrollReveal>
+    </div>
   );
 }

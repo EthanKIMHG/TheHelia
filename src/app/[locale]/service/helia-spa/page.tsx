@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 
 import { SubPageTemplate } from '@/components/SubPageTemplate'
 import { HeliaSpaPageContent } from '@/components/service/HeliaSpaPageContent'
-import { blobUrl } from '@/lib/media'
 import { buildSubPageMetadata, normalizeLocale, type LocalePageProps } from '@/lib/seo'
 
 export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
@@ -21,13 +20,8 @@ export default async function HeliaSpaPage({
     <SubPageTemplate
       path="/service/helia-spa"
       localeOverride={normalizedLocale}
-      heroVariant="cinematic"
-      heroImageSrc={blobUrl('img/subhero/us/helia-spa.jpg')}
-      heroImageAlt={
-        normalizedLocale === 'ko'
-          ? '헬리아 스파의 따뜻하고 고요한 프라이빗 라운지'
-          : 'The warm, serene private lounge at Helia Spa'
-      }
+      heroImageSrc="/img/retreat/oil.webp"
+      heroImageAlt={normalizedLocale === 'ko' ? '스파 오일을 준비하는 손' : 'Hands preparing massage oil'}
     >
       <HeliaSpaPageContent />
     </SubPageTemplate>

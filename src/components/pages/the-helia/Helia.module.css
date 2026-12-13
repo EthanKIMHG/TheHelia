@@ -1,0 +1,144 @@
+.label,.arrival figcaption {
+  font:400 clamp(11px,.92vw,15px)/1.6 var(--font-serif);
+  text-transform:uppercase;
+  letter-spacing:.19em;
+  color:#76644f;
+}
+.story { display:grid; gap:clamp(80px,8vw,150px); grid-template-columns:minmax(0,1fr) }
+.story section { scroll-margin-top:24px }
+.story .tour { scroll-margin-top:0 }
+.story h2,.arrival h2 { font:400 clamp(32px,3.25vw,60px)/1.42 var(--font-serif); letter-spacing:-.052em }
+.story h3,.visits h2,.destination h2 { font:400 clamp(22px,1.8vw,34px)/1.42 var(--font-serif); letter-spacing:-.04em }
+.story p,.arrival p,.visits p,.destination address {
+  font:400 clamp(15px,1.09vw,19px)/1.86 var(--font-sans);
+  color:#665c4e;
+  letter-spacing:-.015em;
+  text-wrap:pretty;
+}
+.story svg,.location svg,.visits svg { width:18px; height:18px; stroke-width:1.4; flex:none }
+.link,.copy,.book,.screen a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  min-height:44px;
+  border-bottom:1px solid;
+  padding-block:10px;
+  font:400 clamp(14px,1.06vw,18px)/1.5 var(--font-sans);
+  cursor:pointer;
+}
+.link:hover,.copy:hover { color:#865f3b }
+.lead { text-align:center; margin-bottom:clamp(48px,5vw,90px) }
+.lead h2,.arrival h2 { margin-top:20px; text-wrap:balance }
+.spaces { display:grid; grid-template-columns:1fr 1.26fr; gap:8vw; align-items:start }
+.photo { position:relative; background:#ece5db }
+.photo img,.screen img { object-fit:cover }
+.spaces .photo { aspect-ratio:.92; margin-bottom:clamp(24px,2.2vw,40px) }
+.spaces article:nth-child(2) { margin-top:7.5vw }
+.spaces article:nth-child(2) .photo { aspect-ratio:1.45 }
+.spaces p,.day p { margin-top:14px; max-width:31em }
+.spaces .link,.day .link { margin-top:18px; align-self:flex-start }
+.tour,.visits { background:var(--olive); color:var(--paper); box-shadow:0 0 0 100vmax var(--olive); clip-path:inset(0 -100vmax) }
+.tour { display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:6vw; padding-block:clamp(66px,6.5vw,130px) }
+.tour h2,.sectionTitle h2 { font:400 clamp(56px,5.55vw,115px)/.98 var(--display); letter-spacing:-.045em }
+.tour em { padding-left:2vw }
+.tour p { color:#eae5d9; margin:28px 0 }
+.switch { border-top:1px solid #ffffff4d }
+.switch button {
+  display:flex; align-items:center; gap:16px; width:100%; cursor:pointer;
+  border-bottom:1px solid #ffffff4d; padding:18px 0;
+  font-size:clamp(16px,1.22vw,21px);
+}
+.switch button:hover,.switch button[aria-pressed=true] { color:#f5d8aa }
+.switch small { margin-left:auto }
+.screen { position:relative; width:100%; aspect-ratio:16/9; background:#25261e }
+.screen iframe,.screen button { position:absolute; width:100%; height:100%; inset:0; border:0 }
+.screen button { display:grid; place-items:center; cursor:pointer }
+.screen img { opacity:.8 }
+.screen button span { position:relative; display:grid; place-items:center; width:76px; height:76px; border:1px solid; border-radius:50%; background:#32291947 }
+.screen button:hover span { color:var(--ink); background:var(--paper); border-color:transparent }
+.screen button svg { width:23px; height:23px; fill:currentColor }
+.screen a { position:absolute; right:0; top:100%; font-size:13px; border:none; gap:8px }
+.sectionTitle,.partners summary,.arrival figcaption,.visits { display:flex; justify-content:space-between; align-items:center; gap:24px }
+.sectionTitle { align-items:baseline; margin-bottom:clamp(32px,4vw,72px) }
+.sectionTitle span { font-size:clamp(17px,1.3vw,25px); letter-spacing:-.025em }
+.day { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2vw }
+.day article { display:flex; flex-direction:column }
+.day .photo { aspect-ratio:1.27; margin-bottom:24px }
+.day h3 { margin-top:12px }
+.day p { flex:1 }
+.timetable { display:flex; gap:16px 3vw; flex-wrap:wrap; align-items:center; border-top:1px solid var(--rule); padding-top:18px; margin-top:4vw; font:400 15px/1.6 var(--font-sans) }
+.timetable .link { margin-right:auto; border:0; font:400 19px/1.4 var(--font-serif) }
+.story .note,.arrival .note { font-size:14px; margin-top:14px }
+.partners { border-block:1px solid var(--rule) }
+.partners summary { list-style:none; font-size:clamp(18px,1.55vw,26px); cursor:pointer; padding-block:24px }
+.partners summary::-webkit-details-marker { display:none }
+.partners[open] svg { transform:rotate(45deg) }
+.partners div { display:grid; grid-template-columns:repeat(7,1fr); gap:32px; padding:24px 0 48px }
+.partners div span { position:relative; height:52px }
+.partners img { object-fit:contain }
+
+.location { display:grid; grid-template-columns:42fr 58fr; gap:5vw; align-items:center; padding:clamp(50px,5vw,105px) var(--margin) }
+.destination h1 { font:400 clamp(74px,7.65vw,160px)/.88 var(--display); letter-spacing:-.052em; margin:32px 0 38px }
+.destination em { display:block; padding-left:6vw }
+.destination address { font-style:normal; margin-top:14px; color:var(--ink); user-select:text }
+.copy { font-size:14px; gap:8px; color:#76634a; border-bottom:0 }
+.copy svg { width:15px }
+.destination input { display:block; width:100%; padding:10px 8px; border:1px solid var(--rule) }
+.destination nav { display:flex; gap:8px 2vw; flex-wrap:wrap; margin-top:24px }
+.destination .link { gap:10px }
+.location iframe { width:100%; height:100%; min-height:clamp(440px,38vw,780px); border:0; background:#eee9de; filter:saturate(.65) }
+.visits { padding-block:clamp(34px,3.1vw,68px) }
+.visits p { color:#eae5d9; margin-top:8px }
+.tel { font:400 clamp(28px,2.6vw,54px)/1.2 var(--display); font-variant-numeric:lining-nums; white-space:nowrap }
+.book { background:var(--paper); color:var(--olive); padding:17px 24px; gap:36px; border:0 }
+.book:hover { background:#eadfce }
+.arrival { display:grid; grid-template-columns: .88fr 1fr; gap:8vw; margin-top:clamp(70px,7vw,135px); align-items:center }
+.arrival .photo { aspect-ratio:.88 }
+.arrival .photo img { filter:saturate(.62) }
+.arrival figcaption { margin-top:15px; font-size:12px; letter-spacing:.12em }
+.arrival ol { margin-top:clamp(32px,3vw,52px); border-bottom:1px solid var(--rule) }
+.arrival li { padding-block:23px; display:flex; gap:24px; border-top:1px solid var(--rule) }
+.arrival li>span { font:italic 21px/1.35 var(--display); color:#85694a }
+.arrival h3 { font-size:clamp(18px,1.45vw,25px); line-height:1.42 }
+.arrival p { margin-top:10px }
+@media (max-width:960px) {
+  .tour { grid-template-columns:1fr; gap:32px }
+  .tour h2 br { display:none }
+  .tour em { padding:0 }
+  .tour p { margin:20px 0 }
+  .switch { display:flex; flex-wrap:wrap; gap:8px 22px; border:0 }
+  .switch button { width:auto; padding:10px 0; gap:8px }
+  .timetable { display:grid; gap:10px }
+  .location { gap:4vw }
+  .destination .link { font-size:13px; gap:5px }
+  .arrival { gap:5vw }
+}
+@media (max-width:800px) {
+  .location,.arrival,.spaces,.day { grid-template-columns:1fr }
+  .location { padding:46px 6% 34px; gap:32px }
+  .destination h1 { font-size:clamp(50px,14vw,96px); line-height:1; margin:18px 0 26px }
+  .destination em { display:inline; padding:0 }
+  .destination nav { margin-top:8px; gap:8px 5vw }
+  .destination .link { gap:7px; font-size:14px }
+  .destination .link svg { width:15px }
+  .location iframe { min-height:0; height:clamp(280px,72vw,420px) }
+  .visits { flex-direction:column; align-items:flex-start; gap:22px }
+  .book { width:100%; padding:14px 20px }
+  .arrival { gap:38px; margin-top:52px }
+  .arrival .photo { aspect-ratio:1.35 }
+  .arrival li { gap:18px }
+  .lead { text-align:left; margin-bottom:32px }
+  .story h2,.arrival h2 { font-size:clamp(27px,6.8vw,40px) }
+  .tour h2,.sectionTitle h2 { font-size:clamp(42px,10.9vw,78px) }
+  .sectionTitle { flex-direction:column; gap:14px }
+  .sectionTitle span { font-size:16px }
+  .spaces,.day { gap:48px }
+  .spaces article:nth-child(2) { margin:0 }
+  .spaces .photo,.day .photo { aspect-ratio:1.33; margin-bottom:22px }
+  .tour { padding-block:48px 62px }
+  .screen button span { width:54px; height:54px }
+  .switch button { font-size:15px }
+  .timetable { margin-top:44px; font-size:14px }
+  .partners div { grid-template-columns:repeat(3,1fr); gap:20px }
+}

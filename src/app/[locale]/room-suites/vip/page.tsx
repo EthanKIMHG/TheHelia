@@ -18,7 +18,6 @@ export default async function VipSuitePage({ params }: LocalePageProps): Promise
     <RoomSuiteTemplate
         path="/room-suites/vip"
         localeOverride={normalizedLocale}
-        hrefPrefix={`/${normalizedLocale}`}
     >
       <RoomSuiteShowcase suiteId="vip" locale={normalizedLocale} />
     </RoomSuiteTemplate>

@@ -1,168 +1,436 @@
 'use client'
 
-import { animate } from 'framer-motion'
-import { useEffect, useRef, useState } from 'react'
+import { useSiteMotion } from '@/components/common/SiteMotion'
+import { motion, useMotionValueEvent, useTransform, wrap } from 'framer-motion'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Columns3, RectangleHorizontal } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { useRef, useState, type ReactNode } from 'react'
 
 import type { Locale } from '@/components/header/types'
-import { CinematicHero } from '@/components/home/CinematicHero'
-import { HomeFitGuide } from '@/components/home/HomeFitGuide'
-import { HomeIntroView } from '@/components/home/HomeIntroView'
-import { HomeNavigationGallery } from '@/components/home/HomeNavigationGallery'
-import { HomePrograms } from '@/components/home/HomePrograms'
-import PartnerLogoMarquee from '@/components/home/PartnerLogoMarquee'
+import { useContent } from '@/context/content'
+import { HomeNotice } from '@/components/common/HomeNotice'
+import { FOOTER_CONTENT } from '@/components/footer/footer-data'
+import { REVIEWS } from '@/components/stories/reviews'
+import { BedUpgradeNoticeModal } from '@/components/common/BedUpgradeNoticeModal'
+import { AmbientFilm, useAutoplay } from './AmbientFilm'
+import { SmoothScroll } from '@/components/common/SmoothScroll'
+import { Philosophy, RoomTile, CareOverture } from './HomeScenes'
+import scenes from './HomeScenes.module.css'
+import { BabySpaTour, SpaMoment } from './BabySpaTour'
+import { HeliaTable } from './HeliaTable'
+import { NurseryChapters, NurseryPhoto } from './NurseryTour'
+import { CinematicHero } from './CinematicHero'
+import { LandingPhoto } from './LandingPhoto'
+import { useLandingReveals, useSceneProgress } from './useLandingReveals'
+import c from './Journey.module.css'
+import s from './Retreat.module.css'
 
-const coOpLogos = [
-  { src: '/img/logo/BodyFriend.png', alt: 'Bodyfriend' },
-  { src: '/img/logo/LaCloud.png', alt: 'La Cloud' },
-  { src: '/img/logo/LGElectronics.png', alt: 'LG Electronics' },
-  { src: '/img/logo/Medela.png', alt: 'Medela' },
-  { src: '/img/logo/MoltonBrown.png', alt: 'Molton Brown' },
-  { src: '/img/logo/Philips.png', alt: 'Philips' },
-  { src: '/img/logo/Dyson.png', alt: 'Dyson' },
-  { src: '/img/logo/JellyView.png', alt: 'Jelly View' },
-  { src: '/img/logo/Libero.png', alt: 'Libero' },
-  { src: '/img/logo/Cesco.png', alt: 'Cesco' },
-  { src: '/img/logo/Secom.png', alt: 'Secom' },
-  { src: '/img/logo/Evian.png', alt: 'Evian' },
-  { src: '/img/logo/THALIC_Origin.png', alt: 'Thalic Origin' },
-  { src: '/img/logo/tempur.png', alt: 'Tempur' },
+type HomeProps = { locale: Locale }
+const rooms = [
+  {
+    name: 'VIP', src: '/img/headerpreview/vip.webp', area: 28,
+    tileSrc: '/img/retreat/room/vip_livingroom2.webp',
+    ko: '도시가 내다보이는 객실에 라클라우드 퀸 모션베드와 안마의자를 갖췄습니다.',
+    en: 'A city view, a La Cloud adjustable queen bed and a massage chair.',
+  },
+  {
+    name: 'VVIP', src: '/img/retreat/room/vvip_livingroom2.webp', area: 34,
+    ko: '넓은 창 너머로 탁 트인 풍경을 바라보며 템퍼 킹 모션베드에서 쉬어 가세요.',
+    en: 'Wide windows frame the open view from your adjustable Tempur king bed.',
+  },
+  {
+    name: 'Prestige', src: '/img/retreat/room/prestige_livingroom3.webp', area: 43,
+    ko: '침실과 거실이 나뉜 스위트입니다. 가족과 함께 지내며 각자의 휴식도 누릴 수 있습니다.',
+    en: 'A separate bedroom and living room give your family space to rest and spend time together.',
+  },
 ]
 
-type HomePageContentProps = {
-  locale: Locale
+const moments = [
+  { ko: '아침', en: 'Morning', src: '/img/retreat/rest.webp',
+    alt: { ko: '창가에서 아침 햇살을 받으며 쉬는 엄마', en: 'A mother resting by the window in the morning light' },
+    copy: { ko: '제철 식재료로 차린 아침 식사를 마치고 객실에서 아기와 만납니다. 수유 후에는 햇살이 드는 창가에서 잠시 쉬어 가세요.', en: 'After a seasonal breakfast, spend time with your baby in your room. Between feeds, rest by the window in the morning light.' } },
+  { ko: '오후', en: 'Afternoon', src: '/img/retreat/class.webp',
+    alt: { ko: '아기를 속싸개로 감싸는 법을 배우는 시간', en: 'Learning how to swaddle a newborn' },
+    copy: { ko: '점심과 오후 간식 사이, 몸 상태에 맞춰 스파를 받거나 맘스클래스에서 아기 돌보는 법을 배웁니다.', en: 'Between lunch and your afternoon snack, visit the spa or join a class on caring for your newborn.' } },
+  { ko: '저녁', en: 'Evening', src: '/img/retreat/evening.webp?v=2',
+    alt: { ko: '저녁빛이 비치는 프레스티지 객실의 침대와 아기 침대', en: 'Beds and a bassinet in the Prestige suite at dusk' },
+    copy: { ko: '저녁 식사 후에는 아기와 함께 하루를 마무리합니다. 모자동실을 마치고 간식을 드신 뒤 편안하게 잠을 청하세요.', en: 'Spend time together again after dinner, then settle in for an evening snack and a quiet night.' } },
+]
+
+function Photo({ src, alt = '', sizes }: { src: string; alt?: string; sizes: string }) {
+  return <Image className={s.photo} src={src} alt={alt} fill sizes={sizes} quality={88} draggable={false} />
 }
 
-export default function HomePageContent({
-  locale,
-}: HomePageContentProps): React.JSX.Element {
-  const sectionRefs = useRef<Record<string, HTMLElement | null>>({})
-  const sectionOrderRef = useRef<string[]>([])
-  const animationRef = useRef<ReturnType<typeof animate> | null>(null)
-  const isAnimatingRef = useRef(false)
-  const [isDesktop, setIsDesktop] = useState(false)
+function TextLink({ href, children }: { href: string; children: ReactNode }) {
+  return <Link className={s.link} href={href}>{children}<ArrowUpRight aria-hidden /></Link>
+}
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return
+function Rooms({ locale }: HomeProps) {
+  const [index, setIndex] = useState(1)
+  const [compare, setCompare] = useState(true)
+  const ko = locale === 'ko'
+  const heading = useRef<HTMLDivElement>(null)
+  const { reduced } = useSiteMotion()
+  const scrollYProgress = useSceneProgress(heading, 'start end', 'center 44%')
+  const x = useTransform(scrollYProgress, [0, 1], ['12vw', '0vw'])
+  const current = rooms[index]
+  const move = (step: number) => setIndex(i => wrap(0, rooms.length, i + step))
+  const roomLink = (name: string) => (
+    <TextLink href={`/${locale}/room-suites/${name.toLowerCase()}`}>
+      {ko ? '객실 둘러보기' : 'Explore the room'}<span className="sr-only"> {name}</span>
+    </TextLink>
+  )
 
-    const updateDesktop = (): void => {
-      setIsDesktop(window.innerWidth >= 1024)
+  return (
+    <section className={s.rooms} id="rooms" aria-labelledby="room-title">
+      <div ref={heading} className={s.roomHead}>
+        <motion.h2 lang="en" id="room-title" style={reduced ? undefined : { x }}>Rooms <em>&amp; Suites</em></motion.h2>
+        <div className={s.mode} role="group" aria-label={ko ? '객실 보기 방식' : 'Room layout'}>
+          <button aria-pressed={!compare} onClick={() => setCompare(false)}>
+            <RectangleHorizontal aria-hidden />{ko ? '객실별 보기' : 'Tour'}
+          </button>
+          <button aria-pressed={compare} onClick={() => setCompare(true)}>
+            <Columns3 aria-hidden />{ko ? '한눈에 보기' : 'Compare'}
+          </button>
+        </div>
+      </div>
+      <div>
+        {compare ? (
+          <div className={scenes.gallery}>
+            {rooms.map(item => <RoomTile room={item} key={item.name} locale={locale} />)}
+          </div>
+        ) : (
+          <>
+            <motion.div className={s.roomImage} onPanEnd={(_, { offset: { x, y } }) => {
+              if (Math.abs(x) > Math.max(55, Math.abs(y))) move(x < 0 ? 1 : -1)
+            }}>
+              <LandingPhoto className={s.layer} zoom src={current.src} alt={current.name} sizes="94vw" />
+              <div className={s.roomCaption} key={current.name}>
+                <h3 lang="en">{current.name}</h3>
+                <span>{current.area} m²</span>
+              </div>
+              <div className={s.roomControls}>
+                <button onClick={() => move(-1)} aria-label={ko ? '이전 객실' : 'Previous room'}><ArrowLeft /></button>
+                <span aria-live="polite"><span className="sr-only">{current.name}</span>0{index + 1} <i /> 03</span>
+                <button onClick={() => move(1)} aria-label={ko ? '다음 객실' : 'Next room'}><ArrowRight /></button>
+              </div>
+            </motion.div>
+            <div className={s.options} role="group" aria-label={ko ? '객실 선택' : 'Choose a room'}
+              onKeyDown={event => {
+                if (event.target instanceof HTMLButtonElement) {
+                  const step = ['ArrowDown', 'ArrowRight'].includes(event.key) ? 1
+                    : ['ArrowUp', 'ArrowLeft'].includes(event.key) ? -1 : 0
+                  if (!step) return
+                  event.preventDefault()
+                  const buttons = Array.from(event.currentTarget.querySelectorAll('button'))
+                  const next = wrap(0, rooms.length, buttons.indexOf(event.target) + step)
+                  setIndex(next)
+                  buttons[next].focus({ preventScroll: true })
+                }
+              }}>
+              {rooms.map((item, i) => (
+                <button key={item.name} aria-pressed={i === index} onClick={() => setIndex(i)}>
+                  {item.name}
+                </button>
+              ))}
+            </div>
+            <div className={s.roomInfo} key={current.name}>
+              <p>{current[locale]}</p>
+              {roomLink(current.name)}
+            </div>
+          </>
+        )}
+      </div>
+      <div className={s.rates}>
+        {ko && <BedUpgradeNoticeModal triggerClass={s.notice} />}
+        <TextLink href={`/${locale}/reservation/price`}>{ko ? '객실별 요금 비교' : 'Compare rates'}</TextLink>
+        <TextLink href={`/${locale}/reservation`}>{ko ? '방문 상담' : 'Book a visit'}</TextLink>
+      </div>
+    </section>
+  )
+}
+
+const spaPhoto = '/img/spa/us/after-6.jpg'
+const programmes = [
+  {
+    id: 'newborn', title: 'Newborn',
+    links: [['infant-room', '신생아실', 'Nursery'], ['baby-spa', '베이비 스파 둘러보기', 'Discover the baby spa']],
+  },
+  {
+    id: 'mother', title: 'Mother', image: spaPhoto,
+    name: { ko: '산모를 위한 스파와 수업', en: 'Spa and classes for mothers' },
+    body: {
+      ko: '그날의 몸 상태에 맞춰 스파에서 쉬어 가세요. 맘스클래스에서는 수유와 아기 돌보기를 익히며 집으로 돌아갈 준비를 합니다.',
+      en: 'Take time for a spa treatment tailored to how you feel. Join a class on feeding and caring for your baby as you prepare to go home.',
+    },
+    links: [['helia-spa', '헬리아 스파', 'Helia Spa'], ['moms-class', '맘스클래스', 'Moms’ Class']],
+  },
+]
+
+function Programme({ item, locale, tour }: HomeProps & {
+  item: typeof programmes[number]
+  tour: { index: number; select: (index: number) => void }
+}) {
+  const article = useRef<HTMLElement>(null)
+  const { reduced } = useSiteMotion()
+  const scrollYProgress = useSceneProgress(article, 'start end', 'end start')
+  const y = useTransform(scrollYProgress, [0, .45, 1], ['12%', '0%', '-8%'])
+  const scale = useTransform(scrollYProgress, [0, .65], [1.16, 1])
+  return (
+    <article ref={article} className={c.programme} id={item.id} data-nursery={item.id === 'newborn' || undefined}>
+      <div className={c.inlinePhoto}>
+        <motion.div style={reduced ? undefined : { scale }}>
+          {item.image ? <Photo src={item.image} sizes="100vw" /> : <NurseryPhoto locale={locale} {...tour} />}
+        </motion.div>
+      </div>
+      <motion.div className={c.copy} style={reduced ? undefined : { y }}>
+        <h3 lang="en">{item.title} <em>Care</em></h3>
+        {item.name ? <>
+          <h4>{item.name[locale]}</h4>
+          <p>{item.body[locale]}</p>
+        </> : <NurseryChapters locale={locale} {...tour} />}
+        <div className={s.links}>
+          {item.links.map(([path, ko, en]) => (
+            <TextLink key={path} href={path==='baby-spa' ? '#baby-spa' : `/${locale}/service/${path}`}>{locale === 'ko' ? ko : en}</TextLink>
+          ))}
+        </div>
+      </motion.div>
+    </article>
+  )
+}
+
+function Care({ locale }: HomeProps) {
+  const [index, select] = useState(0)
+  const tour = { index, select }
+  const [moment, setMoment] = useState(0)
+  const spa = { index: moment, select: setMoment, locale }
+  const ref = useRef<HTMLDivElement>(null)
+  const { reduced, clipPath } = useLandingReveals(ref, 16, 10)
+  const scrollYProgress = useSceneProgress(ref, 'start start', 'end end')
+  const spaWipe = useTransform(scrollYProgress, [.14, .38], ['inset(100% 0 0)', 'inset(0% 0 0)'])
+  const wipe = useTransform(scrollYProgress, [.64, .88], ['inset(100% 0 0)', 'inset(0% 0 0)'])
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15])
+  const incoming = useTransform(scrollYProgress, [0, 1], [1.18, 1])
+  return (
+    <section className={c.care} id="care" aria-labelledby="care-title">
+      <CareOverture locale={locale} />
+      <motion.div ref={ref} id="care-programs" className={c.programmes} style={{ clipPath }}>
+        {!reduced && <div className={c.stage} aria-hidden="true">
+          <motion.div style={{ scale }}>
+            <NurseryPhoto locale={locale} {...tour} />
+          </motion.div>
+          <motion.div style={{ clipPath: spaWipe }}>
+            <SpaMoment {...spa} />
+          </motion.div>
+          <motion.div className={c.wipe} style={{ clipPath: wipe }}>
+            <motion.div style={{ scale: incoming }}>
+              <Photo src={spaPhoto} sizes="72vw" />
+            </motion.div>
+          </motion.div>
+        </div>}
+        <div>
+          <Programme item={programmes[0]} locale={locale} tour={tour} />
+          <BabySpaTour {...spa} />
+          <Programme item={programmes[1]} locale={locale} tour={tour} />
+        </div>
+      </motion.div>
+    </section>
+  )
+}
+
+function Day({ locale }: HomeProps) {
+  const [index, setIndex] = useState(0)
+  const frame = useRef<HTMLElement>(null)
+  const { reduced, clipPath } = useLandingReveals(frame, 13, 10)
+  const autoplay = useAutoplay()
+  const stage = useRef<HTMLDivElement>(null)
+  const time = useSceneProgress(frame, 'start start', 'end end')
+  const scale = useTransform(time, [0, 1], [1, 1.09])
+  const progress = useTransform(time, [0, 1], [.025, 1])
+  const part = moments[index]
+
+  // Only the desktop timeline has a sticky scroll range.
+  const distance = () => frame.current && stage.current ? frame.current.offsetHeight - stage.current.offsetHeight : 0
+
+  useMotionValueEvent(time, 'change', value => {
+    if (!reduced && distance() > 0) {
+      setIndex(Math.min(moments.length - 1, Math.floor(value * moments.length)))
     }
+  })
 
-    updateDesktop()
-    window.addEventListener('resize', updateDesktop)
-
-    return () => window.removeEventListener('resize', updateDesktop)
-  }, [])
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !isDesktop) return
-
-    const handleWheel = (event: WheelEvent): void => {
-      if (Math.abs(event.deltaY) < 20) return
-    }
-
-    window.addEventListener('wheel', handleWheel, { passive: false })
-
-    return () => {
-      animationRef.current?.stop()
-      window.removeEventListener('wheel', handleWheel)
-    }
-  }, [isDesktop])
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    const syncIndexWithScroll = (): void => {
-      if (isAnimatingRef.current) return
-      const order = sectionOrderRef.current
-      if (order.length === 0) return
-      const scrollY = window.scrollY
-      let smallestDelta = Number.POSITIVE_INFINITY
-
-      order.forEach((id) => {
-        const node = sectionRefs.current[id]
-        if (!node) return
-        const nodeTop = node.getBoundingClientRect().top + window.scrollY
-        const delta = Math.abs(scrollY - nodeTop)
-        if (delta < smallestDelta) {
-          smallestDelta = delta
-        }
-      })
-    }
-
-    window.addEventListener('scroll', syncIndexWithScroll, { passive: true })
-
-    return () => window.removeEventListener('scroll', syncIndexWithScroll)
-  }, [])
-
-  const registerSection = (id: string, node: HTMLElement | null): void => {
-    if (node) {
-      sectionRefs.current[id] = node
-      if (!sectionOrderRef.current.includes(id)) {
-        sectionOrderRef.current.push(id)
-      }
-
+  function select(i: number) {
+    const track = frame.current
+    const range = distance()
+    if (reduced || !track || range <= 0) {
+      setIndex(i)
       return
     }
-
-    sectionRefs.current[id] = null
+    const top = window.scrollY + track.getBoundingClientRect().top
+    window.scrollTo({ top: top + range * ((i + .5) / moments.length), behavior: 'smooth' })
   }
 
   return (
-    <div className="min-h-screen">
-      <main className="flex w-full flex-col items-center overflow-x-hidden">
-        <section
-          id="hero"
-          ref={(node) => registerSection('hero', node)}
-          className="w-full"
-        >
-          <CinematicHero locale={locale} />
-        </section>
-
-        <HomeIntroView onSectionMount={registerSection} />
-
-        <HomeFitGuide
-          locale={locale}
-          onSectionMount={(node) => registerSection('fit-guide', node)}
-        />
-
-        <HomePrograms
-          locale={locale}
-          onSectionMount={(node) => registerSection('programs', node)}
-        />
-
-        <HomeNavigationGallery
-          locale={locale}
-          sectionId="highlight"
-          onSectionMount={(node) => registerSection('highlight', node)}
-        />
-
-        <section
-          id="partners"
-          ref={(node) => registerSection('partners', node)}
-          className="w-full py-12 md:py-20"
-        >
-          <div className="mx-auto max-w-7xl border-t border-border px-4 pb-4 pt-14 text-center md:px-12 md:text-left">
-            <p className="eyebrow mb-4">
-              {locale === 'ko' ? '파트너십' : 'Partnerships'}
-            </p>
-            <span className="break-keep font-display-serif text-2xl font-normal text-foreground md:text-3xl">
-              {locale === 'ko' ? '더헬리아와 함께하는 기업들' : 'Our Partners'}
-            </span>
+    <section ref={frame} id="day" className={c.day} aria-labelledby="day-title">
+      <motion.div ref={stage} className={c.dayFrame} style={{ clipPath }}>
+        <motion.div className={c.dayImage} data-time={part.en} style={reduced ? undefined : { scale }}>
+          <LandingPhoto className={s.layer} src={part.src} alt={part.alt[locale]} sizes="100vw" />
+          {index === 2 && autoplay && <AmbientFilm name="dusk" />}
+        </motion.div>
+        <div className={c.dayCopy}>
+          <h2 lang="en" id="day-title">A Day at <em>The Helia</em></h2>
+          <div className={c.hours} role="group" aria-label={locale === 'ko' ? '하루 일과' : 'Time of day'}>
+            {moments.map((m, i) => (
+              <button key={m.en} aria-pressed={i === index} onClick={() => select(i)}>{m[locale]}</button>
+            ))}
+            <motion.span className={c.needle} style={{ scaleX: reduced ? (index + 1) / moments.length : progress }} />
           </div>
-          <PartnerLogoMarquee
-            logos={coOpLogos}
-            speed={40}
-            direction="left"
-            logoHeight={60}
-            gap={60}
-            pauseOnHover
-            scaleOnHover
-            ariaLabel="cooperation logos"
-            className="bg-background"
-          />
-        </section>
-      </main>
-    </div>
+          <div aria-live="polite"><p key={part.en}>{part.copy[locale]}</p></div>
+        </div>
+        <a className={c.next} href="#stories">Guest Stories <ArrowDown aria-hidden /></a>
+      </motion.div>
+    </section>
+  )
+}
+
+// Short editorial summaries, linked to the original posts. These are not guest quotations.
+const storySummaries: Record<number, Record<Locale, string>> = {
+  1: { ko: 'VIP 객실에서 지낸 2주 동안 신생아실에서 아기를 만난 순간과 베이비 스파에서 목욕을 배운 이야기를 들려줍니다.', en: 'Two weeks in a VIP room, from visiting the nursery to learning how to bathe a newborn at the baby spa.' },
+  2: { ko: '예정보다 일찍 아기를 만나 대기실에서 조리원 생활을 시작했습니다. 상담실 앞 신생아실을 오가며 수유한 이야기와 유축, 식사 사이에 시간을 내어 마사지를 받은 경험을 나눴습니다.', en: 'After an early delivery, Hayong’s family started in a waiting room. Their diary follows the walk to the nursery near reception, the rhythm of feeding and pumping, and finding time for a massage between meals.' },
+  3: { ko: '산전 마사지를 받던 날, 몸 상태에 맞춰 강도를 조절한 과정과 산전·산후 프로그램을 고를 때 살펴본 점을 담았습니다.', en: 'A mother shares how her therapist adjusted the massage pressure and what she considered when choosing a care programme.' },
+  4: { ko: '남편과 함께 VIP 객실에서 보낸 2주. 젤리캠으로 아기를 지켜본 시간부터 마사지로 하루의 피로를 푼 이야기까지 담았습니다.', en: 'Oneul looks back on a two-week stay with her partner, watching their baby on JellyCam and making time for a massage.' },
+  5: { ko: '입실 첫날 받은 웰컴 키트부터 객실에서 유축하고 아기와 함께 지낸 시간까지, 직접 사용해 본 비품과 세탁 서비스를 소개합니다.', en: 'Danbi shares what she used during her stay, from the welcome kit and breast pump to the laundry service.' },
+  6: { ko: '프레스티지에서 보낸 열세 밤. 처음 수유와 기저귀 갈기를 배운 날부터 식사 사이에 참여한 수업까지 차근차근 기록했습니다.', en: 'Thirteen nights in the Prestige suite, from the first feeding and changing lessons to classes between meals.' },
+  7: { ko: '아기와 객실에서 함께 지낸 시간, 신생아실에서 수유 연락을 받았던 순간과 베이비 스파에서 배운 목욕 이야기를 담았습니다.', en: 'A VIP room diary about time together, feeding calls from the nursery and a hands-on bathing lesson.' },
+  8: { ko: '원목 아기침대가 있는 VVIP 객실에서의 2주. 매일 갈아입었던 산모복과 신생아실 방문, 산후 마사지 경험을 소개합니다.', en: 'A two-week stay in a VVIP room, with a wooden crib, fresh gowns, nursery visits and postpartum massages.' },
+}
+
+function Stories({ locale }: HomeProps) {
+  const ko = locale === 'ko'
+  const section = useRef<HTMLElement>(null)
+  const rail = useRef<HTMLDivElement>(null)
+  const manual = useRef(false)
+  const { reduced } = useSiteMotion()
+  const scrollYProgress = useSceneProgress(section, 'start end', 'end start')
+  const x = useTransform(scrollYProgress, [0, 1], ['-38vw', '-8vw'])
+  const y = useTransform(scrollYProgress, [.1, .44], ['9svh', '0svh'])
+
+  // Let manual navigation take over without sending readers back to the start.
+  useMotionValueEvent(scrollYProgress, 'change', value => {
+    const row = rail.current
+    if (!row || manual.current || reduced) return
+    const width = row.clientWidth
+    row.scrollLeft = value * width * .32
+  })
+  const takeControl = () => { manual.current = true }
+  function move(step: number) {
+    const row = rail.current
+    if (!row) return
+    takeControl()
+    const width = row.children[1].getBoundingClientRect().left - row.children[0].getBoundingClientRect().left
+    const last = row.scrollWidth - row.clientWidth
+    const current = row.scrollLeft / width
+    let left = step > 0 ? (Math.floor(current + .01) + 1) * width : (Math.ceil(current - .01) - 1) * width
+    if (step < 0 && row.scrollLeft <= 1) left = last
+    if (step > 0 && row.scrollLeft >= last - 1) left = 0
+    row.scrollTo({ left, behavior: reduced ? 'instant' : 'smooth' })
+  }
+
+  return (
+    <section ref={section} className={c.stories} id="stories" aria-labelledby="stories-title">
+      <h2 id="stories-title" className="sr-only">Guest Stories</h2>
+      <motion.div className={c.marquee} lang="en" aria-hidden="true" style={reduced ? undefined : { x }}>
+        {Array.from({ length: reduced ? 1 : 6 }, (_, i) => (
+          <span key={i}>Guest <em>Stories</em><sup>{REVIEWS.length}</sup></span>
+        ))}
+      </motion.div>
+      <motion.div ref={rail} className={c.rail} style={reduced ? undefined : { y }}
+        onFocusCapture={takeControl} onPointerDown={takeControl}
+        onWheel={e => { if (e.deltaX || e.shiftKey) takeControl() }}
+        onPan={reduced ? undefined : (event, info) => {
+          if (event instanceof PointerEvent && event.pointerType === 'mouse' && rail.current) {
+            rail.current.scrollLeft -= info.delta.x
+          }
+        }}>
+        {REVIEWS.map(review => (
+          <article key={review.id} className={c.review}>
+            <header><h3>{review.category[locale]}</h3><span>{review.date}</span></header>
+            <p>{storySummaries[review.id]?.[locale] ?? review.content[locale]}</p>
+            <footer>
+              <Image src={review.thumbnail} width={46} height={46} alt="" draggable={false} />
+              <span>{review.author[locale]}</span>
+              <a target="_blank" rel="noopener noreferrer" href={review.link} draggable={false}>
+                {ko ? '원문 읽기' : 'Read post'}<span className="sr-only"> · {review.author[locale]}</span>
+                <ArrowUpRight aria-hidden />
+              </a>
+            </footer>
+          </article>
+        ))}
+      </motion.div>
+      <div className={c.storyNav}>
+        <div className={s.storyControls}>
+          <button onClick={() => move(-1)} aria-label={ko ? '이전 후기' : 'Previous story'}><ArrowLeft /></button>
+          <button onClick={() => move(1)} aria-label={ko ? '다음 후기' : 'Next story'}><ArrowRight /></button>
+        </div>
+        <TextLink href={`/${locale}/stories/guest-reviews`}>{ko ? '후기 전체 보기' : 'All stories'}</TextLink>
+      </div>
+    </section>
+  )
+}
+
+function Visit({ locale }: HomeProps) {
+  const ko = locale === 'ko'
+  const { contact, copy } = useContent()
+  const { weekday, weekend } = FOOTER_CONTENT[locale].consultation
+  const frame = useRef<HTMLElement>(null)
+  const { reduced, clipPath, progress: scrollYProgress } = useLandingReveals(frame, 19, 14)
+  const scale = useTransform(scrollYProgress, [0, 1], [1.25, 1])
+  const y = useTransform(scrollYProgress, [0, 1], ['9vh', '0vh'])
+  return (
+    <motion.section ref={frame} className={s.visit} id="visit" aria-label={ko ? '방문 안내' : 'Visit us'}
+      style={{ clipPath }}>
+      <motion.div className={s.scenePhoto} style={reduced ? undefined : { scale }}>
+        <Photo src="/img/main/homepage_1.jpg" sizes="100vw" />
+      </motion.div>
+      <motion.div className={c.visitCopy} style={reduced ? undefined : { y }}>
+        <h2 lang="en">Plan <em>Your Visit</em></h2>
+        <address>
+          {copy.address}
+          <span>{copy.building}</span>
+        </address>
+        <dl className={s.visitHours}>
+          {[{ ...weekday, hours: contact.weekday, note: copy.weekdayNote }, { ...weekend, hours: contact.weekend, note: copy.weekendNote }].map(block => (
+            <div key={block.title}>
+              <dt>{block.title}</dt>
+              <dd>{block.hours}</dd>
+              <dd>{block.note}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className={s.links}>
+          <Link href={`/${locale}/reservation`}>{ko ? '방문 상담' : 'Book a visit'}</Link>
+          <Link href={`/${locale}/the-helia/location`}>{ko ? '오시는 길' : 'Directions'}</Link>
+        </div>
+      </motion.div>
+    </motion.section>
+  )
+}
+
+export default function HomePageContent({ locale }: HomeProps) {
+  return (
+    <>
+      <HomeNotice locale={locale} />
+      <div className={s.home} id="top">
+        <SmoothScroll />
+        <CinematicHero locale={locale} />
+        <Philosophy locale={locale} />
+        <Rooms locale={locale} />
+        <Care locale={locale} />
+        <HeliaTable locale={locale} />
+        <Day locale={locale} />
+        <Stories locale={locale} />
+        <Visit locale={locale} />
+      </div>
+    </>
   )
 }
