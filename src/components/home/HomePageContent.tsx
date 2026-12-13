@@ -29,7 +29,7 @@ import s from './Retreat.module.css'
 type HomeProps = { locale: Locale }
 const rooms = [
   {
-    name: 'VIP', src: '/img/headerpreview/vip.jpg', area: 28,
+    name: 'VIP', src: '/img/headerpreview/vip.webp', area: 28,
     tileSrc: '/img/retreat/room/vip_livingroom2.webp',
     ko: '도시가 내다보이는 객실에 라클라우드 퀸 모션베드와 안마의자를 갖췄습니다.',
     en: 'A city view, a La Cloud adjustable queen bed and a massage chair.',

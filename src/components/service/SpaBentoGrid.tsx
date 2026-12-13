@@ -111,7 +111,7 @@ export function SpaBentoGrid({ copy }: SpaBentoGridProps) {
           title={copy.thalac.title}
           subtitle="Authentic French Thalassotherapy"
           description={copy.thalac.description}
-          image="/img/spa/us/bento-thalac.jpg"
+          image="/img/spa/us/bento-thalac.webp"
           className="md:col-span-2 md:row-span-2 min-h-[400px]"
           darkOverlay
         >
@@ -130,7 +130,7 @@ export function SpaBentoGrid({ copy }: SpaBentoGridProps) {
           title={copy.headSpa.title}
           subtitle="Signature Care"
           description={copy.headSpa.description}
-          image="/img/spa/us/headspa-2.jpg"
+          image="/img/spa/us/headspa-2.webp"
           className="md:col-span-1 md:row-span-2 min-h-[400px]"
         />
 
@@ -139,14 +139,14 @@ export function SpaBentoGrid({ copy }: SpaBentoGridProps) {
           title={copy.bodyCare.title}
           subtitle="Prenatal & Postpartum"
           description={copy.bodyCare.description}
-          image="/img/spa/us/after-3.jpg"
+          image="/img/spa/us/after-3.webp"
           className="md:col-span-2 md:row-span-1 min-h-[250px]"
         />
 
         {/* 4. Atmosphere / Private Room (1x1) */}
         <BentoCard
           title={copy.atmosphere.title}
-          image="/img/spa/us/bento-atmosphere.jpg"
+          image="/img/spa/us/bento-atmosphere.webp"
           className="md:col-span-1 md:row-span-1 min-h-[250px]"
           description={copy.atmosphere.description}
         />

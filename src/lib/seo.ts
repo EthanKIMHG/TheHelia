@@ -40,7 +40,7 @@ const PAGE_IMAGE_OVERRIDES: Partial<Record<string, RouteImageOverride>> = {
     },
   },
   '/the-helia/location': {
-    src: '/img/location2.png',
+    src: '/img/location2.webp',
     alt: {
       ko: '더헬리아가 있는 MS메디컬스퀘어 외관',
       en: 'Exterior of MS Medical Square, home to The Helia',
@@ -54,7 +54,7 @@ const PAGE_IMAGE_OVERRIDES: Partial<Record<string, RouteImageOverride>> = {
     },
   },
   '/reservation/price': {
-    src: '/img/headerpreview/price.jpg',
+    src: '/img/headerpreview/price.webp',
     alt: {
       ko: '더헬리아 가격 안내 대표 이미지',
       en: 'Pricing overview image for The Helia',
@@ -75,7 +75,7 @@ const PAGE_IMAGE_OVERRIDES: Partial<Record<string, RouteImageOverride>> = {
     },
   },
   '/room-suites/vip': {
-    src: '/img/headerpreview/vip.jpg',
+    src: '/img/headerpreview/vip.webp',
     alt: {
       ko: '더헬리아 VIP 객실 대표 이미지',
       en: 'VIP room image at The Helia',
@@ -96,7 +96,7 @@ const PAGE_IMAGE_OVERRIDES: Partial<Record<string, RouteImageOverride>> = {
     },
   },
   '/service/infant-room': {
-    src: '/img/infantroom.jpg',
+    src: '/img/infantroom.webp',
     alt: {
       ko: '더헬리아 신생아실 전경',
       en: 'Nursery room view at The Helia',
@@ -117,7 +117,7 @@ const PAGE_IMAGE_OVERRIDES: Partial<Record<string, RouteImageOverride>> = {
     },
   },
   '/stories/guest-reviews': {
-    src: '/img/main/homepage_6.jpg',
+    src: '/img/main/homepage_6.webp',
     alt: {
       ko: '더헬리아 고객 후기 대표 이미지',
       en: 'Guest reviews image for The Helia',

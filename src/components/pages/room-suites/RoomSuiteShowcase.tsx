@@ -102,7 +102,7 @@ export function RoomSuiteShowcase({ suiteId, locale }: { suiteId: SuiteId; local
 const AMENITY_IMAGES: Array<{ src: string; altKo: string; altEn: string }> = [
   { src: "/img/retreat/room/amenity/ameniti_moltonbrown2.webp", altKo: "몰튼 브라운 어메니티", altEn: "Molton Brown amenities" },
   { src: "/img/retreat/towels.webp", altKo: "수건 세트", altEn: "Towel set" },
-  { src: "/img/headerpreview/price.jpg", altKo: "산모복", altEn: "Loungewear" },
+  { src: "/img/headerpreview/price.webp", altKo: "산모복", altEn: "Loungewear" },
 ];
 
 
@@ -255,7 +255,7 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
           { title: "신생아 케어", value: "3.5 : 1", note: "전문 케어팀 상주" },
         ],
       carousel: [
-        { src: "/img/headerpreview/vip.jpg", alt: "VIP 침실" },
+        { src: "/img/headerpreview/vip.webp", alt: "VIP 침실" },
         { src: "/img/retreat/room/vip_livingroom2.webp", alt: "VIP 객실 전경" },
         { src: "/img/retreat/room/vip.webp", alt: "VIP 세면대" },
       ],
@@ -285,7 +285,7 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
             { title: "Care", value: "3.5 : 1 Ratio", note: "Professional Team" },
          ],
       carousel: [
-        { src: "/img/headerpreview/vip.jpg", alt: "VIP Bedroom" },
+        { src: "/img/headerpreview/vip.webp", alt: "VIP Bedroom" },
         { src: "/img/retreat/room/vip_livingroom2.webp", alt: "VIP Room overview" },
         { src: "/img/retreat/room/vip.webp", alt: "VIP Vanity" },
       ],

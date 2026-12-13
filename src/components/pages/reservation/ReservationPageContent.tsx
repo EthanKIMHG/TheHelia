@@ -288,7 +288,7 @@ function getReservationCopy(locale: Locale, { contact, copy }: PublicContent) {
             : "Begin with a welcome tea and a gentle orientation in our lounge.",
         },
         {
-          src: "/img/main/homepage_3.jpg",
+          src: "/img/main/homepage_3.webp",
           alt: isKo ? "상담 공간" : "Consultation room",
           caption: isKo
             ? "프라이빗 상담실에서 맞춤 케어 플랜을 안내해 드립니다."

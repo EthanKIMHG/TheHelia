@@ -70,7 +70,7 @@ export const REVIEWS: Review[] = [
     initial: '하',
     link: 'https://blog.naver.com/jjcokoboolhj/223630616760',
     platform: 'blog',
-    thumbnail: '/img/infantroom.jpg',
+    thumbnail: '/img/infantroom.webp',
   },
   {
     id: 3,

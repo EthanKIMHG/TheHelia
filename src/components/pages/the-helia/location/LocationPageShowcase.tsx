@@ -111,7 +111,7 @@ export function LocationPageShowcase({ locale }: { locale: Locale }) {
       <section className={s.arrival}>
         <figure>
           <div className={s.photo}>
-            <Image src="/img/location2.png" alt={copy.building} fill sizes="(max-width: 850px) 88vw, 40vw" />
+            <Image src="/img/location2.webp" alt={copy.building} fill sizes="(max-width: 850px) 88vw, 40vw" />
           </div>
           <figcaption>{copy.building}</figcaption>
         </figure>

@@ -51,7 +51,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "방문 전 가장 편안한 길 안내와 도착 팁을 확인하세요.",
         },
         previewImage: {
-          src: "/img/location2.png",
+          src: "/img/location2.webp",
           alt: {
             en: "Exterior of MS Medical Square, home to The Helia",
             ko: "더헬리아가 있는 MS메디컬스퀘어 외관",
@@ -94,7 +94,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "아늑함을 더한 VIP 객실을 살펴보세요.",
         },
         previewImage: {
-          src: "/img/headerpreview/vip.jpg",
+          src: "/img/headerpreview/vip.webp",
           alt: {
             en: "VIP room details",
             ko: "VIP 객실 디테일",
@@ -206,7 +206,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "신생아를 위한 섬세한 스파 케어를 만나보세요.",
         },
         previewImage: {
-          src: "/img/headerpreview/babyspa.jpg",
+          src: "/img/headerpreview/babyspa.webp",
           alt: {
             en: "Baby spa session",
             ko: "베이비 스파 세션",
@@ -229,7 +229,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "두 동으로 나누어 운영하는 신생아실과 24시간 돌봄을 소개합니다.",
         },
         previewImage: {
-          src: "/img/infantroom.jpg",
+          src: "/img/infantroom.webp",
           alt: {
             en: "Infant room care",
             ko: "신생아실 케어",
@@ -331,7 +331,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "가격 정보와 맞춤 패키지를 살펴보세요.",
         },
         previewImage: {
-          src: "/img/headerpreview/price.jpg",
+          src: "/img/headerpreview/price.webp",
           alt: {
             en: "Price detail brochure",
             ko: "가격 안내 브로슈어",
@@ -374,7 +374,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "더헬리아에서 머문 가족들의 진심 어린 후기를 만나보세요.",
         },
         previewImage: {
-          src: "/img/main/homepage_6.jpg",
+          src: "/img/main/homepage_6.webp",
           alt: {
             en: "Guest review moments",
             ko: "고객 후기 장면",

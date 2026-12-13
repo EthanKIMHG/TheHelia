@@ -21,7 +21,7 @@ const landscape: Record<string, string> = {
   'helia-spa': '/img/spa/us/after-6.jpg',
   'reservation-overview': '/img/main/homepage_2.jpg',
   price: '/img/retreat/room/prestige5.webp',
-  'guest-reviews': '/img/main/homepage_8.jpg',
+  'guest-reviews': '/img/main/homepage_8.webp',
 }
 
 type Props = {

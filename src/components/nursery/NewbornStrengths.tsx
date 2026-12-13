@@ -19,7 +19,7 @@ export function NewbornStrengths({ locale }: { locale: Locale }) {
         </div>
       </article>
       <article className={s.care}>
-        <figure><Image src="/img/infantroom.jpg" alt={ko ? '아기마다 나누어 마련한 신생아실 내부 공간' : 'Individual care spaces inside the nursery'} fill sizes="(max-width:760px) 88vw, 43vw" /></figure>
+        <figure><Image src="/img/infantroom.webp" alt={ko ? '아기마다 나누어 마련한 신생아실 내부 공간' : 'Individual care spaces inside the nursery'} fill sizes="(max-width:760px) 88vw, 43vw" /></figure>
         <div>
           <h3>{ko ? '아기마다 따로 쓰는 자리와 용품' : 'A space and supplies for each baby'}</h3>
           <p>{ko ? '아기 침대 사이는 100cm 이상 띄우고, 기저귀 갈이대와 처치대도 아기마다 따로 마련합니다. 젖병과 매일 아침 목욕할 때 쓰는 욕조까지 개별로 사용합니다.' :

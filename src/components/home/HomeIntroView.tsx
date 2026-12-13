@@ -193,7 +193,7 @@ const KOREAN_COPY = {
         "임신과 출산으로 인해 지친 몸과 마음을 회복할 수 있는 시간을 선사합니다.",
       meta: "Helia Signature Spa",
       image: {
-        src: "/img/spa/spa_1.png",
+        src: "/img/spa/spa_1.webp",
         alt: "더헬리아 산모 스파 케어 공간",
       },
       bullets: [
@@ -251,7 +251,7 @@ const ENGLISH_COPY = {
         "A restorative experience designed to help the body and mind recover from pregnancy and childbirth.",
       meta: "Helia Signature Spa",
       image: {
-        src: "/img/spa/spa_1.png",
+        src: "/img/spa/spa_1.webp",
         alt: "Spa care room for mothers at The Helia postpartum care center",
       },
       bullets: [

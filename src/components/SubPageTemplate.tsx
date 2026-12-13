@@ -23,7 +23,7 @@ const rooms = ['/room-suites/vip', '/room-suites/vvip', '/room-suites/prestige']
 const care = ['/service/infant-room', '/service/baby-spa', '/service/helia-spa', '/service/moms-class']
 const pages: Record<string, Detail> = {
   '/room-suites/vip': {
-    title: ['VIP', 'Suite'], facts: '28 m²', photo: '/img/headerpreview/vip.jpg',
+    title: ['VIP', 'Suite'], facts: '28 m²', photo: '/img/headerpreview/vip.webp',
     ko: '도시가 내다보이는 창가와 퀸 모션베드, 안마의자가 있는 아늑한 객실입니다.',
     en: 'A quiet room overlooking the city with an adjustable queen bed and a massage chair.',
   },

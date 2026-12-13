@@ -9,7 +9,7 @@ export const topics = [
 ]
 export const roomTypes = ['VIP', 'VVIP', 'PRESTIGE'] as const
 export const spaTypes = ['PRESTIGE', 'VIP', 'A', 'B', 'C'] as const
-export const roomImages = ['/img/headerpreview/vip.jpg', '/img/retreat/room/vvip_livingroom2.webp', '/img/retreat/room/prestige_livingroom3.webp']
+export const roomImages = ['/img/headerpreview/vip.webp', '/img/retreat/room/vvip_livingroom2.webp', '/img/retreat/room/prestige_livingroom3.webp']
 export const periods = ['1주', '9박 10일', '2주', '3주']
 export const spaPeriods = ['정상가', '패키지', '산전 예약']
 export const destinations = {

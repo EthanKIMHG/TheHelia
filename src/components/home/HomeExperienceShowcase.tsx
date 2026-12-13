@@ -346,7 +346,7 @@ export function HomeExperienceGallery({
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
             <Image
-              src="/img/spa/spa_main.png"
+              src="/img/spa/spa_main.webp"
               alt={highlight.imageAlt}
               fill
               className="object-fill rounded-[32px]"
