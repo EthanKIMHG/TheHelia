@@ -12,8 +12,8 @@ const galleries = {
   ],
   postpartum: [
     ["/img/retreat/spa/shoulder.webp", "타월 위로 어깨를 관리하는 모습", "Shoulder care over a towel"],
-    ["/img/retreat/spa/postnatal.webp", "산후 관리실 전경", "Postpartum treatment room", "warm"],
-    ["/img/retreat/spa/warming-dome.webp", "산후 관리실의 온열 돔", "Warming dome in the postpartum treatment room", "golden"],
+    ["/img/retreat/spa/postnatal-room.webp", "산후 관리실 전경", "Postpartum treatment room"],
+    ["/img/retreat/spa/postnatal-dome.webp", "산후 관리실의 온열 돔", "Warming dome in the postpartum treatment room"],
   ],
   breastCare: [
     ["/img/retreat/spa/consultation-care.webp", "관리실에 준비된 수유 쿠션과 타월", "A nursing cushion and folded towels in the care room"],

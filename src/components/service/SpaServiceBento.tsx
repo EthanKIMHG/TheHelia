@@ -16,7 +16,7 @@ type ServiceFeature = {
 type ServiceImage = {
   src: string;
   alt: string;
-  tone?: "neutral" | "warm" | "golden";
+  tone?: "neutral" | "warm";
 };
 
 type SpaServiceBentoProps = {

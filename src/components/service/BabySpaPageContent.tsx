@@ -69,8 +69,8 @@ const KOREAN_COPY = {
       desc: "수원 일대에서 유일하게 전문 베이비 스파 시설을 갖추고 있어, 더헬리아만의 특별한 프리미엄 서비스를 경험하실 수 있습니다.",
     },
     point3: {
-      title: "로하스베베 유기농 케어",
-      desc: "소중한 우리 아이 피부를 위해 호주 프리미엄 유기농 스킨케어 브랜드 '로하스베베(Lohas Bebe)' 제품만을 사용하여 마사지를 진행합니다.",
+      title: "쁘리마쥬 베이비 마사지",
+      desc: "프랑스 유기농 베이비 스킨케어 브랜드 쁘리마쥬(Primage)의 제품을 사용합니다. 아기의 표정과 몸짓을 살피며 부드럽게 마사지합니다.",
     },
     point4: {
       title: "1:1 목욕 교육 & 실습",
@@ -114,8 +114,8 @@ const ENGLISH_COPY = {
       desc: "We are the only facility in the Suwon area with a specialized baby spa, offering a unique premium service available only at The Helia.",
     },
     point3: {
-      title: "Lohas Bebe Organic Care",
-      desc: "We only use premium Australian organic skincare products from 'Lohas Bebe' for massages to protect your baby's precious skin.",
+      title: "Baby Massage with Primage",
+      desc: "We use products from Primage, a French organic baby skincare brand. During the massage, we follow your baby’s cues with a gentle touch.",
     },
     point4: {
       title: "1:1 Bathing Education",
