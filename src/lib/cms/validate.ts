@@ -6,8 +6,10 @@ function hasShape(value: unknown, sample: unknown, key = ''): boolean {
   if (typeof sample === 'string') return typeof value === 'string' && value.length <= 4000
   if (typeof sample === 'boolean') return typeof value === 'boolean'
   if (Array.isArray(sample)) {
-    return Array.isArray(value) && (key === 'faq' ? value.length >= 1 && value.length <= 80 : value.length === sample.length)
-      && value.every((item, i) => hasShape(item, sample[key === 'faq' ? 0 : i]))
+    if (!Array.isArray(value)) return false
+    if (key === 'notices') return value.every(item => hasShape(item, sample[0]))
+    if (key === 'faq') return value.length >= 1 && value.length <= 80 && value.every(item => hasShape(item, sample[0]))
+    return value.length === sample.length && value.every((item, i) => hasShape(item, sample[i]))
   }
   if (!sample || typeof sample !== 'object' || !value || typeof value !== 'object' || Array.isArray(value)) return false
   return Object.keys(sample).length === Object.keys(value).length && Object.entries(sample).every(([k,v]) =>
@@ -42,27 +44,32 @@ export function validate(data: Content, preview=false): string {
   if (!/^-?\d+(\.\d+)?$/.test(c.lat) || !/^-?\d+(\.\d+)?$/.test(c.lng) || Math.abs(+c.lat)>90 || Math.abs(+c.lng)>180)
     return '지도 위도와 경도를 확인해 주세요.'
   for (const lang of ['ko','en'] as const) {
-    const {notice:n, faq, features, promotions, packageLabel, preLabel, weekdayNote, weekendNote, ...fields} = data[lang]
+    const {notices, faq, features, promotions, packageLabel, preLabel, weekdayNote, weekendNote, ...fields} = data[lang]
     const prefix = lang === 'ko' ? '한국어 · ' : 'English · '
     if (Object.values(fields).some(v => !v.trim()) || features.some(v => !v.trim())) return prefix + '문구, 방문 안내, 객실 혜택을 모두 입력해 주세요.'
-    if (n.title.length > 100 || n.button.length > 40) return prefix + '공지 제목은 100자, 버튼은 40자까지 입력해 주세요.'
     if (fields.hero.length > 80) return prefix + '홈 첫 문장은 80자까지 입력해 주세요.'
     if (!faq.length || new Set(faq.map(q => q.id)).size !== faq.length ||
       faq.some(q => !q.id || !topics.some(t=>t.id===q.group) || !q.question.trim() || !q.answer.trim()))
       return prefix + '자주 묻는 질문의 주제, 질문과 답변을 확인해 주세요.'
-    if (!validDate(n.start) || !validDate(n.end) || !time.test(n.startTime) || !time.test(n.endTime) ||
-        (n.start && n.end && n.start+n.startTime > n.end+n.endTime))
-      return prefix + '팝업 게시 기간을 확인해 주세요.'
-    if ((n.image && !imageId.test(n.image) && !(preview && n.image.startsWith('blob:'))) ||
-        (n.file && !fileId.test(n.file) && !(preview && n.file.startsWith('blob:'))) ||
-        (!!n.image !== !!n.imageName) || (!!n.file !== !!n.fileName) ||
-        (n.file && !/^[^\/\\\x00-\x1f]{1,180}\.(pdf|txt)$/i.test(n.fileName)) ||
-        (n.file && !n.file.startsWith('blob:') && !n.fileName.toLowerCase().endsWith(n.file.slice(-4))))
-      return prefix+'공지 이미지와 첨부 파일을 확인해 주세요.'
-    if (n.enabled && !n.image && (!n.title.trim() || (!n.body.trim() && !n.file)))
-      return prefix + '팝업 이미지를 선택하거나 제목과 함께 내용 또는 문서를 등록해 주세요.'
-    if (!Object.hasOwn(destinations,n.destination) || (n.enabled && n.destination && !n.button.trim()))
-      return prefix + '연결 페이지와 버튼 문구를 확인해 주세요.'
+    if (new Set(notices.map(n => n.id)).size !== notices.length || notices.some(n => !/^[a-zA-Z0-9_-]{1,64}$/.test(n.id)))
+      return prefix + '팝업 식별자가 잘못되었거나 중복됩니다.'
+    for (const [index, n] of notices.entries()) {
+      const label = prefix + '팝업 ' + (index + 1) + ' · '
+      if (n.title.length > 100 || n.button.length > 40) return label + '공지 제목은 100자, 버튼은 40자까지 입력해 주세요.'
+      if (!validDate(n.start) || !validDate(n.end) || !time.test(n.startTime) || !time.test(n.endTime) ||
+          (n.start && n.end && n.start+n.startTime > n.end+n.endTime))
+        return label + '팝업 게시 기간을 확인해 주세요.'
+      if ((n.image && !imageId.test(n.image) && !(preview && n.image.startsWith('blob:'))) ||
+          (n.file && !fileId.test(n.file) && !(preview && n.file.startsWith('blob:'))) ||
+          (!!n.image !== !!n.imageName) || (!!n.file !== !!n.fileName) ||
+          (n.file && !/^[^\/\\\x00-\x1f]{1,180}\.(pdf|txt)$/i.test(n.fileName)) ||
+          (n.file && !n.file.startsWith('blob:') && !n.fileName.toLowerCase().endsWith(n.file.slice(-4))))
+        return label+'공지 이미지와 첨부 파일을 확인해 주세요.'
+      if (n.enabled && !n.image && (!n.title.trim() || (!n.body.trim() && !n.file)))
+        return label + '팝업 이미지를 선택하거나 제목과 함께 내용 또는 문서를 등록해 주세요.'
+      if (!Object.hasOwn(destinations,n.destination) || (n.enabled && n.destination && !n.button.trim()))
+        return label + '연결 페이지와 버튼 문구를 확인해 주세요.'
+    }
   }
   return ''
 }

@@ -27,6 +27,13 @@ export const destinations = {
 }
 export const originalMap = { name: '더헬리아 산후조리원', lat: '37.275258840774896', lng: '126.95109607716499' }
 
+export function newNotice(id: string) {
+  return {
+    id, enabled: false, title: '', body: '', start: '', end: '', startTime:'00:00', endTime:'23:59',
+    destination: '', button: '', image:'', imageName:'', imageAlt:'', file:'', fileName:'',
+  }
+}
+
 function languageDefaults(locale: Locale) {
   const isKo = locale === 'ko'
   const { weekday, weekend } = FOOTER_CONTENT[locale].consultation
@@ -100,10 +107,7 @@ function languageDefaults(locale: Locale) {
       id: String(i), group: group.id, question: FAQ_ITEMS[i].question[locale],
       answer: FAQ_ITEMS[i].answer[locale],
     }))),
-    notice: {
-      enabled: false, title: '', body: '', start: '', end: '', startTime:'00:00', endTime:'23:59',
-      destination: '', button: '', image:'', imageName:'', imageAlt:'', file:'', fileName:'',
-    },
+    notices: [newNotice('original')],
   }
 }
 
@@ -121,7 +125,7 @@ export const defaults = {
 
 export type Content = typeof defaults
 export type Copy = Content['ko']
-export type Notice = Copy['notice']
+export type Notice = Copy['notices'][number]
 export type Snapshot = { version: string, data: Content }
 export const lines = (s: string) => s.split('\n').map(v => v.trim()).filter(Boolean)
 export const koreaMinute = () => new Date(Date.now()+9*3600000).toISOString().slice(0,16)
@@ -133,6 +137,8 @@ export function noticeActive(n: Notice, now = koreaMinute()) {
 export function publicContent(data: Content, locale: Locale) {
   const { rooms, spa, contact } = data
   const copy = data[locale]
+  const now = koreaMinute()
+  const notices = copy.notices.filter(item => noticeActive(item, now))
   const weekdayNote = [contact.lunch && (locale==='ko' ? '점심시간 ' : 'Lunch ') + contact.lunch, copy.weekdayNote].filter(Boolean).join(' ')
   const phone = locale === 'en' ? contact.phone.replace(/^0/, '+82-') : contact.phone
   const hours = (value:string) => locale === 'en' && value === '휴무' ? 'Closed' : value
@@ -147,7 +153,7 @@ export function publicContent(data: Content, locale: Locale) {
       weekday: hours(contact.weekday), weekend: hours(contact.weekend),
       phoneWeekday: hours(contact.phoneWeekday), phoneWeekend: hours(contact.phoneWeekend),
     },
-    copy: { ...copy, weekdayNote, faq, notice: noticeActive(copy.notice) ? copy.notice : defaults[locale].notice },
+    copy: { ...copy, weekdayNote, faq, notices },
   }
 }
 export type PublicContent = ReturnType<typeof publicContent>

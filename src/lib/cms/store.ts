@@ -5,7 +5,7 @@ import path from 'node:path'
 import { cache } from 'react'
 import { revalidateTag, unstable_cache } from 'next/cache'
 import { connection } from 'next/server'
-import { defaults, publicContent, roomTypes, vvipMeals, type Content, type Snapshot } from './content'
+import { defaults, newNotice, publicContent, roomTypes, vvipMeals, type Content, type Copy, type Notice, type Snapshot } from './content'
 import { validate } from './validate'
 import type { Locale } from '@/components/header/types'
 
@@ -49,8 +49,11 @@ export async function readContent(timeout?: number): Promise<Snapshot> {
     }
   }
   for (const lang of ['ko','en'] as const) {
-    const copy = result.data[lang]
-    if (copy?.notice) copy.notice = {...defaults[lang].notice, ...copy.notice}
+    const copy: Copy & { notice?: Partial<Notice> } = result.data[lang]
+    if (copy?.notice && !Object.hasOwn(copy, 'notices')) {
+      copy.notices = [{ ...newNotice('original'), ...copy.notice }]
+      delete copy.notice
+    }
   }
   if (typeof result.version !== 'string' || validate(result.data)) throw new Error('Invalid site content')
   // Update only the former default meal line in previously saved VVIP plans.
@@ -69,7 +72,7 @@ export async function readContent(timeout?: number): Promise<Snapshot> {
 const contentTag = key + ':' + createHash('sha256').update(endpoint ?? '').digest('hex').slice(0, 16)
 const visitorSnapshot = unstable_cache(
   async () => (await readContent(1800)).data,
-  [contentTag],
+  [contentTag, 'notices-v2'],
   { tags: [contentTag], revalidate: 300 },
 )
 

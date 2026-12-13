@@ -82,6 +82,15 @@
 .fields>.secondary,.fields>.danger { justify-self:start }
 .link { color:#80582f }
 .danger,.error { color:#9a3823 }
+.popupRow { display:flex; align-items:center; padding-right:10px; border-bottom:1px solid var(--line) }
+.popupRow:last-child { border:0 }
+.popupRow:has([aria-pressed=true]) { background:#f6f2eb; box-shadow:inset 3px 0 var(--warm) }
+.popupRow button { width:42px; flex:none }
+.popupRow button:hover:enabled { background:#eee8de }
+.popupRow button:first-child { flex:1; min-width:0; justify-content:start; text-align:left; gap:16px; padding:12px clamp(12px,2vw,26px) }
+.popupRow span:first-child { color:var(--warm); font-variant-numeric:tabular-nums }
+.popupRow span+span { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.popupRow small { display:block; font-weight:400; margin-top:2px }
 .question { border-bottom:1px solid var(--line) }
 .question:last-child { border:0 }
 .question>button { padding:18px 26px; width:100%; justify-content:flex-start; gap:16px; text-align:left; font-size:15px }
