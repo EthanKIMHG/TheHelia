@@ -25,7 +25,7 @@ const galleries = {
     ["/img/retreat/babyspa/babyspa1.webp", "베이비 스파 정면", "Front view of the baby spa"],
   ],
   lessons: [
-    ["/img/retreat/spa/bath-lesson.webp", "엄마와 함께 아기 목욕을 준비하는 모습", "A mother learning to prepare a baby bath"],
+    ["/img/retreat/spa/father-bath-lesson.webp", "선생님과 함께 아기의 머리를 씻기는 아빠", "A father gently washing his baby’s hair with guidance from an instructor"],
     ["/img/retreat/hand.webp", "엄마의 손가락을 감싸 쥔 아기 손", "A baby holding a parent’s finger"],
   ],
 } as const;

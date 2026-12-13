@@ -55,9 +55,11 @@ export async function upload(request:Request) {
 }
 
 export async function filesExist(data:Content) {
-  for (const {notice} of [data.ko,data.en]) {
+  const checked = new Set<string>()
+  for (const notice of [...data.ko.notices, ...data.en.notices]) {
     for (const id of [notice.image,notice.file]) {
-      if (!id) continue
+      if (!id || checked.has(id)) continue
+      checked.add(id)
       if (!imageId.test(id) && !fileId.test(id)) return false
       try {
         if (token) await head(prefix+id,{ token })
@@ -75,7 +77,7 @@ export async function filesExist(data:Content) {
 export async function download(id:string, admin:boolean) {
   if (!imageId.test(id) && !fileId.test(id)) return unavailable()
   const {data}=await readContent()
-  const n = [data.ko.notice,data.en.notice].find(item =>
+  const n = [...data.ko.notices, ...data.en.notices].find(item =>
     (item.image===id || item.file===id) && (admin || noticeActive(item)))
   if (!n) return unavailable()
   const headers = {

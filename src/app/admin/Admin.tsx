@@ -17,7 +17,7 @@ const pages = [
   { id:'location', label:'오시는 길', icon:MapPin, hint:'홈, 하단 주소, 길찾기와 방문 안내에 반영됩니다.', path:'/the-helia/location' },
   { id:'copy', label:'홈 및 예약 문구', icon:FilePenLine, hint:'첫 화면 소개와 상담 예약 전 안내 문구를 관리합니다.', path:'' },
   { id:'faq', label:'자주 묻는 질문', icon:CircleHelp, hint:'방문, 준비물, 예약 관련 질문을 주제별로 관리합니다.', path:'/stories/faq' },
-  { id:'notice', label:'공지 팝업', icon:Bell, hint:'홈에 방문했을 때 표시할 공지 한 건을 언어별로 설정합니다.', path:'' },
+  { id:'notice', label:'공지 팝업', icon:Bell, hint:'언어별로 홈에 표시할 팝업과 게시 순서를 설정합니다.', path:'' },
 ]
 const brand = <HeliaLogo variant="wordmark" className={s.brand} label="The Helia" />
 
@@ -32,7 +32,7 @@ async function request(method:string, body?:object) {
 
 async function uploadMedia(data:Content) {
   const result = structuredClone(data)
-  for (const {notice} of [result.ko,result.en]) {
+  for (const notice of [...result.ko.notices, ...result.en.notices]) {
     for (const key of ['image','file'] as const) {
       if (!notice[key].startsWith('blob:')) continue
       const file = await (await fetch(notice[key])).blob()
@@ -61,7 +61,7 @@ export function Admin() {
 
   const previews = useRef<string[]>([])
   useEffect(()=>{
-    const active = draft ? [draft.ko.notice,draft.en.notice].flatMap(n=>[n.image,n.file]).filter(id=>id.startsWith('blob:')) : []
+    const active = draft ? [...draft.ko.notices, ...draft.en.notices].flatMap(n=>[n.image,n.file]).filter(id=>id.startsWith('blob:')) : []
     previews.current.filter(id=>!active.includes(id)).forEach(id=>URL.revokeObjectURL(id))
     previews.current=active
   },[draft])

@@ -89,20 +89,42 @@ try {
   const first = await admin('POST', { password })
   first.data.ko.hero = 'cache-first-ko'
   first.data.en.hero = 'cache-first-en'
-  first.data.ko.notice.body = 'unpublished-marker'
-  record = JSON.stringify(first)
+  const legacy = structuredClone(first)
+  for (const copy of [legacy.data.ko, legacy.data.en]) {
+    const { id, ...notice } = copy.notices[0]
+    copy.notice = notice
+    delete copy.notices
+  }
+  Object.assign(legacy.data.ko.notice, { enabled:true, title:'legacy-title', body:'legacy-body' })
+  record = JSON.stringify(legacy)
+  const migrated = await admin('GET')
+  assert.equal(migrated.data.ko.notices[0].title, 'legacy-title')
   const baseline = reads
   await visit('/ko', 'cache-first-ko')
   await visit('/en', 'cache-first-en')
   await visit('/ko/stories/faq', 'cache-first-ko')
   await visit('/ko', 'cache-first-ko')
   assert.equal(reads - baseline, 1, 'A single snapshot should serve all visitor routes')
-  const next = structuredClone(first)
+  const next = structuredClone(migrated)
+  const original = next.data.ko.notices[0]
+  next.data.ko.notices.push(
+    { ...original, id:'second', title:'second-title' },
+    { ...original, id:'future', start:'2099-01-01', body:'unpublished-marker' },
+    { ...original, id:'off', enabled:false, body:'unpublished-marker' },
+  )
+  next.data.en.notices = []
+  const invalid = structuredClone(next)
+  invalid.data.ko.notices[1].id = original.id
+  await admin('PUT', invalid, 400)
+  invalid.data.ko.notices[1] = { ...original, id:'other', title:'' }
+  await admin('PUT', invalid, 400)
   next.data.ko.hero = 'cache-new-ko'
   next.data.en.hero = 'cache-new-en'
   await admin('PUT', next)
   await visit('/en', 'cache-new-en')
   await visit('/ko', 'cache-new-ko')
+  await visit('/ko', 'legacy-title')
+  await visit('/ko', 'second-title')
   assert.equal(reads - baseline, 2, 'Publish must invalidate both languages')
   await admin('PUT', first, 409)
   await visit('/ko', 'cache-new-ko')

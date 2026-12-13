@@ -1,35 +1,48 @@
-.modal { width:min(460px,90vw); max-height:85dvh; margin:auto; color:#3a2e22; background:#faf8f4; overflow:auto; overscroll-behavior:contain; font-family:var(--font-maru),serif; box-shadow:0 25px 90px #21160940 }
-.modal::backdrop { background:#251e18a1 }
-.modal article { padding:clamp(30px,6vw,46px); overflow-wrap:anywhere }
+.group {
+  margin:auto; padding:0; border:0; background:transparent; overflow:visible;
+  max-width:94vw; max-height:96dvh; width:fit-content;
+}
+.group::backdrop { background:#251e18a1 }
+.toolbar {
+  display:flex; align-items:center; gap:6px; min-height:48px;
+  font:14px var(--font-sans); color:white; font-variant-numeric:tabular-nums;
+}
+.toolbar button { min-height:44px; min-width:44px; display:flex; align-items:center; justify-content:center; gap:6px }
+.toolbar button:disabled { opacity:.4 }
+.toolbar button:last-child { margin-left:auto }
+.cards { display:flex; justify-content:center; align-items:center; gap:16px }
+.cards:has(> :nth-child(2)) { --card-width:calc(47vw - 8px) }
+.toolbar + .cards { --card-height:calc(96dvh - 48px) }
+.modal { position:relative; display:flex; flex-direction:column; width:min(460px, var(--card-width,90vw)); max-height:min(85dvh,var(--card-height,94dvh)); color:#3a2e22; background:#faf8f4; overflow:auto; overscroll-behavior:contain; font-family:var(--font-maru),serif; box-shadow:0 25px 90px #21160940 }
+.modal article { overflow:auto; overscroll-behavior:contain; padding:clamp(30px,6vw,46px); overflow-wrap:anywhere }
 .heading { display:flex; align-items:center; gap:13px; padding-right:20px }
 .symbol { width:36px }
 .heading span[lang] { font:clamp(11px,3.2vw,14px) var(--font-cormorant),serif; text-transform:uppercase; color:#79654f; letter-spacing:.15em }
 .x { position:absolute; right:10px; top:12px; display:grid; place-items:center; width:44px; height:44px }
-.modal h2:focus,.modal article:focus { outline:none }
+.modal article:focus { outline:none }
+.modal article:focus-visible { outline:2px solid #977d5b; outline-offset:-2px }
 .modal h2 { margin:25px 0 15px; font-size:clamp(23px,5vw,30px); line-height:1.4; font-weight:600; word-break:keep-all }
 .modal p { white-space:pre-line; font-size:15px; line-height:1.9; color:#635445 }
 .modal a { display:block; margin-top:28px; padding:14px; text-align:center; color:#fff; background:#453829; font-size:15px }
 .modal footer { display:flex; justify-content:space-between; border-top:1px solid #e4dbcb; padding:3px 12px; font:14px var(--font-sans) }
 .modal footer button { padding:14px }
 @media(prefers-reduced-motion:no-preference) {
-  .modal[open] { animation:appear .2s ease-out }
+  .group[open] { animation:appear .2s ease-out }
   @keyframes appear { from {opacity:0} }
 }
 .modal article>img { width:100%; max-height:54dvh; object-fit:contain; margin:16px 0 }
 .modal .file { display:flex; align-items:center; gap:12px; text-align:left; background:#eee8de; color:#453829; margin-top:16px }
 .modal .file svg { flex:none }
 .modal .file span { font:14px/1.5 var(--font-sans); text-transform:none; letter-spacing:0; color:inherit }
-.modal footer { position:sticky; bottom:0; background:#faf8f4 }
+.modal footer { flex:none; background:#faf8f4 }
 
 /* A finished poster owns the full surface. Keep the controls outside its artwork. */
-.modal[data-poster][open] {
-  display:flex;
-  flex-direction:column;
+.modal[data-poster] {
   padding:0;
   width:fit-content;
   min-width:min(310px,94vw);
-  max-width:min(700px,94vw);
-  max-height:94dvh;
+  max-width:min(700px,var(--card-width,94vw));
+  max-height:var(--card-height,94dvh);
   overflow:hidden;
 }
 .modal[data-poster] article { padding:0; min-height:0; overflow:auto; overscroll-behavior:contain }
@@ -37,11 +50,11 @@
   display:block;
   width:auto;
   height:auto;
-  max-width:min(700px,94vw);
-  max-height:max(420px,calc(94dvh - 56px));
+  max-width:min(700px,var(--card-width,94vw));
+  max-height:max(420px,calc(var(--card-height,94dvh) - 56px));
   margin:0 auto;
 }
-.modal[data-poster] footer { position:static; flex:none; padding:0 8px; gap:8px }
+.modal[data-poster] footer { padding:0 8px; gap:8px }
 .modal[data-poster] footer button { min-height:54px; padding:10px 14px }
 .modal[data-poster] article>a { margin:0 }
 .modal .unavailable { padding:24px; text-align:center }

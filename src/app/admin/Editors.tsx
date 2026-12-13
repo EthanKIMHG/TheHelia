@@ -1,12 +1,12 @@
 import Image from 'next/image'
 import { useState } from 'react'
-import { ChevronDown, Eye, Plus, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronDown, Eye, Plus, Trash2 } from 'lucide-react'
 import { NoticeDialog } from '@/components/common/HomeNotice'
 import { Hours, Schedule, Upload } from './Controls'
-import { destinations, koreaMinute, noticeActive, periods, roomImages, roomTypes, spaPeriods, spaTypes, topics,
+import { destinations, koreaMinute, newNotice, noticeActive, periods, roomImages, roomTypes, spaPeriods, spaTypes, topics,
   type Content, type Copy, type Notice } from '@/lib/cms/content'
 import type { Locale } from '@/components/header/types'
-import { contactLabels, copyLabels } from './fields'
+import { contactLabels, copyLabels, noticeName } from './fields'
 import s from './Admin.module.css'
 
 type EditProps = { data: Content, locale: Locale, update: (patch:Partial<Content>) => void }
@@ -136,17 +136,66 @@ export function Questions({data,locale,update}:EditProps) {
   </section>)}</>
 }
 
+function popupStatus(n: Notice) {
+  if (!n.enabled) return '게시 안 함'
+  if (noticeActive(n)) return '게시 중'
+  return n.start+'T'+n.startTime > koreaMinute() ? '게시 예정' : '기간 종료'
+}
+
 export function Popup({data,locale,update}:EditProps) {
-  const [preview,setPreview] = useState(false)
   const copy = data[locale]
-  const n = copy.notice
-  const edit = (patch:Partial<Notice>)=>update({[locale]:{...copy,notice:{...n,...patch}}})
-  const status = !n.enabled ? '게시 안 함' : noticeActive(n) ? '게시 중' : n.start+'T'+n.startTime > koreaMinute() ? '게시 예정' : '기간 종료'
+  const { notices } = copy
+  const [selected, select] = useState(notices[0]?.id)
+  const current = notices.find(item => item.id === selected) ?? notices[0]
+  function write(items: Notice[]) {
+    update({[locale]: {...copy, notices: items}})
+  }
+  function add() {
+    const item = newNotice(crypto.randomUUID())
+    write([...notices, item])
+    select(item.id)
+  }
+  function move(index: number, offset: number) {
+    const sorted = [...notices]
+    const [item] = sorted.splice(index, 1)
+    sorted.splice(index + offset, 0, item)
+    write(sorted)
+  }
+  function remove(item: Notice) {
+    if (!confirm('‘'+noticeName(item)+'’ 팝업을 삭제할까요? 사이트 반영 전에는 되돌릴 수 있습니다.')) return
+    write(notices.filter(n => n.id !== item.id))
+  }
   return <>
-    <Panel title="홈 화면 팝업">
+    <section className={s.panel}>
+      <div className={s.panelTitle}>
+        <h2>팝업 목록 · {notices.length}건</h2>
+        <button className={s.link} onClick={add}><Plus/>팝업 추가</button>
+      </div>
+      {!notices.length && <p className={s.footnote}>등록된 팝업이 없습니다.</p>}
+      {notices.map((item, i) => <div key={item.id} className={s.popupRow}>
+        <button aria-pressed={current.id === item.id} onClick={()=>select(item.id)}>
+          <span>{i+1}</span>
+          <span>{noticeName(item)}<small>{popupStatus(item)}</small></span>
+        </button>
+        <button aria-label={i+1+'번 팝업 위로'} disabled={!i} onClick={()=>move(i,-1)}><ArrowUp/></button>
+        <button aria-label={i+1+'번 팝업 아래로'} disabled={i===notices.length-1} onClick={()=>move(i,1)}><ArrowDown/></button>
+        <button aria-label={i+1+'번 팝업 삭제'} className={s.danger} onClick={()=>remove(item)}><Trash2/></button>
+      </div>)}
+    </section>
+    {current && <PopupEditor key={current.id} locale={locale} n={current} index={notices.indexOf(current)}
+      edit={patch=>write(notices.map(item => item === current ? {...item, ...patch} : item))}/>}
+  </>
+}
+
+function PopupEditor({locale, n, index, edit}: {
+  locale: Locale, n: Notice, index: number, edit: (patch: Partial<Notice>) => void
+}) {
+  const [preview,setPreview] = useState(false)
+  return <>
+    <Panel title={`팝업 ${index+1} · 게시 설정`}>
       <div className={s.toggle}>
         <label><input type="checkbox" checked={n.enabled} onChange={e=>edit({enabled:e.target.checked})}/> 팝업 게시</label>
-        <small>반영 후 상태 · {status}</small>
+        <small>반영 후 상태 · {popupStatus(n)}</small>
       </div>
       <Schedule n={n} edit={edit}/>
     </Panel>
@@ -163,6 +212,6 @@ export function Popup({data,locale,update}:EditProps) {
       </div>
       <button className={s.secondary} onClick={()=>setPreview(true)}><Eye/>팝업 미리보기</button>
     </Panel>
-    {preview && <NoticeDialog locale={locale} notice={n} close={()=>setPreview(false)}/>}
+    {preview && <NoticeDialog locale={locale} notices={[n]} close={()=>setPreview(false)}/>}
   </>
 }

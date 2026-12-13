@@ -1,4 +1,4 @@
-import { periods, roomTypes, spaPeriods, spaTypes, topics, destinations, type Content, type Copy } from '@/lib/cms/content'
+import { periods, roomTypes, spaPeriods, spaTypes, topics, destinations, type Content, type Copy, type Notice, newNotice } from '@/lib/cms/content'
 
 export const contactLabels = {
   lunch:'평일 방문 점심시간', phone:'대표 전화', email:'이메일', kakao:'카카오톡 ID', instagram:'인스타그램', booking:'네이버 예약 URL',
@@ -17,6 +17,10 @@ const noticeLabels = {
   enabled:'홈 팝업 게시', title:'공지 제목', body:'공지 내용', start:'시작일', end:'종료일', destination:'연결 페이지', button:'버튼 문구',
 }
 
+export function noticeName(item: Notice) {
+  return item.title.trim() || item.imageName || item.fileName || '제목 없는 팝업'
+}
+
 export function changes(prev: Content, next: Content) {
   const rows: { label:string, before:string, after:string }[] = []
   function add(label: string, before: string, after: string) {
@@ -33,19 +37,29 @@ export function changes(prev: Content, next: Content) {
   fields(contactLabels,prev.contact,next.contact)
   for (const lang of ['ko','en'] as const) {
     const a = prev[lang], b = next[lang], prefix = lang.toUpperCase()+' · '
-    fields<Omit<Copy,'notice'|'features'|'faq'>>(copyLabels,a,b,prefix)
-    for (const key of Object.keys(noticeLabels) as (keyof typeof noticeLabels)[]) {
-      if (key==='imageName'||key==='fileName') continue
-      if (key==='image'||key==='file') {
-        const name = key==='image'?'imageName':'fileName'
-        const replaced = a.notice[key] !== b.notice[key] && a.notice[name]===b.notice[name]
-        add(prefix+noticeLabels[key],a.notice[name],b.notice[name]+(replaced?' (교체)':''))
-      } else {
-        const format = (v:string|boolean) => key==='destination' ? destinations[v as keyof typeof destinations]
-          : typeof v==='boolean' ? v?'게시':'중지' : v
-        add(prefix+noticeLabels[key],format(a.notice[key]),format(b.notice[key]))
+    fields<Omit<Copy,'notices'|'features'|'faq'>>(copyLabels,a,b,prefix)
+    a.notices.forEach((item, i) => {
+      if (!b.notices.some(n => n.id === item.id)) add(prefix+'팝업 '+(i+1)+' 삭제', noticeName(item), '')
+    })
+    b.notices.forEach((item, i) => {
+      const label = prefix+'팝업 '+(i+1)+' · '
+      const before = a.notices.findIndex(n => n.id === item.id)
+      const old = a.notices[before] ?? newNotice(item.id)
+      if (before < 0) add(label+'추가', '', noticeName(item))
+      else add(label+noticeName(item)+' 순서', String(before+1), String(i+1))
+      for (const key of Object.keys(noticeLabels) as (keyof typeof noticeLabels)[]) {
+        if (key==='imageName'||key==='fileName') continue
+        if (key==='image'||key==='file') {
+          const name = key==='image'?'imageName':'fileName'
+          const replaced = old[key] !== item[key] && old[name]===item[name]
+          add(label+noticeLabels[key],old[name],item[name]+(replaced?' (교체)':''))
+        } else {
+          const format = (v:string|boolean) => key==='destination' ? destinations[v as keyof typeof destinations]
+            : typeof v==='boolean' ? v?'게시':'중지' : v
+          add(label+noticeLabels[key],format(old[key]),format(item[key]))
+        }
       }
-    }
+    })
     b.features.forEach((v,i) => add(prefix+roomTypes[i]+' 혜택',a.features[i],v))
     const describe = (q?:Copy['faq'][number]) => q ? [topics.find(t=>t.id===q.group)?.ko,q.question,q.answer].join('\n') : ''
     const ids = new Set([...a.faq,...b.faq].map(q=>q.id))
