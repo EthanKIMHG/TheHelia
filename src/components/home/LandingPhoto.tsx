@@ -8,6 +8,7 @@ type Props = {
   alt: string
   sizes: string
   className?: string
+  objectPosition?: string
   quality?: number
   priority?: boolean
   eager?: boolean
@@ -27,7 +28,7 @@ export function LandingPhoto(props: Props) {
 }
 
 function PhotoLayer({
-  src, alt, sizes, className, quality = 88, priority, eager, zoom, unoptimized, current, base, onShown,
+  src, alt, sizes, className, objectPosition, quality = 88, priority, eager, zoom, unoptimized, current, base, onShown,
 }: Props & { current: boolean; base: boolean; onShown: () => void }) {
   const { reduced, duration } = useSiteMotion()
   const [decoded, setDecoded] = useState(false)
@@ -45,7 +46,7 @@ function PhotoLayer({
         if (state === 'visible' && !base && current && decoded) onShown()
       }}>
       <Image src={src} alt={current ? alt : ''} fill sizes={sizes} quality={quality} unoptimized={unoptimized}
-        draggable={false} priority={priority && current} loading={eager || !base ? 'eager' : undefined}
+        style={{ objectPosition }} draggable={false} priority={priority && current} loading={eager || !base ? 'eager' : undefined}
         onLoad={() => setDecoded(true)} />
     </motion.div>
   )

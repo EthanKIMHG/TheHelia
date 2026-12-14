@@ -1,8 +1,7 @@
-import { useSiteMotion } from '@/components/common/SiteMotion'
 import type { Locale } from '@/components/header/types'
-import { AnimatePresence, motion, wrap } from 'framer-motion'
+import { motion, wrap } from 'framer-motion'
 import { Minus, Plus } from 'lucide-react'
-import Image from 'next/image'
+import { LandingPhoto } from './LandingPhoto'
 import s from './Journey.module.css'
 
 const stops = [
@@ -35,23 +34,17 @@ const stops = [
   },
 ]
 
+export const nurseryStopCount = stops.length
 type TourProps = { locale: Locale; index: number; select: (index: number) => void }
 
 export function NurseryPhoto({ index, locale, select }: TourProps) {
-  const { reduced, duration } = useSiteMotion()
   const stop = stops[index]
   return (
     <motion.div className={s.tourPhoto} onPanEnd={(_, { offset: { x, y } }) => {
       if (Math.abs(x) > Math.max(45, Math.abs(y))) select(wrap(0, stops.length, index + (x > 0 ? -1 : 1)))
     }}>
-      <AnimatePresence initial={false}>
-        <motion.div key={stop.src} initial={{ opacity: 0, scale: reduced ? 1 : 1.08 }}
-          animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
-          transition={{ duration: duration(.56), ease: 'easeOut' }}>
-          <Image src={stop.src} alt={stop.alt[locale]} fill unoptimized
-            style={{ objectPosition: stop.focus }} draggable={false} />
-        </motion.div>
-      </AnimatePresence>
+      <LandingPhoto src={stop.src} alt={stop.alt[locale]} sizes="(max-width:960px) 100vw, 53vw"
+        objectPosition={stop.focus} unoptimized zoom />
     </motion.div>
   )
 }
@@ -66,7 +59,9 @@ export function NurseryChapters({ locale, index, select }: TourProps) {
             <i>0{i + 1}</i>{stop.title[locale]}
             {index === i ? <Minus aria-hidden /> : <Plus aria-hidden />}
           </button>
-          <p id={'nursery-stop-' + i} hidden={index !== i}>{stop.body[locale]}</p>
+          <div className={s.chapter} id={'nursery-stop-' + i} aria-hidden={index !== i}>
+            <div><p>{stop.body[locale]}</p></div>
+          </div>
         </div>
       ))}
     </div>
