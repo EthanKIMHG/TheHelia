@@ -1,10 +1,7 @@
-import { useRef } from 'react'
-import { motion, useTransform, wrap } from 'framer-motion'
+import { motion, wrap } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { TransitionLink as Link } from '@/components/common/TransitionLink'
 import type { Locale } from '@/components/header/types'
-import { useSiteMotion } from '@/components/common/SiteMotion'
-import { useSceneProgress } from './useLandingReveals'
 import { LandingPhoto } from './LandingPhoto'
 import s from './Journey.module.css'
 
@@ -38,6 +35,7 @@ const moments = [
   },
 ]
 
+export const spaMomentCount = moments.length
 type Props = { locale:Locale, index:number, select:(index:number)=>void }
 
 export function SpaMoment({locale,index,select}:Props) {
@@ -53,13 +51,9 @@ export function SpaMoment({locale,index,select}:Props) {
 export function BabySpaTour(props:Props) {
   const {locale,index,select} = props
   const ko = locale==='ko'
-  const article = useRef<HTMLElement>(null)
-  const {reduced} = useSiteMotion()
-  const progress = useSceneProgress(article,'start end','end start')
-  const y = useTransform(progress,[0,.5,1],['8%','0%','-6%'])
-  return <article ref={article} className={s.programme} id="baby-spa" aria-labelledby="spa-heading">
+  return <article className={s.programme} id="baby-spa" aria-labelledby="spa-heading">
     <div className={s.inlinePhoto}><SpaMoment {...props}/></div>
-    <motion.div className={s.copy} style={reduced?undefined:{y}}>
+    <div className={s.copy}>
       <h3 id="spa-heading" lang="en">Baby <em>Spa</em></h3>
       <h4 className={s.exclusive}>{ko?<><strong>수원 유일</strong> 베이비 스파</>:<>Suwon’s <strong>only</strong> baby spa</>}</h4>
       <div className={s.moments} role="group" aria-label={ko?'베이비 스파의 장점':'Baby spa benefits'}>
@@ -67,6 +61,6 @@ export function BabySpaTour(props:Props) {
       </div>
       <div aria-live="polite"><p key={index} className={s.moment}>{moments[index].text[locale]}</p></div>
       <Link className={s.spaLink} href={'/'+locale+'/service/baby-spa'}>{ko?'베이비 스파 자세히 보기':'Explore the baby spa'} <ArrowUpRight/></Link>
-    </motion.div>
+    </div>
   </article>
 }

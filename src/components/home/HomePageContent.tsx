@@ -1,7 +1,7 @@
 'use client'
 
 import { useSiteMotion } from '@/components/common/SiteMotion'
-import { motion, useMotionValueEvent, useTransform, wrap } from 'framer-motion'
+import { motion, scroll, useMotionValueEvent, useTransform, wrap } from 'framer-motion'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Columns3, RectangleHorizontal } from 'lucide-react'
 import Image from 'next/image'
 import { TransitionLink as Link } from '@/components/common/TransitionLink'
@@ -17,9 +17,9 @@ import { AmbientFilm, useAutoplay } from './AmbientFilm'
 import { SmoothScroll } from '@/components/common/SmoothScroll'
 import { Philosophy, RoomTile, CareOverture } from './HomeScenes'
 import scenes from './HomeScenes.module.css'
-import { BabySpaTour, SpaMoment } from './BabySpaTour'
+import { BabySpaTour, SpaMoment, spaMomentCount } from './BabySpaTour'
 import { HeliaTable } from './HeliaTable'
-import { NurseryChapters, NurseryPhoto } from './NurseryTour'
+import { NurseryChapters, NurseryPhoto, nurseryStopCount } from './NurseryTour'
 import { CinematicHero } from './CinematicHero'
 import { LandingPhoto } from './LandingPhoto'
 import { useLandingReveals, useSceneProgress } from './useLandingReveals'
@@ -194,7 +194,7 @@ function Programme({ item, locale, tour }: HomeProps & {
           {item.image ? <Photo src={item.image} sizes="100vw" /> : <NurseryPhoto locale={locale} {...tour} />}
         </motion.div>
       </div>
-      <motion.div className={c.copy} style={reduced ? undefined : { y }}>
+      <motion.div className={c.copy} style={reduced || !item.image ? undefined : { y }}>
         <h3 lang="en">{item.title} <em>Care</em></h3>
         {item.name ? <>
           <h4>{item.name[locale]}</h4>
@@ -210,16 +210,57 @@ function Programme({ item, locale, tour }: HomeProps & {
   )
 }
 
+// CSS removes the sticky range on short screens and for reduced motion.
+function hasTourRange(track: HTMLElement) {
+  const article = track.firstElementChild
+  return article && track.clientHeight > article.clientHeight
+}
+
+function useCareTour(count: number) {
+  const track = useRef<HTMLDivElement>(null)
+  const [index, setIndex] = useState(0)
+
+  useEffect(() => {
+    const target = track.current
+    if (!target) return
+    let last = -1
+    return scroll((_, info) => {
+      if (!hasTourRange(target)) return
+      const step = Math.min(count - 1, Math.floor(info.y.progress * count))
+      if (step !== last) {
+        last = step
+        setIndex(step)
+      }
+    }, { target, offset: ['start start', 'end end'] })
+  }, [count])
+
+  function select(i: number) {
+    setIndex(i)
+    const target = track.current
+    if (!target || index === i || !hasTourRange(target)) return
+    // Keep the next wheel or touch gesture in sync after a direct selection.
+    const { top, height } = target.getBoundingClientRect()
+    const range = height - window.innerHeight
+    if (top <= 0 && -top <= range) {
+      window.scrollTo({ top: window.scrollY + top + range * (i + .5) / count, behavior: 'instant' })
+    }
+  }
+
+  return { track, index, select }
+}
+
 function Care({ locale }: HomeProps) {
-  const [index, select] = useState(0)
-  const tour = { index, select }
-  const [moment, setMoment] = useState(0)
-  const spa = { index: moment, select: setMoment, locale }
+  const { track: nursery, ...tour } = useCareTour(nurseryStopCount)
+  const { track: babySpa, ...spaTour } = useCareTour(spaMomentCount)
+  const spa = { ...spaTour, locale }
+  const mother = useRef<HTMLDivElement>(null)
   const ref = useRef<HTMLDivElement>(null)
   const { reduced, clipPath } = useLandingReveals(ref, 16, 10)
   const scrollYProgress = useSceneProgress(ref, 'start start', 'end end')
-  const spaWipe = useTransform(scrollYProgress, [.14, .38], ['inset(100% 0 0)', 'inset(0% 0 0)'])
-  const wipe = useTransform(scrollYProgress, [.64, .88], ['inset(100% 0 0)', 'inset(0% 0 0)'])
+  const spaArrival = useSceneProgress(babySpa, 'start 72%', 'start 24%')
+  const motherArrival = useSceneProgress(mother, 'start 72%', 'start 24%')
+  const spaWipe = useTransform(spaArrival, [0, 1], ['inset(100% 0 0)', 'inset(0% 0 0)'])
+  const wipe = useTransform(motherArrival, [0, 1], ['inset(100% 0 0)', 'inset(0% 0 0)'])
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15])
   const incoming = useTransform(scrollYProgress, [0, 1], [1.18, 1])
   return (
@@ -240,9 +281,15 @@ function Care({ locale }: HomeProps) {
           </motion.div>
         </div>}
         <div>
-          <Programme item={programmes[0]} locale={locale} tour={tour} />
-          <BabySpaTour {...spa} />
-          <Programme item={programmes[1]} locale={locale} tour={tour} />
+          <div ref={nursery} className={c.tourTrack}>
+            <Programme item={programmes[0]} locale={locale} tour={tour} />
+          </div>
+          <div ref={babySpa} className={c.tourTrack}>
+            <BabySpaTour {...spa} />
+          </div>
+          <div ref={mother}>
+            <Programme item={programmes[1]} locale={locale} tour={tour} />
+          </div>
         </div>
       </motion.div>
     </section>

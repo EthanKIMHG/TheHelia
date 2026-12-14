@@ -3,7 +3,7 @@
 import { useContent } from '@/context/content'
 import { useSceneProgress } from './useLandingReveals'
 import { useSiteMotion } from '@/components/common/SiteMotion'
-import { AnimatePresence, motion, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useTransform } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react'
 import { useCallback, useRef, useState } from 'react'
 
@@ -16,6 +16,8 @@ const scenes = [
   { name: 'lobby', ko: '더헬리아 로비', en: 'The Helia lobby' },
   { name: 'suite', ko: '프레스티지 거실', en: 'Prestige lounge' },
   { name: 'entrance', ko: '더헬리아 입구', en: 'The Helia entrance' },
+  { name: 'corridor', ko: '객실 복도와 유리 난간이 있는 계단', en: 'Suite corridor and glass balustrade', still: true },
+  { name: 'atrium', ko: '베이비 스파 앞에서 바라본 공용 공간', en: 'The atrium by the baby spa', still: true },
 ]
 
 export function CinematicHero({ locale }: { locale: Locale }): React.JSX.Element {
@@ -32,6 +34,7 @@ export function CinematicHero({ locale }: { locale: Locale }): React.JSX.Element
   const advance = () => setIndex(i => i === index ? (i + 1) % scenes.length : i)
   const scene = scenes[index]
   const root = useRef<HTMLDivElement>(null)
+  const visible = useInView(root, { amount: .15 })
   const scrollYProgress = useSceneProgress(root, 'start start', 'end start')
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.09])
   const opacity = useTransform(scrollYProgress, [.06, .58], [1, 0])
@@ -55,11 +58,13 @@ export function CinematicHero({ locale }: { locale: Locale }): React.JSX.Element
               transition={{ duration: duration(.95) }}>
               <picture>
                 <source media={portraitMedia} srcSet={`/film/${scene.name}-portrait.webp`} />
-                {/* Each WebP is the exact opening frame of its corresponding video. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/film/${scene.name}.webp`} alt={scene[locale]} draggable={false} fetchPriority="high" />
+                <img src={`/film/${scene.name}.webp`} alt={scene[locale]} draggable={false} fetchPriority="high"
+                  style={{ objectPosition: scene.name === 'corridor' ? '4% center' : undefined }}
+                  className={scene.still && !reduced ? s.still : undefined}
+                  data-playing={playing && visible} onAnimationEnd={scene.still ? advance : undefined} />
               </picture>
-              {!reduced && <AmbientFilm name={scene.name} play={playing} onEnd={advance} onBlocked={blocked} />}
+              {!scene.still && !reduced && <AmbientFilm name={scene.name} play={playing} onEnd={advance} onBlocked={blocked} />}
             </motion.div>
           </AnimatePresence>
         </motion.div>
@@ -68,7 +73,7 @@ export function CinematicHero({ locale }: { locale: Locale }): React.JSX.Element
           <p>{copy.hero}</p>
         </motion.div>
         <div className={s.controls}>
-          <span aria-live={playing ? 'off' : 'polite'}>0{index + 1} <i /> 03<span className="sr-only">{scene[locale]}</span></span>
+          <span aria-live={playing ? 'off' : 'polite'}>0{index + 1} <i /> {String(scenes.length).padStart(2, '0')}<span className="sr-only">{scene[locale]}</span></span>
           <button onClick={() => move(-1)} aria-label={ko ? '이전 공간' : 'Previous space'}><ArrowLeft /></button>
           <button onClick={() => move(1)} aria-label={ko ? '다음 공간' : 'Next space'}><ArrowRight /></button>
           {!reduced && <button className={s.pause} onClick={() => setPreference(!playing)}

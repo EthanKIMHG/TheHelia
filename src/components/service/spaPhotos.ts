@@ -1,9 +1,8 @@
 const galleries = {
   headSpa: [
-    ["/img/spa/us/headspa-1.webp", "헤드스파 두피 세정", "Scalp rinse at the head spa"],
+    ["/img/spa/us/headspa-2.webp", "테라피스트의 두피 관리", "Scalp care by a therapist"],
     ["/img/retreat/spa/head-basin.webp", "헤드스파 전용 세정대", "Head spa wash basin", "warm"],
     ["/img/retreat/spa/head-entry.webp", "헤드스파 관리실 입구", "Entrance to the head spa", "neutral"],
-    ["/img/spa/us/headspa-2.webp", "테라피스트의 두피 관리", "Scalp care by a therapist"],
   ],
   prenatal: [
     ["/img/retreat/spa/prenatal-therapy.webp", "산전 관리 중 어깨를 편안하게 풀어주는 모습", "Gentle shoulder care during pregnancy"],

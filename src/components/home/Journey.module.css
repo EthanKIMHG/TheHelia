@@ -104,6 +104,11 @@
 .tourPhoto img { object-fit:cover; pointer-events:none }
 .tourPhoto .spaPhoto img { object-position:51% center }
 .stage .wipe { pointer-events:none }
+.tourTrack { position:relative }
+@media(prefers-reduced-motion:no-preference) and (min-height:581px) {
+  .tourTrack { min-height:210svh }
+  .tourTrack .programme { position:sticky; top:0; min-height:100svh }
+}
 .programme[data-nursery] { padding-block:clamp(90px,10svh,140px) 5svh }
 .chapters { margin-top:clamp(26px,4svh,55px); border-top:1px solid var(--line) }
 .chapters>div { border-bottom:1px solid var(--line) }
@@ -112,9 +117,12 @@
 .chapters button svg { margin-left:auto; width:1em; flex:none }
 .chapters button:hover { color:#905c38 }
 .chapters button[aria-disabled=true] { cursor:default }
+.chapter { display:grid; grid-template-rows:1fr; opacity:1 }
+.chapter[aria-hidden=true] { grid-template-rows:0fr; opacity:0 }
+.chapter>div { overflow:hidden }
 .chapters p { font:400 clamp(15px,1.07vw,19px)/1.85 var(--font-sans); padding:0 3% 1.28em 0; letter-spacing:-.02em; min-height:calc(5.55em + 1.28em) }
 @media(prefers-reduced-motion:no-preference) {
-  .chapters p:not([hidden]) { animation:dawn .45s ease-out }
+  .chapter { transition:grid-template-rows .42s ease, opacity .32s ease }
 }
 @media(max-width:960px), (hover:none) and (pointer:coarse), (max-height:580px), (prefers-reduced-motion:reduce) {
   .programme[data-nursery] { padding:0 }
@@ -123,6 +131,14 @@
   .chapters { margin-top:20px }
   .chapters button { gap:.7em }
   .chapters p { min-height:0; padding-right:0 }
+  @media(prefers-reduced-motion:no-preference) and (min-height:581px) {
+    .tourTrack .programme { padding-top:var(--bar-height); justify-content:flex-start }
+    .tourTrack .programme .inlinePhoto { height:clamp(150px,100svh - 520px,48svh); aspect-ratio:auto }
+    .tourTrack .programme .copy { padding-block:clamp(18px,3svh,36px) 20px }
+    .tourTrack .copy h3[lang] { font-size:clamp(40px,6svh,76px) }
+    .tourTrack .chapters button { padding-block:10px }
+    .tourTrack .chapters p { min-height:6.83em }
+  }
 }
 
 @media(max-width:960px), (hover:none) and (pointer:coarse) {
@@ -133,7 +149,7 @@
   .review footer { margin-top:auto }
   .hours button { min-height:44px; color:#fffdf5dc }
   .hours button[aria-pressed=true] { color:white; box-shadow:inset 0 -2px currentColor }
-  .chapters p:not([hidden]),.dayCopy p { animation:mobile-fade .25s ease-out }
+  .dayCopy p { animation:mobile-fade .25s ease-out }
 }
 @media(max-width:760px) {
   .dayFrame { min-height:clamp(540px,78svh,730px); padding-block:120px 76px }
