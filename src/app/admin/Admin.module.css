@@ -8,7 +8,7 @@
   overflow-wrap:anywhere;
   letter-spacing:-.015em;
 }
-.shell svg,.login svg { width:18px; height:18px; stroke-width:1.65; flex-shrink:0 }
+.shell svg:not(:where([data-guide] svg)),.login svg { width:18px; height:18px; stroke-width:1.65; flex-shrink:0 }
 .shell button:disabled,.login button:disabled { opacity:.5; cursor:default }
 .shell button,.login button,.top a,.login a,.done,.breadcrumb {
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
@@ -207,3 +207,8 @@
   .presets button { padding:0 4px; justify-content:center }
   .upload>div>button { margin-left:0 }
 }
+
+.reviewHint,.approval { padding:16px 24px; background:#f5f1ea; color:var(--ink) }
+.approval { display:flex; gap:12px; cursor:pointer; align-items:center }
+.approval input { width:20px; height:20px; flex:none; accent-color:var(--olive) }
+.approval span span { display:block }

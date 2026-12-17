@@ -1,3 +1,4 @@
+import { guideDefaults } from './guide'
 import type { Locale } from '@/components/header/types'
 import { facilities, prestigeMeals, prestigeTransfer, vvipMeals } from './facilities'
 import { FAQ_ITEMS } from '@/components/stories/faq-data'
@@ -112,6 +113,7 @@ function languageDefaults(locale: Locale) {
 
 const { phone, email, instagram } = FOOTER_CONTENT.ko.contact
 export const defaults = {
+  guide: guideDefaults,
   facilities,
   rooms: [['415','515','550','880'], ['490','605','650','1040'], ['715','885','950','1520']],
   spa: [['320','288','267'], ['300','270','243'], ['250','225','198'], ['195','175','158'], ['140','126','']],

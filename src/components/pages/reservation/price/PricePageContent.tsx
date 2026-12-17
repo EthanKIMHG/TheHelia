@@ -326,6 +326,9 @@ function RefundPolicySection({ isKo }: { isKo: boolean }) {
             <h3 className="font-display-serif text-2xl font-normal leading-[1.4] text-foreground">
             {isKo ? "환불 규정" : "Refund Policy"}
             </h3>
+            <p className="mt-2 text-sm text-secondary">
+              {isKo ? "출산 예정일까지 남은 일수를 기준으로 합니다." : "Days are counted back from the baby's due date."}
+            </p>
         </div>
         <div>
           <div className="md:hidden">

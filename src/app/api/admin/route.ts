@@ -2,6 +2,7 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypt
 import { NextRequest, NextResponse } from 'next/server'
 import { publish, readContent, storageReady, withinLoginLimit } from '@/lib/cms/store'
 import { download, filesExist, upload } from '@/lib/cms/media-store'
+import { guideReview } from '@/lib/cms/guide'
 import { validate } from '@/lib/cms/validate'
 
 const password = process.env.HELIA_ADMIN_PASSWORD
@@ -56,6 +57,12 @@ async function handle(req:NextRequest) {
   }
   const message = validate(input?.data)
   if (message || typeof input.version !== 'string') return error(message || '잘못된 버전입니다.',400)
+  if (input.guideReviewed !== true) {
+    const current = await readContent()
+    if (current.version === input.version && guideReview(current.data.guide, input.data.guide).length) {
+      return error('안내 기준과 공개 범위를 검토한 뒤 저장해 주세요.',400)
+    }
+  }
   if (!await filesExist(input.data)) return error('첨부 파일을 찾을 수 없습니다. 다시 선택해 주세요.',400)
   const result = await publish(input.version, input.data)
   return result ? reply(result) : error('다른 창에서 먼저 수정했습니다. 변경 내용을 복사한 후 새로고침해 주세요.',409)

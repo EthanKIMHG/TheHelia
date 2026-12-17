@@ -1,3 +1,4 @@
+import { guideFields, guideSections, guideTitle } from '@/lib/cms/guide'
 import { suiteIds } from '@/lib/cms/facilities'
 import { periods, roomTypes, spaPeriods, spaTypes, topics, destinations, type Content, type Copy, type Notice, newNotice } from '@/lib/cms/content'
 
@@ -83,6 +84,12 @@ export function changes(prev: Content, next: Content) {
         after: describe(item, b),
       })
     }
+  }
+  for (const id of guideSections) {
+    const before = guideFields(prev.guide, id)
+    guideFields(next.guide, id).forEach((field, i) => {
+      add('이용·시설 안내 · ' + guideTitle(prev.guide, id) + ' · ' + field.label, before[i].value, field.value)
+    })
   }
   return rows
 }
