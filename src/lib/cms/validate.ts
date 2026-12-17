@@ -1,3 +1,4 @@
+import { validateGuide } from './guide'
 import { fileId, imageId } from './attachments'
 import { suiteIds } from './facilities'
 import { defaults, topics, destinations, type Content } from './content'
@@ -30,6 +31,8 @@ export const validHours = (s:string) => {
 }
 export function validate(data: Content, preview=false): string {
   if (!hasShape(data, defaults)) return '입력 형식이나 항목 수를 확인해 주세요. 항목당 최대 4,000자입니다.'
+  const guideIssue = validateGuide(data.guide)
+  if (guideIssue) return guideIssue
   const price = (v: string) => /^[1-9]\d{0,4}$/.test(v)
   if (!data.rooms.flat().every(price) || data.spa.some(row => row.some((v,i) => !(i === 2 && !v) && !price(v))))
     return '요금은 만원 단위로 1부터 99999까지 숫자만 입력해 주세요.'

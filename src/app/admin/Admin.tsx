@@ -1,12 +1,14 @@
 'use client'
 
 import { HeliaLogo } from '@/components/common/HeliaLogo'
-import { ArrowUpRight, Banknote, BedDouble, Bell, Check, ChevronRight, CircleHelp, FilePenLine, Gift, LogOut, MapPin, Phone, RotateCcw, Send, X } from 'lucide-react'
+import { ArrowUpRight, Banknote, BedDouble, BookOpen, Bell, Check, ChevronRight, CircleHelp, FilePenLine, Gift, LogOut, MapPin, Phone, RotateCcw, Send, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { Locale } from '@/components/header/types'
 import type { Content, Snapshot } from '@/lib/cms/content'
 import type { SuiteId } from '@/lib/cms/facilities'
+import { guideReview } from '@/lib/cms/guide'
 import { validate } from '@/lib/cms/validate'
+import { GuideEditor } from './GuideEditor'
 import { changes } from './fields'
 import { Popup, Questions, Rates, RoomEditor, TextEditor } from './Editors'
 import s from './Admin.module.css'
@@ -19,6 +21,7 @@ const pages = [
   { id:'copy', label:'홈 및 예약 문구', icon:FilePenLine, hint:'첫 화면 소개와 상담 예약 전 안내 문구를 관리합니다.', path:'' },
   { id:'room', label:'객실 편집', icon:BedDouble, hint:'객실 사진 아래에 표시되는 네 개의 제목과 목록을 수정합니다. 항목마다 줄을 바꿔 주세요.', path:'/room-suites/' },
   { id:'faq', label:'자주 묻는 질문', icon:CircleHelp, hint:'언어별로 주제명과 각 주제의 질문, 답변을 수정합니다.', path:'/stories/faq' },
+  { id:'guide', label:'이용·시설 안내', icon:BookOpen, hint:'모바일 화면에서 항목을 선택하고 연필 버튼으로 수정하세요. 저장하면 QR 안내 페이지에 반영됩니다.', path:'/guide' },
   { id:'notice', label:'공지 팝업', icon:Bell, hint:'언어별로 홈에 표시할 팝업과 게시 순서를 설정합니다.', path:'' },
 ]
 const brand = <HeliaLogo variant="wordmark" className={s.brand} label="The Helia" />
@@ -58,9 +61,11 @@ export function Admin() {
   const [success,setSuccess] = useState(false)
   const review = useRef<HTMLDialogElement>(null)
   const diff = saved && draft ? changes(saved.data,draft) : []
+  const checks = saved && draft ? guideReview(saved.data.guide, draft.guide) : []
+  const [approved, setApproved] = useState(false)
   const dirty = diff.length > 0
   const issue = draft && dirty ? validate(draft,true) : ''
-  const url = '/'+locale+page.path+(page.id==='room' ? suite+'#glance' : '')
+  const url = page.id === 'guide' ? '/guide' : '/'+locale+page.path+(page.id==='room' ? suite+'#glance' : '')
 
   const previews = useRef<string[]>([])
   useEffect(()=>{
@@ -90,7 +95,7 @@ export function Admin() {
     setBusy(true)
     setMessage('')
     try {
-      if (method==='PUT' && saved && draft) body = {version:saved.version, data:await uploadMedia(draft)}
+      if (method==='PUT' && saved && draft) body = {version:saved.version, data:await uploadMedia(draft), guideReviewed:checks.length > 0 && approved}
       const value = await request(method,body)
       if (method==='DELETE') {
         setDraft(undefined)
@@ -160,11 +165,12 @@ export function Admin() {
       <main className={s.main}>
         <div className={s.heading}>
           <div><h1>{page.label}</h1><p>{page.hint}</p></div>
-          <div className={s.languages}>{(['ko','en'] as const).map(l=>
-            <button key={l} aria-pressed={l===locale} onClick={()=>setLocale(l)}>{l==='ko'?'한국어':'English'}</button>)}</div>
+          {page.id !== 'guide' && <div className={s.languages}>{(['ko','en'] as const).map(l=>
+            <button key={l} aria-pressed={l===locale} onClick={()=>setLocale(l)}>{l==='ko'?'한국어':'English'}</button>)}</div>}
         </div>
         <div className={s.workspace}>
-          {page.id==='room' ? <RoomEditor {...props} suite={suite} setSuite={setSuite}/> :
+          {page.id==='guide' ? <GuideEditor guide={draft.guide} saved={saved.data.guide} onChange={guide => update({ guide })}/> :
+            page.id==='room' ? <RoomEditor {...props} suite={suite} setSuite={setSuite}/> :
             page.id==='rates' ? <Rates {...props}/> : page.id==='notice' ? <Popup key={locale} {...props}/> :
             page.id==='faq' ? <Questions {...props} key={locale}/> : <TextEditor page={page.id} {...props}/>}
         </div>
@@ -177,8 +183,8 @@ export function Admin() {
           <button className={s.secondary} disabled={!dirty || busy} onClick={()=>{
             if(confirm('모든 메뉴의 변경 내용을 마지막 반영 상태로 되돌릴까요?')) {setDraft(saved.data); setMessage('')}
           }}><RotateCcw/>되돌리기</button>
-          <button className={s.primary} disabled={!dirty || !!issue || busy} onClick={()=>review.current?.showModal()}>
-            <Check/>변경 검토</button>
+          <button className={s.primary} disabled={!dirty || !!issue || busy} onClick={()=>{setApproved(false); review.current?.showModal()}}>
+            <Check/>{page.id === 'guide' ? '변경 검토 및 저장' : '변경 검토'}</button>
         </div>
       </main>
     </div>
@@ -186,14 +192,19 @@ export function Admin() {
       <div className={s.panelTitle}><h2 id="review-title">변경 내용 확인 · {diff.length}건</h2>
         <button disabled={busy} aria-label="닫기" onClick={()=>review.current?.close()}><X/></button></div>
       <div className={s.compare}>
+        {saved.data.guide !== draft.guide && <p className={s.reviewHint}>모든 메뉴의 변경 사항이 함께 저장되며 사이트에 바로 반영됩니다.</p>}
         {diff.map(({label,before,after},i)=><div key={i}>
           <b>{label}</b><div><p><small>기존</small>{before || '—'}</p><p><small>변경</small>{after || '—'}</p></div>
         </div>)}
       </div>
+      {!!checks.length && <label className={s.approval}>
+        <input type="checkbox" checked={approved} onChange={e=>setApproved(e.target.checked)}/>
+        <span>{checks.map((check,i)=><span key={i}>{check}</span>)}</span>
+      </label>}
       <div className={s.actions}>
         <button className={s.secondary} disabled={busy} onClick={()=>review.current?.close()}>계속 수정</button>
-        <button className={s.primary} disabled={busy} onClick={()=>submit('PUT')}>
-          <Send/>{busy ? '반영 중…' : '사이트에 반영'}</button>
+        <button className={s.primary} disabled={busy || (!!checks.length && !approved)} onClick={()=>submit('PUT')}>
+          <Send/>{busy ? '반영 중…' : saved.data.guide !== draft.guide ? '저장하고 사이트에 반영' : '사이트에 반영'}</button>
       </div>
     </dialog>
   </div>

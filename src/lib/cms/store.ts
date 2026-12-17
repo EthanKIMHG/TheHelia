@@ -58,6 +58,7 @@ export async function readContent(timeout?: number): Promise<Snapshot> {
       delete copy.notice
     }
   }
+  if (!Object.hasOwn(result.data, 'guide')) result.data.guide = defaults.guide
   const legacy = !Object.hasOwn(result.data, 'facilities')
   if (legacy) result.data.facilities = defaults.facilities
   if (typeof result.version !== 'string' || validate(result.data)) throw new Error('Invalid site content')
@@ -78,7 +79,7 @@ export async function readContent(timeout?: number): Promise<Snapshot> {
 const contentTag = key + ':' + createHash('sha256').update(endpoint ?? '').digest('hex').slice(0, 16)
 const visitorSnapshot = unstable_cache(
   async () => (await readContent(1800)).data,
-  [contentTag, 'faq-titles-v4'],
+  [contentTag, 'guide-v1'],
   { tags: [contentTag], revalidate: 300 },
 )
 
@@ -97,6 +98,10 @@ const visitorData = cache(async () => {
 // Both the layout and room page share one read. Only send the selected room's details.
 export async function roomFacilities(locale: Locale, suite: SuiteId) {
   return (await visitorData()).facilities[locale][suite]
+}
+
+export async function guideContent() {
+  return (await visitorData()).guide
 }
 
 export const siteContent = cache(async (locale: Locale) => publicContent(await visitorData(), locale))

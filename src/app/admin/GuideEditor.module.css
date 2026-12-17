@@ -1,0 +1,89 @@
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 30px);
+  align-items: start;
+}
+.panel, .modal {
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #49321d08;
+  overflow: hidden;
+}
+.panel { scroll-margin-block: 18px 96px }
+.panel:last-of-type { position: sticky; top: 1rem }
+.bar, .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  min-height: 72px;
+}
+.bar h2, .live h3 { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 600 }
+.bar h2 svg, .live svg { color: #856848 }
+.bar span, .note, .inputs p, .footer p { color: #675d50; font-size: 14px }
+.editor .bar button, .editor .footer button, .editor .note button { min-height: 44px }
+.editor .home, .editor .detail {
+  font-size: 16px;
+  color: var(--foreground);
+  padding: 0;
+  margin: 0;
+  max-width: none;
+}
+.editor .home {
+  padding: 1.35rem 1.1rem;
+  background: radial-gradient(ellipse at top right, #e9dfcf, transparent 58%), var(--background);
+  max-height: max(510px, 70dvh);
+  overflow: auto;
+}
+.home [aria-current] { outline: 2px solid #88663f; outline-offset: 2px }
+.editor .detail > div {
+  position: static;
+  width: 100%;
+  max-height: max(370px, 57dvh);
+  border-radius: 0;
+}
+.editor .detail header { padding-top: 20px; padding-bottom: 8px }
+.editor .detail h2 { font-size: 1.35rem }
+.note { display: grid; gap: 12px; padding: 18px 20px; border-top: 1px solid var(--line) }
+.editor .toggle, .editor .back { display: none }
+.modal { width: min(980px, 96vw); max-width: none; max-height: none; margin: auto; padding: 0 }
+.modal::backdrop { background: #1f1c17a1 }
+.form { display: flex; flex-direction: column; max-height: 92dvh }
+.columns { display: grid; grid-template-columns: 43% 57%; min-height: 0 }
+.live, .inputs { min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px }
+.live { background: #f0ebe2; border-right: 1px solid var(--line) }
+.live h3 { font-size: 15px; margin-bottom: 14px }
+.modal .detail > div { border-radius: 16px; max-height: none }
+.inputs { display: flex; flex-direction: column; gap: 20px }
+.inputs label { flex: none }
+.inputs p { border-left: 3px solid #a38c70; padding-left: 12px }
+.inputs label small { color: #765632 }
+.inputs label span small { margin-left: 10px }
+.footer { justify-content: flex-end; border-bottom: 0; border-top: 1px solid var(--line) }
+.footer p { margin-right: auto }
+.footer p[class] { color: #942d20 }
+@media (max-width: 1050px) {
+  .editor { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+  .bar { padding: 12px; flex-wrap: wrap }
+}
+@media (max-width: 760px) {
+  .editor, .columns { grid-template-columns: minmax(0, 1fr) }
+  .editor .toggle, .editor .back { display: inline-flex; color: #6a5137 }
+  .editor .home, .panel .detail > div { max-height: none }
+  .editor .home { padding-inline: .75rem }
+  .panel:last-of-type { position: static }
+  .columns[data-preview=false] .live, .columns[data-preview=true] .inputs { display: none }
+  .modal { width: 100%; margin-bottom: 0; border-radius: 20px 20px 0 0 }
+  .form { height: 94dvh; max-height: 94dvh }
+  .columns { flex: 1; grid-template-rows: minmax(0, 1fr) }
+  .live, .inputs { padding: 16px }
+  .footer { flex-wrap: wrap; gap: 8px; padding: 12px 14px max(env(safe-area-inset-bottom),14px) }
+  .footer p { width: 100% }
+  .footer button { padding: 0 12px }
+}
+.caption { margin: 0 0 14px; font: 400 1.6rem/1.4 var(--font-korean) }
