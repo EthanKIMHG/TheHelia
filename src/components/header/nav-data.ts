@@ -269,11 +269,11 @@ export const NAV_ITEMS: NavItemDefinition[] = [
         href: "/service/dining",
         label: { ko: "식단 사진", en: "Dining" },
         description: {
-          ko: "더헬리아에서 실제로 준비한 한식, 특식과 간식을 사진으로 만나보세요.",
-          en: "Explore the Korean meals, special plates and snacks served at The Helia.",
+          ko: "한식부터 특식과 간식까지 더헬리아의 식단 예시를 살펴보세요.",
+          en: "Browse sample Korean meals, special plates and snacks at The Helia.",
         },
         previewImage: {
-          src: "/img/retreat/table/special.webp",
+          src: "/img/retreat/table/selected/special.webp",
           alt: { ko: "더헬리아의 특식 한 상", en: "A special plate at The Helia" },
         },
       },

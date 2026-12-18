@@ -5,9 +5,9 @@ const galleries = {
     ["/img/retreat/spa/head-entry.webp", "헤드스파 관리실 입구", "Entrance to the head spa", "neutral"],
   ],
   prenatal: [
-    ["/img/retreat/spa/prenatal-room-therapy.webp", "산전 관리실에서 어깨 관리를 받는 산모", "Gentle shoulder care in the prenatal treatment room"],
     ["/img/retreat/spa/prenatal.webp", "산전 관리실 전경", "Prenatal treatment room", "neutral"],
     ["/img/retreat/spa/linens.webp", "산전 관리를 위해 준비한 베드", "Bed prepared for prenatal care", "warm"],
+    ["/img/retreat/spa/prenatal-room-therapy.webp", "산전 관리실에서 어깨 관리를 받는 산모", "Gentle shoulder care in the prenatal treatment room"],
   ],
   postpartum: [
     ["/img/retreat/spa/shoulder.webp", "타월 위로 어깨를 관리하는 모습", "Shoulder care over a towel"],

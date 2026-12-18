@@ -46,7 +46,7 @@ export function AboutPageShowcase({ locale }: { locale: Locale }) {
   ]
   const day = [
     {
-      label: 'Morning', image: '/img/retreat/table/wraps.webp',
+      label: 'Morning', image: '/img/retreat/table/selected/fish.webp',
       heading: ko ? '아침 식사와 모자동실' : 'Breakfast and time together',
       text: ko ? '아침을 먹고 아기를 객실로 맞이해요. 수유와 유축 사이에는 오전 간식이 준비됩니다.' :
         'After breakfast, spend time with your baby in your suite. A morning snack arrives between feeds.',

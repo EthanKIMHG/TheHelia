@@ -128,7 +128,7 @@ const details = [
   { src: 'hand', shape: 'oval', x: 16, y: -66, tilt: 6, delay: -.12 },
   { src: 'room/prestige_stoke_babychair1', shape: 'arch', x: -56, y: 39, tilt: -4, delay: -.08 },
   { src: 'spa/prenatal-room-therapy', shape: 'wide', x: 59, y: -32, tilt: 5, delay: -.04 },
-  { src: 'table/special', shape: 'round', x: 9, y: 64, tilt: -6, delay: 0 },
+  { src: 'table/selected/special', shape: 'round', x: 9, y: 64, tilt: -6, delay: 0 },
   { src: 'infant/watch', shape: 'arch', focus: '75% center', x: -58, y: -18, tilt: 4, delay: .06 },
   { src: 'babyspa/spa-front', shape: 'wide', x: 60, y: 21, tilt: -4, delay: .11 },
   { src: 'room/amenity/ameniti_moltonbrown2', shape: 'round', x: -15, y: -65, tilt: -5, delay: .16 },
