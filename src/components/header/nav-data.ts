@@ -1,4 +1,5 @@
 
+import { vvipBedroom } from "@/lib/cms/facilities";
 import { Locale, NavItem, NavItemDefinition, SubNavItemDefinition } from "./types";
 
 export const NAV_ITEMS: NavItemDefinition[] = [
@@ -117,7 +118,7 @@ export const NAV_ITEMS: NavItemDefinition[] = [
           ko: "맞춤 케어가 담긴 VVIP 플로어를 경험해 보세요.",
         },
         previewImage: {
-          src: "/img/retreat/room/vvip_livingroom2.webp",
+          src: vvipBedroom,
           alt: {
             en: "VVIP suite bedroom",
             ko: "VVIP 스위트 침실",

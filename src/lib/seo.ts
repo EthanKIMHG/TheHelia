@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { getSubPageContent } from '@/components/header/nav-data'
 import type { Locale } from '@/components/header/types'
+import { vvipBedroom } from '@/lib/cms/facilities'
 import { SITE_IMAGE_URL } from '@/lib/site'
 
 export type LocalePageProps = {
@@ -68,7 +69,7 @@ const PAGE_IMAGE_OVERRIDES: Partial<Record<string, RouteImageOverride>> = {
     },
   },
   '/room-suites/vvip': {
-    src: '/img/retreat/room/vvip_livingroom2.webp',
+    src: vvipBedroom,
     alt: {
       ko: '더헬리아 VVIP 스위트 객실 전경',
       en: 'VVIP suite overview at The Helia',

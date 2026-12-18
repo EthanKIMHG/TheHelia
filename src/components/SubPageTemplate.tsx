@@ -28,7 +28,7 @@ const pages: Record<string, Detail> = {
     en: 'A quiet room overlooking the city with an adjustable queen bed and a massage chair.',
   },
   '/room-suites/vvip': {
-    title: ['VVIP', 'Suite'], facts: '34 m²',
+    title: ['VVIP', 'Suite'], facts: '33 m²', focus: '65% 70%',
     ko: '넓은 창으로 들어오는 햇살을 느끼며 템퍼 킹 모션베드에서 쉬어 가세요.',
     en: 'A light-filled room with wide windows and a king-size adjustable Tempur bed.',
   },
@@ -102,7 +102,7 @@ export function SubPageTemplate({ path, localeOverride: locale, heroImageSrc, he
   const visit = path === '/reservation'
   const about = path === '/the-helia/about'
   const cover = detail.photo ?? heroImageSrc ?? primary.imageSrc
-  const precompressedCover = ['/service/infant-room', '/service/helia-spa', '/service/moms-class'].includes(path) && cover.endsWith('.webp')
+  const precompressedCover = ['/room-suites/vvip', '/service/infant-room', '/service/helia-spa', '/service/moms-class'].includes(path) && cover.endsWith('.webp')
   const variant = compact ? 'compact' : visit ? 'visit' : group.length || about ? 'panorama' : 'spread'
   const category = suite ? 'Rooms & Suites' : group.length ? 'Mother & Baby' :
     path.includes('/stories/') ? 'Stories' : path === '/the-helia/about' ? 'Our Philosophy' : 'Visit The Helia'

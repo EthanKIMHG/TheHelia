@@ -40,7 +40,6 @@ const photograph: Variants = {
 type Group = 'menu-rooms' | 'menu-care'
 const roomViews: Record<string, string> = {
   vip: '/img/retreat/room/vip_livingroom2.webp',
-  vvip: '/img/retreat/room/vvip_window.webp',
   prestige: '/img/retreat/room/prestige_livingroom1.webp',
 }
 
@@ -63,7 +62,7 @@ function GalleryLayer({ group, entries, locale, base, active, onShown }: {
       transition={{ duration: reduced ? 0 : .46, ease }}
       onAnimationComplete={() => { if (ready && !base && active) onShown() }}>
       {entries.map((page, index) => {
-        const photo = group === 'menu-rooms' ? roomViews[page.id]
+        const photo = group === 'menu-rooms' ? roomViews[page.id] ?? page.previewImage?.src
           : page.id === 'prestige' ? '/img/retreat/room/prestige_livingroom3.webp'
           : page.previewImage?.src
         if (!photo) return null
