@@ -56,7 +56,7 @@ export function Rates({ data, update, locale }: EditProps) {
           </label>)}
         </div>)}
       </div>
-      <div className={s.footnote}>{room ? '2주 요금은 가격 페이지 상단의 객실 카드에도 표시됩니다.' : '산전 예약을 받지 않는 코스는 해당 칸을 비워 두세요.'}</div>
+      <div className={s.footnote}>{room ? '2주 요금은 가격 페이지 상단의 객실 카드에도 표시됩니다.' : '가격 페이지의 정상가에는 패키지 열 금액이 표시됩니다. 산전 예약을 받지 않는 코스는 해당 칸을 비워 두세요.'}</div>
     </section>
     {!room && <Panel title="할인율 안내" note="금액 변경 시 할인 문구도 확인해 주세요.">
       <div className={s.pair}>{(['packageLabel','preLabel'] as const).map(key=>

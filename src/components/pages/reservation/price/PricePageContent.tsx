@@ -123,8 +123,8 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
   }).reverse()
 
   const spaHeaders = isKo
-    ? ["구분", "Package 할인가", "산전 예약 할인가"]
-    : ["Course", "Package Discount", "Pre-booking Discount"];
+    ? ["구분", "정상가", "산전 예약 할인가"]
+    : ["Course", "Regular Price", "Discounted Price for Prenatal Bookings"];
 
   const spaRate = (value: string, label: string) => {
     if (!value) return "-";
@@ -154,15 +154,10 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
         { key: "w3", label: "3 Weeks" },
       ];
 
-  const spaMobileFields = isKo
-    ? [
-        { key: "pkg", label: "Package" },
-        { key: "pre", label: "산전 예약가" },
-      ]
-    : [
-        { key: "pkg", label: "Package" },
-        { key: "pre", label: "Pre-booking" },
-      ];
+  const spaMobileFields = [
+    { key: "pkg", label: spaHeaders[1] },
+    { key: "pre", label: isKo ? "산전 예약가" : "Prenatal Booking" },
+  ] as const;
 
   return (
     <div className="space-y-16">
@@ -230,22 +225,22 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
         <section>
           <div className="mb-8 border-t border-border pt-6">
             <h3 className="font-display-serif text-2xl font-normal leading-[1.4] text-foreground">
-              {isKo ? "스파 요금 상세" : "Spa Rates Detail"}
+              {isKo ? "스파 요금 상세" : "Spa Rates"}
             </h3>
           </div>
           <div>
             <div className="md:hidden space-y-4">
               {spaRows.map((row) => (
                 <GlassCard as="article" key={row.type} radius="card" className="p-4">
-                  <h4 className="mb-3 border-b border-border pb-3 font-display-serif text-lg font-normal text-foreground">{row.type}</h4>
-                  <dl>
+                  <h4 className="border-b border-border pb-3 font-display-serif text-lg font-normal text-foreground">{row.type}</h4>
+                  <dl className="divide-y divide-border">
                     {spaMobileFields.map((field) => {
-                      const value = row[field.key as keyof typeof row];
+                      const value = row[field.key];
                       const isPreBooking = field.key === "pre";
                       return (
-                        <div key={`${row.type}-${field.key}`} className="flex items-center justify-between gap-3 border-b border-border py-2.5">
-                          <dt className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{field.label}</dt>
-                          <dd className={`text-right text-[15px] leading-snug tabular-nums ${isPreBooking ? "font-display-serif text-foreground" : "text-foreground/80"}`}>
+                        <div key={`${row.type}-${field.key}`} className="flex items-center justify-between gap-3 pt-3 pb-3 last:pb-0">
+                          <dt className="shrink-0 font-sans text-xs font-semibold text-primary">{field.label}</dt>
+                          <dd className={`min-w-0 text-right font-display-serif text-base leading-snug tabular-nums [overflow-wrap:anywhere] ${isPreBooking ? "text-foreground" : "text-foreground/80"}`}>
                             {value}
                           </dd>
                         </div>
@@ -257,20 +252,20 @@ function DetailRatesSection({ isKo }: { isKo: boolean }) {
             </div>
 
             <div className="hidden md:block overflow-x-auto border-y border-border">
-              <table className="w-full min-w-[600px] text-sm md:text-base border-collapse">
+              <table className="w-full table-fixed border-collapse text-center font-display-serif text-lg tabular-nums">
                 <thead>
                   <tr className="border-b border-border">
-                    {spaHeaders.map((h, i) => (
-                      <th key={i} className="px-6 py-4 font-sans text-[10px] tracking-[0.24em] uppercase font-semibold text-primary text-center first:text-left">{h}</th>
+                    {spaHeaders.map(h => (
+                      <th key={h} scope="col" className="px-3 py-4 font-sans text-xs font-semibold tracking-[0.08em] text-primary">{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border">
+                <tbody className="divide-y divide-border [&_td]:px-3 [&_td]:py-5 [&_td]:[overflow-wrap:anywhere]">
                   {spaRows.map((row) => (
                     <tr key={row.type}>
-                      <td className="px-6 py-6 font-display-serif text-lg font-normal text-foreground">{row.type}</td>
-                      <td className="px-6 py-6 text-center tabular-nums text-foreground/80">{row.pkg}</td>
-                      <td className="px-6 py-6 text-center font-display-serif text-lg tabular-nums text-foreground">{row.pre}</td>
+                      <th scope="row" className="px-3 py-5 font-normal text-foreground">{row.type}</th>
+                      <td className="text-foreground/80">{row.pkg}</td>
+                      <td className="text-foreground">{row.pre}</td>
                     </tr>
                   ))}
                 </tbody>

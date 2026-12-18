@@ -6,7 +6,7 @@ import { cache } from 'react'
 import { revalidateTag, unstable_cache } from 'next/cache'
 import { connection } from 'next/server'
 import { defaults, newNotice, publicContent, roomTypes, type Copy, type Content, type Notice, type Snapshot } from './content'
-import { vvipMeals, type SuiteId } from './facilities'
+import { vvipMeals, vvipSize, type SuiteId } from './facilities'
 import { upgradeRoomContent } from './upgrade-room-content'
 import { validate } from './validate'
 import type { Locale } from '@/components/header/types'
@@ -39,7 +39,7 @@ export async function readContent(timeout?: number): Promise<Snapshot> {
     throw error
   })
   if (raw === null) return empty
-  const result: Snapshot = JSON.parse(raw)
+  const result: Snapshot & { revision?: number } = JSON.parse(raw)
   // Upgrade records saved before scheduling and notice attachments were introduced.
   if (result.data?.contact && !Object.hasOwn(result.data.contact,'lunch')) {
     result.data.contact.lunch = ''
@@ -72,6 +72,20 @@ export async function readContent(timeout?: number): Promise<Snapshot> {
       .map(line => line.trim() === previousMeal[lang] ? vvipMeals[lang] : line)
       .join('\n')
   }
+  // Only upgrade older snapshots. A later admin edit may intentionally restore these hours.
+  if (!result.revision) {
+    const { contact, facilities } = result.data
+    const oldDefaults = contact.phoneWeekday === '09:00 - 18:00' && contact.phoneWeekend === '10:00 - 16:00'
+    for (const field of ['phoneWeekday', 'phoneWeekend'] as const) {
+      if (oldDefaults || contact[field] === '10:00 - 19:00') contact[field] = defaults.contact[field]
+    }
+    for (const lang of ['ko', 'en'] as const) {
+      const oldSize = lang === 'ko' ? '10.5평형 원룸 구조 (34㎡)' : '10.5 Pyeong Studio (34㎡)'
+      for (const group of facilities[lang].vvip) {
+        group.items = group.items.split('\n').map(line => line.trim() === oldSize ? vvipSize[lang] : line).join('\n')
+      }
+    }
+  }
   return result
 }
 
@@ -79,7 +93,7 @@ export async function readContent(timeout?: number): Promise<Snapshot> {
 const contentTag = key + ':' + createHash('sha256').update(endpoint ?? '').digest('hex').slice(0, 16)
 const visitorSnapshot = unstable_cache(
   async () => (await readContent(1800)).data,
-  [contentTag, 'guide-v1'],
+  [contentTag, 'guide-v1-rooms-phone-v2'],
   { tags: [contentTag], revalidate: 300 },
 )
 
@@ -109,7 +123,7 @@ export const siteContent = cache(async (locale: Locale) => publicContent(await v
 // Compare and write in one operation so a stale editor cannot overwrite a newer publication.
 export async function publish(version: string, data: Content) {
   const next = { version: new Date().toISOString(), data }
-  const raw = JSON.stringify(next)
+  const raw = JSON.stringify({ ...next, revision: 2 })
   if (remote) {
     const result = await redis(['EVAL', `
       local old = redis.call("GET",KEYS[1])

@@ -35,7 +35,7 @@ const rooms = [
     en: 'A city view, a La Cloud adjustable queen bed and a massage chair.',
   },
   {
-    name: 'VVIP', src: '/img/retreat/room/vvip_livingroom2.webp', area: 34,
+    name: 'VVIP', src: '/img/retreat/room/vvip_livingroom2.webp', area: 33,
     ko: '넓은 창 너머로 탁 트인 풍경을 바라보며 템퍼 킹 모션베드에서 쉬어 가세요.',
     en: 'Wide windows frame the open view from your adjustable Tempur king bed.',
   },

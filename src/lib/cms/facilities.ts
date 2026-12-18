@@ -4,6 +4,9 @@ export const suiteIds = ['vip', 'vvip', 'prestige'] as const
 export type SuiteId = typeof suiteIds[number]
 export type FacilityGroup = { title: string, items: string }
 
+export const vvipBedroom = '/img/retreat/room/vvip-bedroom.webp'
+export const vvipSize = { ko: '10평형 원룸 구조 (33㎡)', en: '10 Pyeong Studio (33㎡)' }
+
 export const vvipMeals = {
   ko: '보호자 식사 총 2회 (입실 당일 점심 포함)',
   en: '2 partner meals, including lunch on check-in day',
@@ -53,7 +56,7 @@ export const facilities: Record<Locale, Record<SuiteId, FacilityGroup[]>> = {
     ],
     vvip: [
       group('객실 구성',
-        '10.5평형 원룸 구조 (34㎡)',
+        vvipSize.ko,
         '이중 통유리 창문 (필드뷰)',
         '템퍼 모션베드 킹(K)',
         '바디프랜드 안마의자',
@@ -136,7 +139,7 @@ export const facilities: Record<Locale, Record<SuiteId, FacilityGroup[]>> = {
     ],
     vvip: [
       group('Room features',
-        '10.5 Pyeong Studio (34㎡)',
+        vvipSize.en,
         'Double-glazed Windows (Field View)',
         'Tempur Motion Bed K',
         'Bodyfriend Massage Chair',

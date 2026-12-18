@@ -1,6 +1,6 @@
 import { guideDefaults } from './guide'
 import type { Locale } from '@/components/header/types'
-import { facilities, prestigeMeals, prestigeTransfer, vvipMeals } from './facilities'
+import { facilities, prestigeMeals, prestigeTransfer, vvipBedroom, vvipMeals } from './facilities'
 import { FAQ_ITEMS } from '@/components/stories/faq-data'
 import { FOOTER_CONTENT } from '@/components/footer/footer-data'
 
@@ -12,7 +12,7 @@ export const topics = [
 ]
 export const roomTypes = ['VIP', 'VVIP', 'PRESTIGE'] as const
 export const spaTypes = ['PRESTIGE', 'VIP', 'A', 'B', 'C'] as const
-export const roomImages = ['/img/headerpreview/vip.webp', '/img/retreat/room/vvip_livingroom2.webp', '/img/retreat/room/prestige_livingroom3.webp']
+export const roomImages = ['/img/headerpreview/vip.webp', vvipBedroom, '/img/retreat/room/prestige_livingroom3.webp']
 export const periods = ['1주', '9박 10일', '2주', '3주']
 export const spaPeriods = ['정상가', '패키지', '산전 예약']
 export const destinations = {
@@ -119,7 +119,7 @@ export const defaults = {
   spa: [['320','288','267'], ['300','270','243'], ['250','225','198'], ['195','175','158'], ['140','126','']],
   contact: {
     phone, email, instagram, kakao: 'THEHELIA', booking: 'https://booking.naver.com/booking/6/bizes/1021790',
-    lunch: '12:00 - 13:00', weekday: '10:00 - 19:00', weekend: '10:00 - 19:00', phoneWeekday: '09:00 - 18:00', phoneWeekend: '10:00 - 16:00',
+    lunch: '12:00 - 13:00', weekday: '10:00 - 19:00', weekend: '10:00 - 19:00', phoneWeekday: '10:00 - 18:00', phoneWeekend: '10:00 - 18:00',
     ...originalMap,
   },
   ko: languageDefaults('ko'), en: languageDefaults('en'),

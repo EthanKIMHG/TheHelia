@@ -3,7 +3,7 @@
 import { BedUpgradeNoticeModal } from '@/components/common/BedUpgradeNoticeModal'
 import type { Locale } from '@/components/header/types'
 import { lines } from '@/lib/cms/content'
-import type { FacilityGroup, SuiteId } from '@/lib/cms/facilities'
+import { vvipBedroom, type FacilityGroup, type SuiteId } from '@/lib/cms/facilities'
 import { ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import { useState } from 'react'
@@ -22,7 +22,7 @@ function PhotoSet({ images, ko, compact = false }: { images: Photo[]; ko: boolea
         if (Math.abs(x) > Math.max(55, Math.abs(y))) move(x < 0 ? 1 : -1)
       }}>
         <Image src={current.src} alt={current.alt} draggable={false} fill quality={90}
-          style={current.contain ? { objectFit: 'contain' } : undefined}
+          style={current.contain ? { objectFit: 'contain' } : current.src === vvipBedroom ? { objectPosition: 'center 70%' } : undefined}
           sizes={compact ? '(max-width: 860px) 88vw, 42vw' : '(max-width: 1644px) 88vw, 1440px'} />
       </motion.div>
       <figcaption>
@@ -165,13 +165,13 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
   vvip: {
     ko: {
       highlights: [
-          { title: "객실 크기", value: "10.5평 / 34㎡", note: "원룸형 · 필드뷰" },
+          { title: "객실 크기", value: "10평 / 33㎡", note: "원룸형 · 필드뷰" },
           { title: "베드", value: "템퍼 모션베드 K", note: "킹 사이즈" },
           { title: "신생아 케어", value: "3.5 : 1", note: "전문 케어팀 상주" },
         ],
       carousel: [
         { src: "/img/retreat/room/vvip2.webp", alt: "VVIP 입구" },
-        { src: "/img/retreat/room/vvip_livingroom2.webp", alt: "VVIP 침실" },
+        { src: vvipBedroom, alt: "VVIP 침실" },
         { src: "/img/retreat/room/vvip_sagepole_babybed.webp", alt: "VVIP 세이지폴 아기 침대" },
         { src: "/img/retreat/room/vvip_window.webp", alt: "VVIP 창가 안마의자" },
         { src: "/img/retreat/room/prestige_medela_symphony.webp", alt: "VVIP 메델라 심포니 유축기" },
@@ -182,13 +182,13 @@ const SUITE_CONTENT: Record<SuiteId, Record<Locale, {
     },
     en: {
       highlights: [
-            { title: "Size", value: "10.5 pyeong / 34㎡", note: "Studio, Field View" },
+            { title: "Size", value: "10 pyeong / 33㎡", note: "Studio, Field View" },
             { title: "Bed", value: "Tempur Motion Bed K", note: "King Size" },
             { title: "Care", value: "3.5 : 1 Ratio", note: "Professional Team" },
          ],
       carousel: [
         { src: "/img/retreat/room/vvip2.webp", alt: "VVIP Entrance" },
-        { src: "/img/retreat/room/vvip_livingroom2.webp", alt: "VVIP Bedroom" },
+        { src: vvipBedroom, alt: "VVIP Bedroom" },
         { src: "/img/retreat/room/vvip_sagepole_babybed.webp", alt: "VVIP Sagepole crib" },
         { src: "/img/retreat/room/vvip_window.webp", alt: "VVIP Massage chair by the window" },
         { src: "/img/retreat/room/prestige_medela_symphony.webp", alt: "VVIP Medela Symphony breast pump" },
