@@ -1,7 +1,7 @@
 import { HeliaLogo } from '@/components/common/HeliaLogo'
 import { useSceneProgress } from './useLandingReveals'
 import { useSiteMotion } from '@/components/common/SiteMotion'
-import { motion, useMotionValue, useMotionValueEvent, useSpring, useTransform, type MotionValue } from 'framer-motion'
+import { easeIn, motion, useMotionValue, useMotionValueEvent, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 import { TransitionLink as Link } from '@/components/common/TransitionLink'
@@ -121,27 +121,43 @@ export function RoomTile({ room, locale }: { room: Room; locale: Locale }) {
   )
 }
 
-// Stagger the pictures in depth so the centre stays readable as they pass.
+// Start partway through the first set. The next pictures travel out past the title.
 const details = [
-  { src: 'retreat/infant/infant1.webp', x: -59, y: -47, tilt: -7, delay: 0 },
-  { src: 'spa/us/after-6.jpg', x: 56, y: 54, tilt: 7, delay: .06 },
-  { src: 'retreat/room/amenity/ameniti_moltonbrown2.webp', x: 58, y: -50, tilt: 5, delay: .19 },
-  { src: 'retreat/room/prestige_stoke_babychair1.webp', x: -62, y: 52, tilt: -4, delay: .26 },
-  { src: 'retreat/infant/nursing.webp', x: -29, y: -70, tilt: 5, delay: .38 },
-  { src: 'retreat/table/special.webp', x: 30, y: 70, tilt: -6, delay: .42 },
-]
+  { src: 'infant/infant1', shape: 'wide', x: -58, y: -34, tilt: -5, delay: -.22 },
+  { src: 'spa/care-bed', shape: 'arch', x: 56, y: 33, tilt: 4, delay: -.17 },
+  { src: 'hand', shape: 'oval', x: 16, y: -66, tilt: 6, delay: -.12 },
+  { src: 'room/prestige_stoke_babychair1', shape: 'arch', x: -56, y: 39, tilt: -4, delay: -.08 },
+  { src: 'spa/prenatal-room-therapy', shape: 'wide', x: 59, y: -32, tilt: 5, delay: -.04 },
+  { src: 'table/special', shape: 'round', x: 9, y: 64, tilt: -6, delay: 0 },
+  { src: 'infant/watch', shape: 'arch', focus: '75% center', x: -58, y: -18, tilt: 4, delay: .06 },
+  { src: 'babyspa/spa-front', shape: 'wide', x: 60, y: 21, tilt: -4, delay: .11 },
+  { src: 'room/amenity/ameniti_moltonbrown2', shape: 'round', x: -15, y: -65, tilt: -5, delay: .16 },
+  { src: 'spa/bath-lesson', shape: 'wide', x: -58, y: 40, tilt: -5, delay: .21 },
+  { src: 'spa/head-basin', shape: 'arch', x: 57, y: -36, tilt: 5, delay: .26 },
+  { src: 'classes/casting', shape: 'oval', x: 19, y: 66, tilt: 4, delay: .31 },
+  { src: 'infant/nursing', shape: 'wide', x: -60, y: -31, tilt: -4, delay: .37 },
+  { src: 'spa/linens', shape: 'arch', x: 58, y: 35, tilt: 5, delay: .42 },
+  { src: 'oil', shape: 'oval', x: 10, y: -66, tilt: 6, delay: .47 },
+  { src: 'newborn', shape: 'round', x: -56, y: 30, tilt: -3, delay: .52 },
+  { src: 'mother', shape: 'arch', x: 57, y: -32, tilt: 4, delay: .57 },
+  { src: 'classes/pilates', shape: 'wide', x: -15, y: 65, tilt: -4, delay: .61 },
+] as const
 
 function PassingPhoto({ progress, item }: Progress & { item: typeof details[number] }) {
-  const { x, y, tilt, delay, src } = item
-  const range = [delay, delay + .55]
-  const left = useTransform(progress, range, [x * .18 + 'vw', x + 'vw'])
-  const top = useTransform(progress, range, [y * .18 + 'svh', y + 'svh'])
-  const scale = useTransform(progress, range, [.25, 1.48])
-  const rotate = useTransform(progress, range, [0, tilt])
-  const opacity = useTransform(progress, [delay, delay + .18, delay + .45, delay + .55], [0, 1, 1, 0])
+  const { x, y, tilt, delay, src, shape } = item
+  const range = [delay, delay + .38]
+  // Let each frame linger before accelerating off the edge of the screen.
+  const distance = useTransform(progress, range, [.39, 1], { ease: easeIn })
+  const left = useTransform(distance, fraction => x * fraction + 'vw')
+  const top = useTransform(distance, fraction => y * fraction + 'svh')
+  const scale = useTransform(progress, range, [.46, 1.42])
+  const rotate = useTransform(progress, range, [-tilt * .5, tilt])
+  const opacity = useTransform(progress, [delay, delay + .055, delay + .29, delay + .38], [0, 1, 1, 0])
   return (
-    <motion.div className={s.passing} style={{ x: left, y: top, scale, rotate, opacity }}>
-      <Image src={'/img/' + src} alt="" fill sizes="(max-width: 760px) 48vw, 27vw" />
+    <motion.div className={s.passing} data-shape={shape} style={{ x: left, y: top, scale, rotate, opacity }}>
+      <Image src={'/img/retreat/' + src + '.webp'} alt="" fill
+        style={'focus' in item ? { objectPosition: item.focus } : undefined}
+        sizes={shape === 'wide' ? '26vw' : '18vw'} />
     </motion.div>
   )
 }
@@ -150,10 +166,10 @@ export function CareOverture() {
   const track = useRef<HTMLDivElement>(null)
   const { reduced } = useSiteMotion()
   const scrollYProgress = useSceneProgress(track, 'start start', 'end end')
-  const scale = useTransform(scrollYProgress, [0, 1], [.72, 2.6])
+  const scale = useTransform(scrollYProgress, [.68, .88, 1], [.86, 1.24, 1.55])
   const headingScale = useTransform(scrollYProgress, [0, .5, 1], [.85, 1, .75])
-  const headingY = useTransform(scrollYProgress, [.62, 1], ['0svh', '-10svh'])
-  const opacity = useTransform(scrollYProgress, [0, .7, 1], [.09, .14, 0])
+  const headingY = useTransform(scrollYProgress, [.86, 1], ['0svh', '-6svh'])
+  const opacity = useTransform(scrollYProgress, [.68, .84, .92, 1], [0, .15, .15, 0])
 
   return (
     <div ref={track} className={s.track}>

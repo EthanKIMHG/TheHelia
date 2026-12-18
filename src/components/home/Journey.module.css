@@ -105,7 +105,7 @@
 .tourPhoto .spaPhoto img { object-position:51% center }
 .stage .wipe { pointer-events:none }
 .tourTrack { position:relative }
-@media(prefers-reduced-motion:no-preference) and (min-height:581px) {
+@media(min-width:961px) and (min-height:581px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .tourTrack { min-height:210svh }
   .tourTrack .programme { position:sticky; top:0; min-height:100svh }
 }
@@ -126,19 +126,11 @@
 }
 @media(max-width:960px), (hover:none) and (pointer:coarse), (max-height:580px), (prefers-reduced-motion:reduce) {
   .programme[data-nursery] { padding:0 }
-  .programme[data-nursery] .inlinePhoto { height:auto; aspect-ratio:1.46 }
-  .programme[data-nursery] .copy { padding-block:32px 56px }
   .chapters { margin-top:20px }
-  .chapters button { gap:.7em }
+  .chapters button { gap:.7em; padding-block:12px }
   .chapters p { min-height:0; padding-right:0 }
-  @media(prefers-reduced-motion:no-preference) and (min-height:581px) {
-    .tourTrack .programme { padding-top:var(--bar-height); justify-content:flex-start }
-    .tourTrack .programme .inlinePhoto { height:clamp(150px,100svh - 520px,48svh); aspect-ratio:auto }
-    .tourTrack .programme .copy { padding-block:clamp(18px,3svh,36px) 20px }
-    .tourTrack .copy h3[lang] { font-size:clamp(40px,6svh,76px) }
-    .tourTrack .chapters button { padding-block:10px }
-    .tourTrack .chapters p { min-height:6.83em }
-  }
+  .tourTrack .inlinePhoto { height:auto; aspect-ratio:1.46 }
+  .tourTrack .copy { padding-block:32px 56px }
 }
 
 @media(max-width:960px), (hover:none) and (pointer:coarse) {

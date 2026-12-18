@@ -9,6 +9,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import type { Locale } from '@/components/header/types'
 import { useContent } from '@/context/content'
+import { vvipBedroom } from '@/lib/cms/facilities'
 import { HomeNotice } from '@/components/common/HomeNotice'
 import { FOOTER_CONTENT } from '@/components/footer/footer-data'
 import { REVIEWS } from '@/components/stories/reviews'
@@ -35,7 +36,7 @@ const rooms = [
     en: 'A city view, a La Cloud adjustable queen bed and a massage chair.',
   },
   {
-    name: 'VVIP', src: '/img/retreat/room/vvip_livingroom2.webp', area: 33,
+    name: 'VVIP', src: vvipBedroom, area: 33,
     ko: '넓은 창 너머로 탁 트인 풍경을 바라보며 템퍼 킹 모션베드에서 쉬어 가세요.',
     en: 'Wide windows frame the open view from your adjustable Tempur king bed.',
   },
@@ -210,19 +211,20 @@ function Programme({ item, locale, tour }: HomeProps & {
   )
 }
 
-// CSS removes the sticky range on short screens and for reduced motion.
+// Only a pinned desktop article has extra space for scroll-driven steps.
 function hasTourRange(track: HTMLElement) {
   const article = track.firstElementChild
   return article && track.clientHeight > article.clientHeight
 }
 
 function useCareTour(count: number) {
+  const { reduced } = useSiteMotion()
   const track = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
 
   useEffect(() => {
     const target = track.current
-    if (!target) return
+    if (reduced || !target) return
     let last = -1
     return scroll((_, info) => {
       if (!hasTourRange(target)) return
@@ -232,12 +234,12 @@ function useCareTour(count: number) {
         setIndex(step)
       }
     }, { target, offset: ['start start', 'end end'] })
-  }, [count])
+  }, [count, reduced])
 
   function select(i: number) {
     setIndex(i)
     const target = track.current
-    if (!target || index === i || !hasTourRange(target)) return
+    if (reduced || !target || index === i || !hasTourRange(target)) return
     // Keep the next wheel or touch gesture in sync after a direct selection.
     const { top, height } = target.getBoundingClientRect()
     const range = height - window.innerHeight

@@ -37,16 +37,19 @@
   .window:hover .follow { opacity:1 }
 }
 
-.track { height:164svh; background:var(--olive); position:relative; color:#fff4dd }
+.track { height:300svh; background:var(--olive); position:relative; color:#fff4dd }
 .stage { height:100svh; top:0; position:sticky; display:grid; place-items:center; overflow:hidden; isolation:isolate }
 .flight { position:absolute; inset:0; pointer-events:none; z-index:-1 }
 .seal { position:absolute; width:min(48vw,62svh); aspect-ratio:1; inset:0; margin:auto }
 .seal img { object-fit:contain }
 .track .stage h2[lang] { text-align:center; font:400 min(11vw,19svh)/.87 var(--display); letter-spacing:-.048em; text-shadow:0 1px 16px #302e2480 }
 .stage em { display:block }
-.passing { position:absolute; left:50%; top:50%; translate:-50% -50%; width:min(19vw,35svh); aspect-ratio:.87 }
-.passing:nth-child(even) { aspect-ratio:1.25 }
-.passing img { object-fit:cover; border-radius:2px }
+.passing { position:absolute; left:50%; top:50%; translate:-50% -50%; overflow:hidden }
+.passing[data-shape=wide] { width:min(22vw,36svh); aspect-ratio:1.6; border-radius:10% / 16% }
+.passing[data-shape=arch] { width:min(15vw,22svh); aspect-ratio:.75; border-radius:50% 50% 8% 8% / 38% 38% 6% 6% }
+.passing[data-shape=oval] { width:min(18vw,30svh); aspect-ratio:1.48; border-radius:50% }
+.passing[data-shape=round] { width:min(14vw,22svh); aspect-ratio:1; border-radius:50% }
+.passing img { object-fit:cover }
 @media(max-width:760px) {
   .page { width:88%; padding:84px 0 54px }
   .page h2 { font-size:7.5vw; line-height:1.55 }
