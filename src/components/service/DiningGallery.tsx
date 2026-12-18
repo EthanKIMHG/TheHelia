@@ -68,23 +68,23 @@ export function DiningGallery({locale}: {locale: Locale}) {
         <div className={s.caption}>
           <span lang="en">Nº {number(index+1)} &nbsp; / &nbsp; {courses[current.course].en}</span>
           <h2 aria-live="polite" key={current.src}>{current[locale]}</h2>
-          <p>{ko?'더헬리아에서 실제로 차린 식단입니다. 하루 세 끼와 세 번의 간식은 제철 식재료에 따라 달라집니다.':'A look at meals served at The Helia. Our three daily meals and three snacks change with the seasons.'}</p>
+          <p>{ko?'더헬리아 식단을 바탕으로 재구성한 예시 이미지입니다. 하루 세 끼와 세 번의 간식은 제철 식재료에 따라 달라집니다.':'These images illustrate sample menus at The Helia. Our three daily meals and three snacks change with the seasons.'}</p>
           {controls()}
         </div>
         <button className={s.main} {...gestures} onClick={()=>{setExpanded(true); dialog.current?.showModal()}} aria-label={ko?'사진 크게 보기':'Enlarge photo'}>
-          <LandingPhoto src={current.src} alt={current[locale]} sizes="(max-width:760px) 92vw, 54vw" priority zoom/>
+          <LandingPhoto src={current.src} alt={current[locale]} sizes="(max-width:760px) 92vw, 56vw" quality={92} priority zoom/>
           <span><Expand/></span>
         </button>
       </div>
       <div className={s.strip} ref={strip} role="group" aria-label={ko?'사진 선택':'Choose a photo'}>
         {items.map((d,i)=><button key={d.src} aria-pressed={index===i} aria-label={d[locale]} onClick={()=>select(i)}>
-          <Image src={d.src} alt="" width={144} height={108} sizes="112px"/>
+          <Image src={d.src} alt="" width={144} height={108} sizes="clamp(80px, 8.8vw, 150px)" quality={86}/>
         </button>)}
       </div>
       <dialog ref={dialog} onClose={()=>setExpanded(false)} className={s.lightbox} data-lenis-prevent aria-label={ko?'식단 사진 확대':'Enlarged photo'}>
         <button className={s.close} aria-label={ko?'닫기':'Close'} onClick={()=>dialog.current?.close()}><X/></button>
         <div className={s.full} {...gestures}>
-          {expanded && <LandingPhoto src={current.src} alt={current[locale]} sizes="100vw" eager quality={94}/>}
+          {expanded && <LandingPhoto src={current.src} alt={current[locale]} sizes="100vw" eager unoptimized/>}
         </div>
         <footer><span aria-live="polite">{current[locale]}</span>{controls()}</footer>
       </dialog>

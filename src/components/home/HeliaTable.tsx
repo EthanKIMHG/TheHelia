@@ -1,10 +1,10 @@
 'use client'
 
-import { AnimatePresence, motion, useTransform, wrap } from 'framer-motion'
+import { motion, useTransform, wrap } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
-import Image from 'next/image'
+import { LandingPhoto } from './LandingPhoto'
 import { TransitionLink as Link } from '@/components/common/TransitionLink'
-import { courses, landingDishes as dishes } from '@/lib/dining'
+import { courses, dishes } from '@/lib/dining'
 import { useRef, useState } from 'react'
 import type { Locale } from '@/components/header/types'
 import { useLandingReveals } from './useLandingReveals'
@@ -40,24 +40,18 @@ export function HeliaTable({ locale }: { locale: Locale }) {
         <motion.div className={s.tray} onPanEnd={(_, { offset: { x, y } }) => {
           if (Math.abs(x) > Math.max(40, Math.abs(y))) step(x > 0 ? -1 : 1)
         }}>
-          <AnimatePresence initial={false}>
-            <motion.div key={current.src} initial={{ opacity: 0, scale: reduced ? 1 : 1.06 }}
-              animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
-              transition={{ duration: duration(.54), ease: 'easeOut' }}>
-              <Image src={current.src} alt={current[locale]} fill sizes="(max-width: 800px) 88vw, 47vw" quality={90} draggable={false} />
-            </motion.div>
-          </AnimatePresence>
+          <LandingPhoto src={current.src} alt={current[locale]} sizes="(max-width: 800px) 88vw, 47vw" quality={90} zoom />
         </motion.div>
         <figcaption>
           <button aria-label={ko ? '이전 식단' : 'Previous dish'} onClick={() => step(-1)}><ArrowLeft /></button>
           <span aria-live="polite" aria-atomic="true">
-            <i>0{index + 1} / 0{dishes.length}</i> {current[locale]}
+            <i>{String(index + 1).padStart(2, '0')} / {dishes.length}</i> {current[locale]}
           </span>
           <button aria-label={ko ? '다음 식단' : 'Next dish'} onClick={() => step(1)}><ArrowRight /></button>
         </figcaption>
       </motion.figure>
       <div className={s.note}>
-        <span>{ko ? '실제 제공한 식단으로, 메뉴는 날마다 달라집니다.' : 'Photos of past meals. The menu changes daily.'}</span>
+        <span>{ko ? '식단을 재구성한 예시 이미지로, 실제 메뉴는 날마다 달라집니다.' : 'Images show sample meals. The menu changes daily.'}</span>
         <Link href={`/${locale}/service/dining`}>
           {ko ? '식단 사진 더 보기' : 'More from our kitchen'} <ArrowUpRight aria-hidden />
         </Link>
